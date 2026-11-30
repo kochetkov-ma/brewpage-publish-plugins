@@ -36,6 +36,14 @@ custom domains and ownership. Both can be installed from a local checkout.
 | Zapier | `integrations/zapier-app/` | Source of the Zapier integration; App Directory listing pending | [README](integrations/zapier-app/README.md) |
 | Dify | `integrations/dify-plugin/` | Tool plugin: build with `dify plugin package`, then install the `.difypkg` as a local package; Marketplace listing pending | [README](integrations/dify-plugin/README.md) |
 
+> **Remote MCP: sign-in recommended.** Packages that connect `https://brewpage.app/mcp`
+> work without signing in, so most AI clients never ask you to. Start sign-in once in
+> your client, and the pages you publish there land in your BrewPage account: open
+> them on any device and from every signed-in client. Without sign-in, each page is
+> kept by an owner token that only that client holds. If the client offers it, start
+> sign-in next to BrewPage in its MCP server list (often **Authenticate**). Steps for
+> every client: https://brewpage.app/integrations#mcp-sign-in
+
 Every package states its pinned host versions, verification records and limits
 in its guide. [PROVENANCE.json](PROVENANCE.json) lists the source and release
 hashes of the AI-agent packages; the Zapier integration has its own CI workflow

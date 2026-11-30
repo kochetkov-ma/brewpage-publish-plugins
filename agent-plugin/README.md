@@ -43,6 +43,14 @@ and the selected owner proof works on that route. A compatible MCP client can
 connect an account on request. The skill keeps an uncertain write pending while
 it reconciles the result through the selected owner. [Skill and recipes](skills/brewpage-publish/SKILL.md)
 
+> **Remote MCP: sign-in recommended.** BrewPage works without signing in, so most
+> AI clients never ask you to. Start sign-in once in your client, and the pages you
+> publish there land in your BrewPage account: open them on any device and from
+> every signed-in client. Without sign-in, each page is kept by an owner token that
+> only that client holds. If the client offers it, start sign-in next to BrewPage in
+> its MCP server list (often **Authenticate**). Steps for every client:
+> https://brewpage.app/integrations#mcp-sign-in
+
 Before sending local files, the skill checks a snapshot. Owner histories,
 credentials and recovery receipts stay outside uploads. An ordinary REST
 receipt gives the reader link, effective access, notices and storage status.
