@@ -31,7 +31,7 @@ Review and accept Qwen's installation prompt. It must list both the `brewpage-pu
 
 Start Qwen Code, complete its own supported login, and ask it to load `brewpage-publish`. Publishing needs Bash, curl, jq, Python 3 with `fcntl`, and Git inside repositories; sites also need Node, zip and unzip. Use macOS, Linux or WSL. Answer namespace and password choices explicitly. No BrewPage signup or API key is needed.
 
-> **Sign-in recommended.** BrewPage works without signing in, so most AI clients never ask you to. Sign in to BrewPage once in your client, and the pages you publish there land in your BrewPage account: open them on any device and from every signed-in client. Without sign-in, each page is kept by an owner token that only that client holds. Steps for every client: https://brewpage.app/integrations#mcp-sign-in
+> **Sign-in recommended.** BrewPage works without signing in. On macOS, run `npx -y brewpage-mcp@3.0.0 login` once, approve in the browser and restart Qwen Code: pages published through its `brewpage` MCP server then land in your BrewPage account, open on any device and from every signed-in client. Without sign-in, each page is kept by an owner token that only this client holds.
 
 ## Verification
 

@@ -4,7 +4,7 @@
   "upstream_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
   "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
   "artifact": "brewpage-qwen-1.1.6.zip",
-  "sha256": "05e1aeac65fb5330931916f03c72ca6d56c85d1aad85e4f6c4d65e77e3c8e87e",
+  "sha256": "9c77620c832bbf5fb903fa7e53f42031e48710cec7cd4e10bd63de5ef168c2c8",
   "baseline_artifact": "brewpage-qwen-1.1.5.zip",
   "baseline_sha256": "7a807eb8be36475aed554767a0fc7a4641f23979d928df434a1d16db2e7303f6",
   "changed_files": [

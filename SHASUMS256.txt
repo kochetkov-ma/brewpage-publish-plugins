@@ -1,11 +1,11 @@
-05e1aeac65fb5330931916f03c72ca6d56c85d1aad85e4f6c4d65e77e3c8e87e  brewpage-qwen-1.1.6.zip
-8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13  dsh-brewpage-1.1.6.tgz
+9c77620c832bbf5fb903fa7e53f42031e48710cec7cd4e10bd63de5ef168c2c8  brewpage-qwen-1.1.6.zip
+9da75da82ce0443ffc22642e3ffc0b958b0eec51d0cef5077dcb59e71d76d666  dsh-brewpage-1.1.6.tgz
 a07d310f11640afc2ba4b1d51950e46455a574a4428390176ca9aac1be648f4a  brewpage-vibe-1.1.6.zip
 77495f92df4d94e2c5ef115b5d2046188bb859bbce312e47c742f16072586f6f  brewpage-kimi-code-1.1.6.zip
 56b2c982b3a1831f2190901eaa86fd41b48d99b1f18c5a2876a1869174a9ab0f  mistral-work-brewpage-publish-v1.1.6.zip
 10388aed524edec7ff69b4ece5fcea327832ef8098319f3bf514294e462c0b7b  yandex-brewpage-publish-v1.1.6.zip
 a107827233b43fbf0409dcaf88f703799842135ce168dea395754e6c894fb171  brewpage-publish.zip
-14dd3552d669191af8838616df656739428446c6a414cf038251d7ccaaa1fc43  qwen-refresh-verification-1.1.6.json
-14e28d9bce84031cbc3984a2ea3090d5b422c0f52ac97f9f03c9ed99321b0ebf  deepseek-refresh-verification-1.1.6.json
+a69a47a1fed9eb73f125e4bac3a9db58b9f8a4f34c45803e899b6e19836393b0  qwen-refresh-verification-1.1.6.json
+0f189210dd9d1c790bf13cdf5c9e7d86e7dbff3e2709af121f085166f6b84c08  deepseek-refresh-verification-1.1.6.json
 94ae0f942b1ee8fee0ca5f7172c562a43a67bf6a00f873cb0839627beaab8347  kimi-refresh-verification-1.1.6.json
 c308cd26a29bb1cf895c71585183b09ffc6db4ec7bdb8c5c817d7c0f8177b7fb  mistral-vibe-validation-1.1.6.json

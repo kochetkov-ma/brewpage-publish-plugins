@@ -4,7 +4,7 @@
   "upstream_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
   "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
   "artifact": "dsh-brewpage-1.1.6.tgz",
-  "sha256": "8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13",
+  "sha256": "9da75da82ce0443ffc22642e3ffc0b958b0eec51d0cef5077dcb59e71d76d666",
   "baseline_artifact": "dsh-brewpage-1.1.5.tgz",
   "baseline_sha256": "19416d83799a7d4bd1828197734a8e6c9d800a9c264573582724e48a73261c0e",
   "changed_files": [
@@ -20,7 +20,7 @@
   "tests": {
     "syntax": "bash -n, node --check, Python parse: pass",
     "verify-isolation.py": "pass; asserts upload -A == brewpage-deepseek/1.1.6 (+https://brewpage.app), reader-safe receipt output, private receipt delivery with no printed owner key or management link, a declined-history receipt directory, protected recovery of unsaved owner proof, and refusal to upload reserved history and recovery files",
-    "verify-native.mjs": "Pass for the exact 1.1.6 tarball (SHA-256 8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13, 21 members) installed in an isolated temporary directory with Harness 0.2.1-rc.2 from npm and Node 24.15.0. The installed skill had exactly the eleven canonical members, and native discovery verified the skill body and both invocation policies."
+    "verify-native.mjs": "Pass for the exact 1.1.6 tarball (SHA-256 9da75da82ce0443ffc22642e3ffc0b958b0eec51d0cef5077dcb59e71d76d666, 21 members) installed in an isolated temporary directory with Harness 0.2.1-rc.2 from npm and Node 24.15.0. The installed skill had exactly the eleven canonical members, and native discovery verified the skill body and both invocation policies."
   },
   "native_import_repeated": false,
   "mcp_execution_repeated": false,

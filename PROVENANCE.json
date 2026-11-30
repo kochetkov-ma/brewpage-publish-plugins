@@ -5,7 +5,7 @@
   "license": "MIT",
   "distribution_version": "1.1.6",
   "source_inventory_format": "UTF-8, sorted paths, one SHA256 + two spaces + path + LF per file",
-  "source_inventory_sha256": "3a66f140349e4e4b82b58bf1d2a90048a3fd908505b840ede0afe142b5c37b71",
+  "source_inventory_sha256": "39fa6cf8ec90bfb77dca4b94164d1948609dc865ca646af752ce8e22b3d981f2",
   "files": [
     {
       "path": ".sourcecraft/skills/brewpage-publish/SKILL.md",
@@ -229,7 +229,7 @@
     },
     {
       "path": "deepseek/README.md",
-      "sha256": "30715f4934693d176d5450fb68894b1f3556b484a9498ca8a5ab09b4a7f18fe5"
+      "sha256": "0a7db067946036034d6b28020351973d62c3b89490b8b0e9ff612f34a419bc8e"
     },
     {
       "path": "deepseek/cordis.patch.yml",
@@ -241,7 +241,7 @@
     },
     {
       "path": "deepseek/directory-manifest.json",
-      "sha256": "eaaf4c62a43ae3352b3920e353c1264ba9e1aebdaaa1ded2fd418dc61015bade"
+      "sha256": "e63fe74fa25e406fdd689f7f068fa02cb312ff01e0f73ed49dba32025ddccd6d"
     },
     {
       "path": "deepseek/dsh-brewpage-1.0.0.tgz",
@@ -305,7 +305,7 @@
     },
     {
       "path": "deepseek/dsh-brewpage-1.1.6.tgz",
-      "sha256": "8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13"
+      "sha256": "9da75da82ce0443ffc22642e3ffc0b958b0eec51d0cef5077dcb59e71d76d666"
     },
     {
       "path": "deepseek/metadata-verification.json",
@@ -369,7 +369,7 @@
     },
     {
       "path": "deepseek/refresh-verification-1.1.6.json",
-      "sha256": "14e28d9bce84031cbc3984a2ea3090d5b422c0f52ac97f9f03c9ed99321b0ebf"
+      "sha256": "0f189210dd9d1c790bf13cdf5c9e7d86e7dbff3e2709af121f085166f6b84c08"
     },
     {
       "path": "deepseek/skills/brewpage-publish/SKILL.md",
@@ -861,7 +861,7 @@
     },
     {
       "path": "qwen/README.md",
-      "sha256": "88aaf48fd5c9644892d3624cf352f650d20a49b91fc0afa94471237c41ea4560"
+      "sha256": "6ad6a1b6100eb107e8e2fd49a72e5eb1c510e97a7ec217c65f29c32c7faee783"
     },
     {
       "path": "qwen/brewpage-qwen-1.0.1.zip",
@@ -921,7 +921,7 @@
     },
     {
       "path": "qwen/brewpage-qwen-1.1.6.zip",
-      "sha256": "05e1aeac65fb5330931916f03c72ca6d56c85d1aad85e4f6c4d65e77e3c8e87e"
+      "sha256": "9c77620c832bbf5fb903fa7e53f42031e48710cec7cd4e10bd63de5ef168c2c8"
     },
     {
       "path": "qwen/manifest-1.0.1.json",
@@ -981,7 +981,7 @@
     },
     {
       "path": "qwen/manifest.json",
-      "sha256": "ce5361088c54559c98a3a1980edec606e473147b421fc19c8662ec635f37f15e"
+      "sha256": "f6154b5c4bec176288d7ce83f7e159dd2f81afd91fb1e1a4b9fed5765cd9b776"
     },
     {
       "path": "qwen/mcp.json",
@@ -1045,7 +1045,7 @@
     },
     {
       "path": "qwen/refresh-verification-1.1.6.json",
-      "sha256": "14dd3552d669191af8838616df656739428446c6a414cf038251d7ccaaa1fc43"
+      "sha256": "a69a47a1fed9eb73f125e4bac3a9db58b9f8a4f34c45803e899b6e19836393b0"
     },
     {
       "path": "qwen/skills/brewpage-publish/SKILL.md",
@@ -1268,15 +1268,15 @@
     {
       "path": "qwen/brewpage-qwen-1.1.6.zip",
       "name": "brewpage-qwen-1.1.6.zip",
-      "sha256": "05e1aeac65fb5330931916f03c72ca6d56c85d1aad85e4f6c4d65e77e3c8e87e",
-      "bytes": 68212,
+      "sha256": "9c77620c832bbf5fb903fa7e53f42031e48710cec7cd4e10bd63de5ef168c2c8",
+      "bytes": 68197,
       "archive_files": 18
     },
     {
       "path": "deepseek/dsh-brewpage-1.1.6.tgz",
       "name": "dsh-brewpage-1.1.6.tgz",
-      "sha256": "8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13",
-      "bytes": 59960,
+      "sha256": "9da75da82ce0443ffc22642e3ffc0b958b0eec51d0cef5077dcb59e71d76d666",
+      "bytes": 59950,
       "archive_files": 21
     },
     {
@@ -1330,12 +1330,12 @@
     {
       "path": "qwen/refresh-verification-1.1.6.json",
       "name": "qwen-refresh-verification-1.1.6.json",
-      "sha256": "14dd3552d669191af8838616df656739428446c6a414cf038251d7ccaaa1fc43"
+      "sha256": "a69a47a1fed9eb73f125e4bac3a9db58b9f8a4f34c45803e899b6e19836393b0"
     },
     {
       "path": "deepseek/refresh-verification-1.1.6.json",
       "name": "deepseek-refresh-verification-1.1.6.json",
-      "sha256": "14e28d9bce84031cbc3984a2ea3090d5b422c0f52ac97f9f03c9ed99321b0ebf"
+      "sha256": "0f189210dd9d1c790bf13cdf5c9e7d86e7dbff3e2709af121f085166f6b84c08"
     },
     {
       "path": "kimi/refresh-verification-1.1.6.json",

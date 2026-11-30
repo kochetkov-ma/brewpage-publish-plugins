@@ -31,7 +31,7 @@ Install the tarball rather than this hub's private Git repository. A public down
 
 Boot a profile with a configured model and ask it to load `brewpage-publish`. Answer namespace and password choices explicitly. Full model execution requires that profile's own provider login/configuration; a logged-in browser session at DeepSeek's consumer website does not configure Harness.
 
-> **Sign-in recommended.** BrewPage works without signing in, so most AI clients never ask you to. Sign in to BrewPage once in your client, and the pages you publish there land in your BrewPage account: open them on any device and from every signed-in client. Without sign-in, each page is kept by an owner token that only that client holds. Steps for every client: https://brewpage.app/integrations#mcp-sign-in
+> **Sign-in recommended.** BrewPage works without signing in. On macOS, run `npx -y brewpage-mcp@3.0.0 login` once, approve in the browser and restart Harness: pages published through its `brewpage` MCP server then land in your BrewPage account, open on any device and from every signed-in client. Without sign-in, each page is kept by an owner token that only this client holds.
 
 ## Verification
 
