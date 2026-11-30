@@ -1,0 +1,38 @@
+{
+  "distribution_version": "1.1.6",
+  "baseline": "v1.1.5",
+  "upstream_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
+  "upstream_label": "claude-brewcode v6.13.8",
+  "skill_layout": "recipes",
+  "versions": {
+    "qwen": "1.1.6",
+    "deepseek": "1.1.6",
+    "mistral-vibe": "1.1.6",
+    "kimi": "1.1.6",
+    "yandex": "1.1.6",
+    "mistral-work": "1.1.6"
+  },
+  "catalog_versions": {
+    "gitverse": "1.1.6",
+    "sourcecraft": "1.1.6"
+  },
+  "tools": {
+    "python": "3.14.10",
+    "zlib": "1.2.12",
+    "node": "24.15.0",
+    "npm": "11.12.1"
+  },
+  "notes": {
+    "change": "Package guides say BrewPage works without signing in and that signing in is recommended, with where to start it; skill files change only in the User-Agent",
+    "limit": "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate.",
+    "isolation_asserts": "reader-safe receipt output, private receipt delivery with no printed owner key or management link, a declined-history receipt directory, protected recovery of unsaved owner proof, and refusal to upload reserved history and recovery files",
+    "deepseek_verify_native": "Pass for the exact 1.1.6 tarball (SHA-256 8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13, 21 members) installed in an isolated temporary directory with Harness 0.2.1-rc.2 from npm and Node 24.15.0. The installed skill had exactly the eleven canonical members, and native discovery verified the skill body and both invocation policies.",
+    "mistral_work_adaptation": "The active instruction keeps publishing within compatible connected tools and requires private result delivery.",
+    "kimi_tests": {},
+    "kimi_note": "Kimi uses the connected BrewPage MCP tools. The host sets the MCP User-Agent.",
+    "kimi_limits": [
+      "Native Kimi import and execution of 1.1.6 need separate evidence."
+    ],
+    "yandex_native_import": "pending native import of the 1.1.6 archive; prior provider evidence applies to its recorded version"
+  }
+}

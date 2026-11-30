@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "brewpage",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "format": "agent_plugins_1_0",
   "upstream": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
@@ -11,9 +11,9 @@
   },
   "upstream_directory": "skills/brewpage-publish/upstream",
   "artifact": {
-    "zip": "brewpage-qwen-1.1.5.zip",
+    "zip": "brewpage-qwen-1.1.6.zip",
     "layout": "qwen/plugin.json",
-    "sha256": "7a807eb8be36475aed554767a0fc7a4641f23979d928df434a1d16db2e7303f6",
+    "sha256": "05e1aeac65fb5330931916f03c72ca6d56c85d1aad85e4f6c4d65e77e3c8e87e",
     "file_count": 18
   },
   "files": [
@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "470c21bb756cab6dbc98841da2e34ba3f19ad319da1014c3e198090eb84431ce"
+      "sha256": "88aaf48fd5c9644892d3624cf352f650d20a49b91fc0afa94471237c41ea4560"
     },
     {
       "path": "mcp.json",
@@ -31,7 +31,7 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "43a37632bd8c17df59c4ae257edb64b3d351d093cab0dbdb0ffe859bb4ea6078"
+      "sha256": "6a7b48b1d45e78230675bfe253584605d556c369e7f8f713a5d60ab825da4e8d"
     },
     {
       "path": "skills/brewpage-publish/SKILL.md",
@@ -47,11 +47,11 @@
     },
     {
       "path": "skills/brewpage-publish/upstream/README.md",
-      "sha256": "848dc8810cc5cd57e0bb63ee903fa54db1f294f90c7165b2214eef12e004d320"
+      "sha256": "7ce62468fcb1f8124db007ee2ac25055a9ca94da323ac5925fa3d8e539fb034f"
     },
     {
       "path": "skills/brewpage-publish/upstream/SKILL.md",
-      "sha256": "70b82177295583a1843a0f9227eebeaa2788169c86b32ec2fc9ddb6a07e210b8"
+      "sha256": "9e73bf509a5514e79c4ee82a0130e9cf619c386e2aeb6e5400f1a9b0d91fab41"
     },
     {
       "path": "skills/brewpage-publish/upstream/references/custom-domain.md",
@@ -71,7 +71,7 @@
     },
     {
       "path": "skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "0dd79fb3d8ee3d3f4b877c6e3d4756642ac11e58a17af326d2d4618db3d33f32"
+      "sha256": "74e9f5c72630e727f59a7e0dc7322c9b3a8f589e5d67d83fc4009248ded82dbf"
     },
     {
       "path": "skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
@@ -90,8 +90,14 @@
       "sha256": "64731140090d665f733a43c76079ec587eddeb12c9cf1d1b71cfde5e6b91caaf"
     }
   ],
-  "validation": "refresh-verification-1.1.5.json",
+  "validation": "refresh-verification-1.1.6.json",
   "historical_artifacts": [
+    {
+      "zip": "brewpage-qwen-1.1.5.zip",
+      "sha256": "7a807eb8be36475aed554767a0fc7a4641f23979d928df434a1d16db2e7303f6",
+      "manifest": "manifest-1.1.5.json",
+      "validation": "refresh-verification-1.1.5.json"
+    },
     {
       "zip": "brewpage-qwen-1.1.4.zip",
       "sha256": "f9a358b4320ccab56fd6e7adc4f12294cf481ce42f3028f4874422a6c99830ed",

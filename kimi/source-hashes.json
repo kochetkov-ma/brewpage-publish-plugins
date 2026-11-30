@@ -1,8 +1,8 @@
 {
   "LICENSE": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84",
-  "README.md": "5b1c474451f40c78ac05af4b4c8a1d94cb5d6d5b45193e5613bfced85b412388",
-  "SKILL.md": "7c0154d6dc90694da033c3a0051dc574382fb7dcd96ccd223c6f9e50db9fb16e",
-  "scripts/brewpage-lib.sh": "197715f81c8071fb6ec4f1dcd6590c054cbfaba4a9ea839ed870bc60103a09f4",
+  "README.md": "20f02e3ff15fc4274a2e32e89703ea4b1cc1a8b2b4ee5193535a3f1ae7534f75",
+  "SKILL.md": "4d75d97cec7a5abdff142e3a5ff0b7fd39259eceb3ecd6cd301b1ffc04becaab",
+  "scripts/brewpage-lib.sh": "759efb7596e9c553ee4bebfc06720c66bad8b2ff4e6b63f600342be01b311211",
   "scripts/brewpage-run.sh": "df67781602b2d846a49b944ff5cc592ca1d448e67afb3a18cf239554208d4d4e",
   "scripts/history.py": "3ea0d6c014a4b83bd1cc29c16c407f3a3b68ebd253b6e2a1ed031157216acba0",
   "scripts/publish.mjs": "e33d465050071d1880b924f22ac3bb440ed22e65b4c7a69299889fef7478a5f4",

@@ -3,13 +3,13 @@
   "upstream_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
   "upstream_directory": "skills/brewpage-publish",
   "license": "MIT",
-  "distribution_version": "1.1.5",
+  "distribution_version": "1.1.6",
   "source_inventory_format": "UTF-8, sorted paths, one SHA256 + two spaces + path + LF per file",
-  "source_inventory_sha256": "9707f0bc4fd35a5e2e12e0a069e86fb2723418c4a19fc25a8748a10cd1a6df17",
+  "source_inventory_sha256": "3a66f140349e4e4b82b58bf1d2a90048a3fd908505b840ede0afe142b5c37b71",
   "files": [
     {
       "path": ".sourcecraft/skills/brewpage-publish/SKILL.md",
-      "sha256": "ab521a2df407f80d492689c5d4c82a6015100eed5456c953e347fdf028f1aad6"
+      "sha256": "70eaf39a3c791534f8ab8f176eaa04769d8bb2d2df407dcd7e366f3db940aa18"
     },
     {
       "path": ".sourcecraft/skills/brewpage-publish/upstream/LICENSE",
@@ -17,11 +17,11 @@
     },
     {
       "path": ".sourcecraft/skills/brewpage-publish/upstream/README.md",
-      "sha256": "6588898335c612c018d0dd651282426a82a0fc771595b636bca55dc5f6196684"
+      "sha256": "ecd95c0d1eb2367807dd06b03e8a99568f8de3b96e0e748107ee9a5720149f60"
     },
     {
       "path": ".sourcecraft/skills/brewpage-publish/upstream/SKILL.md.source",
-      "sha256": "1b6365484d51a49826906b005b19317b8f47bfef5eecde03484c5141ce76483f"
+      "sha256": "3e53bead48a53c3aac0e0768a3f969f5d117210cc9bc570fb3887390de7faafc"
     },
     {
       "path": ".sourcecraft/skills/brewpage-publish/upstream/references/custom-domain.md",
@@ -41,7 +41,7 @@
     },
     {
       "path": ".sourcecraft/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "b70ee62faf312aa54675af378087b9ab649ec2c771d02440b117a4c20bce120d"
+      "sha256": "8a6c76bdcf7470b691443e518452a9abc2d350f4b3da3e326f19f0d6b7976459"
     },
     {
       "path": ".sourcecraft/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
@@ -57,7 +57,7 @@
     },
     {
       "path": "common/README.md",
-      "sha256": "4c5a807cad7af2c75dccb72d55b21167e75c790ab66d161453c21f9b1df8203f"
+      "sha256": "ee95813ffbc8e240438b880fb70b6e6764f74b150234b1f7292164be3a48a0c3"
     },
     {
       "path": "common/brewpage-publish/LICENSE",
@@ -109,7 +109,7 @@
     },
     {
       "path": "common/manifest.json",
-      "sha256": "2c3bc82479e502fe989b4cfed48384d5c3731159d7e82f2e58161711459a5f46"
+      "sha256": "c6ee8c39c72d80aeac2171ff78e185ad69c9cb083eecd931f13ba2c7e9741332"
     },
     {
       "path": "common/mistral-work/LICENSE",
@@ -125,11 +125,11 @@
     },
     {
       "path": "common/mistral-work/upstream/README.md",
-      "sha256": "e21b4b4444d65103cb5e8248ace5a98c4dacfce40f1ec05c0ee915a3c03eeab4"
+      "sha256": "36f3eba79a37d559f01a722e2982c8c770a8039dac4b5e76253561ac967122de"
     },
     {
       "path": "common/mistral-work/upstream/SKILL.md",
-      "sha256": "0d975f6bb123aa96067ab653f589eb415b517d32808424643018def678eea1a6"
+      "sha256": "2bedd5dc58d9d52b49cde5355dd659878319c4d26053132a8ed1149ee292ee28"
     },
     {
       "path": "common/mistral-work/upstream/references/custom-domain.md",
@@ -149,7 +149,7 @@
     },
     {
       "path": "common/mistral-work/upstream/scripts/brewpage-lib.sh",
-      "sha256": "c659946f6ebd1aa5f8ed0840da53bf69b3e2133df99bcec15bdd36c68505c004"
+      "sha256": "fa98d2864213a87510985c21df9af55097ffb10aac834ad32be59b067441e00d"
     },
     {
       "path": "common/mistral-work/upstream/scripts/brewpage-run.sh",
@@ -212,6 +212,10 @@
       "sha256": "683ff01d142f241285c287e51ea6a0415ccb60dbcd4a7bc0820c56b069eb6d52"
     },
     {
+      "path": "common/mistral-work-brewpage-publish-v1.1.6.zip",
+      "sha256": "56b2c982b3a1831f2190901eaa86fd41b48d99b1f18c5a2876a1869174a9ab0f"
+    },
+    {
       "path": "common/mistral-work-brewpage-publish.zip",
       "sha256": "c114b528e19613968d3b5a8f1a6af324fa7022cd103e513ec404bafd04a6f3a4"
     },
@@ -225,7 +229,7 @@
     },
     {
       "path": "deepseek/README.md",
-      "sha256": "55fd8ce6f07e8ad67d9bdb4e4a949e318220397141dffc5777713437f32a502e"
+      "sha256": "30715f4934693d176d5450fb68894b1f3556b484a9498ca8a5ab09b4a7f18fe5"
     },
     {
       "path": "deepseek/cordis.patch.yml",
@@ -237,7 +241,7 @@
     },
     {
       "path": "deepseek/directory-manifest.json",
-      "sha256": "4938a1f08bf857ab2a9b5350686833dc9e366dc695416548b780381eefe1f3f7"
+      "sha256": "eaaf4c62a43ae3352b3920e353c1264ba9e1aebdaaa1ded2fd418dc61015bade"
     },
     {
       "path": "deepseek/dsh-brewpage-1.0.0.tgz",
@@ -300,12 +304,16 @@
       "sha256": "19416d83799a7d4bd1828197734a8e6c9d800a9c264573582724e48a73261c0e"
     },
     {
+      "path": "deepseek/dsh-brewpage-1.1.6.tgz",
+      "sha256": "8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13"
+    },
+    {
       "path": "deepseek/metadata-verification.json",
       "sha256": "11b0093c667e0ea113b2e5dd0cba9d34bbd9b50533c98a297240c158ce41a884"
     },
     {
       "path": "deepseek/package.json",
-      "sha256": "e64b0d75a547fd1869ee2c456482e189a9d9096e0086d8e094964101b47967a8"
+      "sha256": "07b39133af1530f1f9907ce2fa0a7826473bb0f3cd943dabdc882d77f6fb5c98"
     },
     {
       "path": "deepseek/refresh-verification-1.0.2.json",
@@ -360,6 +368,10 @@
       "sha256": "b5526e022432f6af51e16afa681dff6fdcb96121a314a186f6dc60eb4cd691e5"
     },
     {
+      "path": "deepseek/refresh-verification-1.1.6.json",
+      "sha256": "14e28d9bce84031cbc3984a2ea3090d5b422c0f52ac97f9f03c9ed99321b0ebf"
+    },
+    {
       "path": "deepseek/skills/brewpage-publish/SKILL.md",
       "sha256": "8d80788a1f8f7b35a1d69e50aeaeaf9c5706bc6cbbc94ce8278a0de7d69ba923"
     },
@@ -373,11 +385,11 @@
     },
     {
       "path": "deepseek/skills/brewpage-publish/upstream/README.md",
-      "sha256": "27637fc008a7aa0c1fd865d8c5a160ff83e728a45aa320a8c53f4f8ce100e4af"
+      "sha256": "7c6532c058e3a221ba75fdbb26c1a848cf29a75764cad24509a43f409dd9c603"
     },
     {
       "path": "deepseek/skills/brewpage-publish/upstream/SKILL.md",
-      "sha256": "5d849ac41b3985f03ccd484f5439d7a40121f23385974ea52226d32e86afbb41"
+      "sha256": "5788c064f625e23d63310434ab94a8e44e4c09ae44cd95871198c9fe8d066d51"
     },
     {
       "path": "deepseek/skills/brewpage-publish/upstream/references/custom-domain.md",
@@ -397,7 +409,7 @@
     },
     {
       "path": "deepseek/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "1089da37d7892089029c9b798dd0da6a141adb0574126e1dceb4734653b90c01"
+      "sha256": "a70d126aaa07d408f4c1239ae5265f7a026004fa71c7f9884854e800001cacaa"
     },
     {
       "path": "deepseek/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
@@ -429,7 +441,7 @@
     },
     {
       "path": "kimi/README.md",
-      "sha256": "308896f2a141e8dc202865234f9408f852844317e9e224acd8936525bf5a2e95"
+      "sha256": "fb62e80dea5df1d65a821512b884b30b1925fd47d345b17a26f705bcd9559a28"
     },
     {
       "path": "kimi/brewpage-kimi-code-1.0.0.zip",
@@ -484,8 +496,12 @@
       "sha256": "ba81ca6a8404f4c5f52fc608ba54a3f36d55cb524d57959c3e1917e2305ee9bb"
     },
     {
+      "path": "kimi/brewpage-kimi-code-1.1.6.zip",
+      "sha256": "77495f92df4d94e2c5ef115b5d2046188bb859bbce312e47c742f16072586f6f"
+    },
+    {
       "path": "kimi/brewpage-publish/kimi.plugin.json",
-      "sha256": "e9cb89d4505c7c7fa88aa599260e28efe13cb7ca8c30310695bbfb1aa2614167"
+      "sha256": "250b427b56ad627d39d0c4541daf70e12ef535051f6b62df5581fc3a968fa187"
     },
     {
       "path": "kimi/brewpage-publish/skills/brewpage-publish/LICENSE",
@@ -493,11 +509,11 @@
     },
     {
       "path": "kimi/brewpage-publish/skills/brewpage-publish/README.md",
-      "sha256": "5b1c474451f40c78ac05af4b4c8a1d94cb5d6d5b45193e5613bfced85b412388"
+      "sha256": "20f02e3ff15fc4274a2e32e89703ea4b1cc1a8b2b4ee5193535a3f1ae7534f75"
     },
     {
       "path": "kimi/brewpage-publish/skills/brewpage-publish/SKILL.md",
-      "sha256": "7c0154d6dc90694da033c3a0051dc574382fb7dcd96ccd223c6f9e50db9fb16e"
+      "sha256": "4d75d97cec7a5abdff142e3a5ff0b7fd39259eceb3ecd6cd301b1ffc04becaab"
     },
     {
       "path": "kimi/brewpage-publish/skills/brewpage-publish/references/custom-domain.md",
@@ -517,7 +533,7 @@
     },
     {
       "path": "kimi/brewpage-publish/skills/brewpage-publish/scripts/brewpage-lib.sh",
-      "sha256": "197715f81c8071fb6ec4f1dcd6590c054cbfaba4a9ea839ed870bc60103a09f4"
+      "sha256": "759efb7596e9c553ee4bebfc06720c66bad8b2ff4e6b63f600342be01b311211"
     },
     {
       "path": "kimi/brewpage-publish/skills/brewpage-publish/scripts/brewpage-run.sh",
@@ -533,7 +549,7 @@
     },
     {
       "path": "kimi/directory-manifest.json",
-      "sha256": "acf205c7bcf8bdfe9f21743e6699daf0ff6474877347df5b363d040d9cc27657"
+      "sha256": "fdf164f5b4d27c78dd9a707dd3272ed36732d0560134bb549508d4a68c5cc8d9"
     },
     {
       "path": "kimi/metadata-verification.json",
@@ -584,8 +600,12 @@
       "sha256": "783cdb7596d423654c20ede914223f5e26329efd1337256f5f2282a6b9fc390d"
     },
     {
+      "path": "kimi/refresh-verification-1.1.6.json",
+      "sha256": "94ae0f942b1ee8fee0ca5f7172c562a43a67bf6a00f873cb0839627beaab8347"
+    },
+    {
       "path": "kimi/source-hashes.json",
-      "sha256": "1c1475e527c93e0aa9ea52d37164444305d747a2cc32aaac13d66a4bf8f521d7"
+      "sha256": "43ae0927cae94261b5868968d67ff95f5c582378ab17561cc21d111358cc7719"
     },
     {
       "path": "kimi/verification.json",
@@ -593,7 +613,7 @@
     },
     {
       "path": "mistral/README.md",
-      "sha256": "39a4efbecce24154fd80670edc4459386a81e549a4782eb68d59f907f2eb12df"
+      "sha256": "e413119bfaeefc004ac50b7766e964bee6840dd0d693875d4a94b79ac6f79804"
     },
     {
       "path": "mistral/brewpage/LICENSE",
@@ -601,7 +621,7 @@
     },
     {
       "path": "mistral/brewpage/README.md",
-      "sha256": "3cdc72e1e9a02cf2bfbd63f7a7672f99a4f226bd8a5086a0c2f9865d420df18d"
+      "sha256": "0351844c04ccd05ca246aedbcb1db29092700832e9255729e6b9a5535b4e75b5"
     },
     {
       "path": "mistral/brewpage/mcp.json",
@@ -609,7 +629,7 @@
     },
     {
       "path": "mistral/brewpage/plugin.json",
-      "sha256": "af8baf2a9001fa5bf6479456795aab70f61bc9094149de5b89349b54d79e4537"
+      "sha256": "11267b5dd436665e891f16361b2876b8fa4b6d3b76b4e2ce976fcdf685bf3f86"
     },
     {
       "path": "mistral/brewpage/skills/brewpage-publish/SKILL.md",
@@ -625,11 +645,11 @@
     },
     {
       "path": "mistral/brewpage/skills/brewpage-publish/upstream/README.md",
-      "sha256": "88d0b3822b9db11fcf5ba22d57d52fb37cb95d24cfc53cfec3734d11056c634a"
+      "sha256": "c356d1ef8df45e5522d595df6dee6cab6e88190f8ee93844a0a7d9556e2c5e2b"
     },
     {
       "path": "mistral/brewpage/skills/brewpage-publish/upstream/SKILL.md",
-      "sha256": "6cfbc186799cd20d200d0cd2bd20b5550d8658a7d405f426ca7c34766a01bd3e"
+      "sha256": "32d51300470a61c25264baa8167363ce1fcd48c7bcd20c326b1b3569a4249dff"
     },
     {
       "path": "mistral/brewpage/skills/brewpage-publish/upstream/references/custom-domain.md",
@@ -649,7 +669,7 @@
     },
     {
       "path": "mistral/brewpage/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "927381f5c9042eaf1da6b5d9141108940d6294f9477b0c4bcce14e2c93d4e1ff"
+      "sha256": "163451add70dad2afed4b6b0e1b02b8eb6d2f3847fd43e9dcc61e86199ef57ee"
     },
     {
       "path": "mistral/brewpage/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
@@ -716,6 +736,10 @@
       "sha256": "00e1df72b536734d71d659a5f3640182cee206a97982be36b98726d56c0ad4ce"
     },
     {
+      "path": "mistral/brewpage-vibe-1.1.6.zip",
+      "sha256": "a07d310f11640afc2ba4b1d51950e46455a574a4428390176ca9aac1be648f4a"
+    },
+    {
       "path": "mistral/manifest-1.0.0.json",
       "sha256": "3c7235a67968e0565d5d9ee90db00d7ee1c8dd939c4faf5fe76dbff93235b620"
     },
@@ -764,8 +788,12 @@
       "sha256": "f187d640af89827ad3b1a185d372164d44678c28f33db4ebbeb216ce19fab78b"
     },
     {
-      "path": "mistral/manifest.json",
+      "path": "mistral/manifest-1.1.5.json",
       "sha256": "c934a189c70b22e4c08d311b72def9c27314f16e2c788845cf67488bb1c0a9ba"
+    },
+    {
+      "path": "mistral/manifest.json",
+      "sha256": "262054e8410ecf03b6a239f5a50b5d11e06ee087fdd6bfd6b80817a638ed534e"
     },
     {
       "path": "mistral/validation-1.0.0.json",
@@ -816,8 +844,12 @@
       "sha256": "4150376a4692310e900acc445bd0fe7b4ad1bf093ca84c4cf3f2f19fb76aecc1"
     },
     {
-      "path": "mistral/validation.json",
+      "path": "mistral/validation-1.1.5.json",
       "sha256": "84f19016616d05677611b98c70c3b8ea1a0ce16c9941c2ade4cc60f346a2a2af"
+    },
+    {
+      "path": "mistral/validation.json",
+      "sha256": "c308cd26a29bb1cf895c71585183b09ffc6db4ec7bdb8c5c817d7c0f8177b7fb"
     },
     {
       "path": "mistral/verify-isolation.py",
@@ -829,7 +861,7 @@
     },
     {
       "path": "qwen/README.md",
-      "sha256": "470c21bb756cab6dbc98841da2e34ba3f19ad319da1014c3e198090eb84431ce"
+      "sha256": "88aaf48fd5c9644892d3624cf352f650d20a49b91fc0afa94471237c41ea4560"
     },
     {
       "path": "qwen/brewpage-qwen-1.0.1.zip",
@@ -888,6 +920,10 @@
       "sha256": "7a807eb8be36475aed554767a0fc7a4641f23979d928df434a1d16db2e7303f6"
     },
     {
+      "path": "qwen/brewpage-qwen-1.1.6.zip",
+      "sha256": "05e1aeac65fb5330931916f03c72ca6d56c85d1aad85e4f6c4d65e77e3c8e87e"
+    },
+    {
       "path": "qwen/manifest-1.0.1.json",
       "sha256": "4f14815b3b5c63327432461efed47db2089bba80a2dd9958435db703b22ab855"
     },
@@ -940,8 +976,12 @@
       "sha256": "588d60b7fb9541e238c6e9e68ba01c968d37e0adef35c4fdd451dc4c195f7e9f"
     },
     {
-      "path": "qwen/manifest.json",
+      "path": "qwen/manifest-1.1.5.json",
       "sha256": "6487399ca3c14ff8bee658e7d4cbed12888111c117b3761329c376a3bba9ace0"
+    },
+    {
+      "path": "qwen/manifest.json",
+      "sha256": "ce5361088c54559c98a3a1980edec606e473147b421fc19c8662ec635f37f15e"
     },
     {
       "path": "qwen/mcp.json",
@@ -949,7 +989,7 @@
     },
     {
       "path": "qwen/plugin.json",
-      "sha256": "43a37632bd8c17df59c4ae257edb64b3d351d093cab0dbdb0ffe859bb4ea6078"
+      "sha256": "6a7b48b1d45e78230675bfe253584605d556c369e7f8f713a5d60ab825da4e8d"
     },
     {
       "path": "qwen/refresh-verification-1.0.2.json",
@@ -1004,6 +1044,10 @@
       "sha256": "e22837a142f58d042ba3410f7e83003e038c5076176c993ba9edfe5d2e70b8bd"
     },
     {
+      "path": "qwen/refresh-verification-1.1.6.json",
+      "sha256": "14dd3552d669191af8838616df656739428446c6a414cf038251d7ccaaa1fc43"
+    },
+    {
       "path": "qwen/skills/brewpage-publish/SKILL.md",
       "sha256": "7269905e6213a69cd838700a874d670c2971d7d84f56856870990edc4e953800"
     },
@@ -1017,11 +1061,11 @@
     },
     {
       "path": "qwen/skills/brewpage-publish/upstream/README.md",
-      "sha256": "848dc8810cc5cd57e0bb63ee903fa54db1f294f90c7165b2214eef12e004d320"
+      "sha256": "7ce62468fcb1f8124db007ee2ac25055a9ca94da323ac5925fa3d8e539fb034f"
     },
     {
       "path": "qwen/skills/brewpage-publish/upstream/SKILL.md",
-      "sha256": "70b82177295583a1843a0f9227eebeaa2788169c86b32ec2fc9ddb6a07e210b8"
+      "sha256": "9e73bf509a5514e79c4ee82a0130e9cf619c386e2aeb6e5400f1a9b0d91fab41"
     },
     {
       "path": "qwen/skills/brewpage-publish/upstream/references/custom-domain.md",
@@ -1041,7 +1085,7 @@
     },
     {
       "path": "qwen/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "0dd79fb3d8ee3d3f4b877c6e3d4756642ac11e58a17af326d2d4618db3d33f32"
+      "sha256": "74e9f5c72630e727f59a7e0dc7322c9b3a8f589e5d67d83fc4009248ded82dbf"
     },
     {
       "path": "qwen/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
@@ -1073,11 +1117,11 @@
     },
     {
       "path": "skills/brewpage-publish/README.md",
-      "sha256": "b0b0274dd36f4fc9998a5199aa581fa00255d218f9878461af9e49161a6fb247"
+      "sha256": "ebd337161a59ce17d5223c25a1fd00250e0d57a17d7a25eb0d8139b72f05140b"
     },
     {
       "path": "skills/brewpage-publish/SKILL.md",
-      "sha256": "b710d666ba1d7df88aa045dd17249265868c40c41a80517c8cf06cf13a74b465"
+      "sha256": "accf0b4b60a1a3b38bd20ae0202667482db376f3ccfa91786962c66f230b70a9"
     },
     {
       "path": "skills/brewpage-publish/references/custom-domain.md",
@@ -1097,7 +1141,7 @@
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-lib.sh",
-      "sha256": "9ccb069c97278a8bdccca320e9beb6c97bd3da861c17ec5c74a938522ed545f2"
+      "sha256": "8f558eacda5dcc98d55fe16b3fdad450ac4c03a09cb3200e0a7f8cb5ffec0d8d"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-run.sh",
@@ -1113,7 +1157,7 @@
     },
     {
       "path": "yandex/README.md",
-      "sha256": "0e8672be8ba85b4ccb752a136d2a3cfb56005c41d10812097fa762d3cce58dca"
+      "sha256": "47404ad63898cc496d4c030d26df454f5b05e23118e6797c611f5d7e943000e7"
     },
     {
       "path": "yandex/brewpage-publish/SKILL.md",
@@ -1125,11 +1169,11 @@
     },
     {
       "path": "yandex/brewpage-publish/upstream/README.md",
-      "sha256": "2a0d9df51a82687696eaf69508085096e55774a768d4987bde8a8eaee70d5869"
+      "sha256": "7c08c5cd0747c532f6dd2c16d30b24d9cdee2f561e3fab7e885b85b51001cca5"
     },
     {
       "path": "yandex/brewpage-publish/upstream/SKILL.md.source",
-      "sha256": "a2db790544b77cff0f2beb9ec1db10365d971ebf2d2af08d086b11f3bf709a25"
+      "sha256": "3be534824944b78b8bae1ddbf11d0f04a0130b8c500cdfe1fd14aa038e0a681a"
     },
     {
       "path": "yandex/brewpage-publish/upstream/references/custom-domain.md",
@@ -1149,7 +1193,7 @@
     },
     {
       "path": "yandex/brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "f0f56cd2c47c528712636dbbee3fb5007adc7966431fef58add95812c92ab1d9"
+      "sha256": "bc4edbbc24f74f7c21409f0c180db58f430b480a0ef96647a7367c2349a415e3"
     },
     {
       "path": "yandex/brewpage-publish/upstream/scripts/brewpage-run.sh",
@@ -1165,7 +1209,7 @@
     },
     {
       "path": "yandex/manifest.json",
-      "sha256": "c1e416597c4623ec917ee3790b44f465622aa960946446008fee36ac7dd77adb"
+      "sha256": "54187d57a50b86d9c4bb8fea5bacb390f441e751524ffcf44698159d2858494b"
     },
     {
       "path": "yandex/yandex-brewpage-publish-v1.0.1.zip",
@@ -1214,48 +1258,52 @@
     {
       "path": "yandex/yandex-brewpage-publish-v1.1.5.zip",
       "sha256": "fc8d1ed24f449521e219092ef1c9bd84043952d1b2bff24a4817ecdffba955c8"
+    },
+    {
+      "path": "yandex/yandex-brewpage-publish-v1.1.6.zip",
+      "sha256": "10388aed524edec7ff69b4ece5fcea327832ef8098319f3bf514294e462c0b7b"
     }
   ],
   "release_assets": [
     {
-      "path": "qwen/brewpage-qwen-1.1.5.zip",
-      "name": "brewpage-qwen-1.1.5.zip",
-      "sha256": "7a807eb8be36475aed554767a0fc7a4641f23979d928df434a1d16db2e7303f6",
-      "bytes": 68033,
+      "path": "qwen/brewpage-qwen-1.1.6.zip",
+      "name": "brewpage-qwen-1.1.6.zip",
+      "sha256": "05e1aeac65fb5330931916f03c72ca6d56c85d1aad85e4f6c4d65e77e3c8e87e",
+      "bytes": 68212,
       "archive_files": 18
     },
     {
-      "path": "deepseek/dsh-brewpage-1.1.5.tgz",
-      "name": "dsh-brewpage-1.1.5.tgz",
-      "sha256": "19416d83799a7d4bd1828197734a8e6c9d800a9c264573582724e48a73261c0e",
-      "bytes": 59799,
+      "path": "deepseek/dsh-brewpage-1.1.6.tgz",
+      "name": "dsh-brewpage-1.1.6.tgz",
+      "sha256": "8fd587b0ff3f646dffd72fd678ded7158d51a41a3ebbfbaded8c9978815b9f13",
+      "bytes": 59960,
       "archive_files": 21
     },
     {
-      "path": "mistral/brewpage-vibe-1.1.5.zip",
-      "name": "brewpage-vibe-1.1.5.zip",
-      "sha256": "00e1df72b536734d71d659a5f3640182cee206a97982be36b98726d56c0ad4ce",
-      "bytes": 62307,
+      "path": "mistral/brewpage-vibe-1.1.6.zip",
+      "name": "brewpage-vibe-1.1.6.zip",
+      "sha256": "a07d310f11640afc2ba4b1d51950e46455a574a4428390176ca9aac1be648f4a",
+      "bytes": 62546,
       "archive_files": 17
     },
     {
-      "path": "kimi/brewpage-kimi-code-1.1.5.zip",
-      "name": "brewpage-kimi-code-1.1.5.zip",
-      "sha256": "ba81ca6a8404f4c5f52fc608ba54a3f36d55cb524d57959c3e1917e2305ee9bb",
-      "bytes": 56299,
+      "path": "kimi/brewpage-kimi-code-1.1.6.zip",
+      "name": "brewpage-kimi-code-1.1.6.zip",
+      "sha256": "77495f92df4d94e2c5ef115b5d2046188bb859bbce312e47c742f16072586f6f",
+      "bytes": 56300,
       "archive_files": 12
     },
     {
-      "path": "common/mistral-work-brewpage-publish-v1.1.5.zip",
-      "name": "mistral-work-brewpage-publish-v1.1.5.zip",
-      "sha256": "683ff01d142f241285c287e51ea6a0415ccb60dbcd4a7bc0820c56b069eb6d52",
-      "bytes": 57733,
+      "path": "common/mistral-work-brewpage-publish-v1.1.6.zip",
+      "name": "mistral-work-brewpage-publish-v1.1.6.zip",
+      "sha256": "56b2c982b3a1831f2190901eaa86fd41b48d99b1f18c5a2876a1869174a9ab0f",
+      "bytes": 57734,
       "archive_files": 13
     },
     {
-      "path": "yandex/yandex-brewpage-publish-v1.1.5.zip",
-      "name": "yandex-brewpage-publish-v1.1.5.zip",
-      "sha256": "fc8d1ed24f449521e219092ef1c9bd84043952d1b2bff24a4817ecdffba955c8",
+      "path": "yandex/yandex-brewpage-publish-v1.1.6.zip",
+      "name": "yandex-brewpage-publish-v1.1.6.zip",
+      "sha256": "10388aed524edec7ff69b4ece5fcea327832ef8098319f3bf514294e462c0b7b",
       "bytes": 57511,
       "archive_files": 12
     },
@@ -1274,41 +1322,41 @@
     "Original eleven-file skill is byte-identical to upstream 66ea30dd; host packages deviate only in the User-Agent value."
   ],
   "baseline_release": {
-    "url": "https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/tag/v1.1.4",
-    "source_archive_sha256": "3856846fec18f085299de143bfbe3f7757c2bb041df931df4b48d8a565f9ade4",
-    "source_inventory_sha256": "91499f256bbf3baae6585b2af1856126d6f888f33154056be1ac588d2c3fc7ff"
+    "url": "https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/tag/v1.1.5",
+    "source_archive_sha256": "af520c79efdc6876dc2101b32638a788fbf002b12de6f2f6d677248c94acb1a2",
+    "source_inventory_sha256": "9707f0bc4fd35a5e2e12e0a069e86fb2723418c4a19fc25a8748a10cd1a6df17"
   },
   "verification_assets": [
     {
-      "path": "qwen/refresh-verification-1.1.5.json",
-      "name": "qwen-refresh-verification-1.1.5.json",
-      "sha256": "e22837a142f58d042ba3410f7e83003e038c5076176c993ba9edfe5d2e70b8bd"
+      "path": "qwen/refresh-verification-1.1.6.json",
+      "name": "qwen-refresh-verification-1.1.6.json",
+      "sha256": "14dd3552d669191af8838616df656739428446c6a414cf038251d7ccaaa1fc43"
     },
     {
-      "path": "deepseek/refresh-verification-1.1.5.json",
-      "name": "deepseek-refresh-verification-1.1.5.json",
-      "sha256": "b5526e022432f6af51e16afa681dff6fdcb96121a314a186f6dc60eb4cd691e5"
+      "path": "deepseek/refresh-verification-1.1.6.json",
+      "name": "deepseek-refresh-verification-1.1.6.json",
+      "sha256": "14e28d9bce84031cbc3984a2ea3090d5b422c0f52ac97f9f03c9ed99321b0ebf"
     },
     {
-      "path": "kimi/refresh-verification-1.1.5.json",
-      "name": "kimi-refresh-verification-1.1.5.json",
-      "sha256": "783cdb7596d423654c20ede914223f5e26329efd1337256f5f2282a6b9fc390d"
+      "path": "kimi/refresh-verification-1.1.6.json",
+      "name": "kimi-refresh-verification-1.1.6.json",
+      "sha256": "94ae0f942b1ee8fee0ca5f7172c562a43a67bf6a00f873cb0839627beaab8347"
     },
     {
       "path": "mistral/validation.json",
-      "name": "mistral-vibe-validation-1.1.5.json",
-      "sha256": "84f19016616d05677611b98c70c3b8ea1a0ce16c9941c2ade4cc60f346a2a2af"
+      "name": "mistral-vibe-validation-1.1.6.json",
+      "sha256": "c308cd26a29bb1cf895c71585183b09ffc6db4ec7bdb8c5c817d7c0f8177b7fb"
     }
   ],
   "user_agents": {
-    "qwen": "brewpage-qwen/1.1.5 (+https://brewpage.app)",
-    "deepseek": "brewpage-deepseek/1.1.5 (+https://brewpage.app)",
-    "mistral-vibe": "brewpage-mistral-vibe/1.1.5 (+https://brewpage.app)",
-    "kimi": "brewpage-kimi/1.1.5 (+https://brewpage.app)",
-    "yandex": "brewpage-yandex/1.1.5 (+https://brewpage.app)",
-    "mistral-work": "brewpage-mistral-work/1.1.5 (+https://brewpage.app)",
-    "gitverse": "brewpage-gitverse/1.1.5 (+https://brewpage.app)",
-    "sourcecraft": "brewpage-sourcecraft/1.1.5 (+https://brewpage.app)",
+    "qwen": "brewpage-qwen/1.1.6 (+https://brewpage.app)",
+    "deepseek": "brewpage-deepseek/1.1.6 (+https://brewpage.app)",
+    "mistral-vibe": "brewpage-mistral-vibe/1.1.6 (+https://brewpage.app)",
+    "kimi": "brewpage-kimi/1.1.6 (+https://brewpage.app)",
+    "yandex": "brewpage-yandex/1.1.6 (+https://brewpage.app)",
+    "mistral-work": "brewpage-mistral-work/1.1.6 (+https://brewpage.app)",
+    "gitverse": "brewpage-gitverse/1.1.6 (+https://brewpage.app)",
+    "sourcecraft": "brewpage-sourcecraft/1.1.6 (+https://brewpage.app)",
     "original-skill": "ClaudeCode/6.13.8 (+https://brewpage.app)"
   },
   "upstream_members": [

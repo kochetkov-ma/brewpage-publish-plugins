@@ -955,6 +955,82 @@
       "source_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
       "user_agent": "brewpage-mistral-work/1.1.5 (+https://brewpage.app)",
       "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
+    },
+    {
+      "provider": "Mistral Work",
+      "version": "1.1.6",
+      "folder": "mistral-work",
+      "zip": "mistral-work-brewpage-publish-v1.1.6.zip",
+      "zip_layout": "SKILL.md at archive root; unchanged source files under upstream/",
+      "sha256": "56b2c982b3a1831f2190901eaa86fd41b48d99b1f18c5a2876a1869174a9ab0f",
+      "adaptation": "The active instruction keeps publishing within compatible connected tools and requires private result delivery.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "bd8e68d005b0f59f29d5b46db614b7dd520217b1862643caebfa016ecadf0c51"
+        },
+        {
+          "path": "upstream/LICENSE",
+          "sha256": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84"
+        },
+        {
+          "path": "upstream/README.md",
+          "sha256": "36f3eba79a37d559f01a722e2982c8c770a8039dac4b5e76253561ac967122de"
+        },
+        {
+          "path": "upstream/SKILL.md",
+          "sha256": "2bedd5dc58d9d52b49cde5355dd659878319c4d26053132a8ed1149ee292ee28"
+        },
+        {
+          "path": "upstream/references/custom-domain.md",
+          "sha256": "cac818abac9021f9b7d4583ccecda240dd4a71d9f74f4753c83fc2abdd80f0ef"
+        },
+        {
+          "path": "upstream/references/ownership.md",
+          "sha256": "22aeaefc11f5e1766f8256446eb8ccba54a73696f441974341dd2fbefea00776"
+        },
+        {
+          "path": "upstream/references/page-data.md",
+          "sha256": "03d3027b22978adc332e92513aede535f1a8481643788341db422ca92dec522b"
+        },
+        {
+          "path": "upstream/references/publishing.md",
+          "sha256": "b72f155e2edb4129b4828f98994373a556a2faab826f3ead1f53ae1e9568512a"
+        },
+        {
+          "path": "upstream/scripts/brewpage-lib.sh",
+          "sha256": "fa98d2864213a87510985c21df9af55097ffb10aac834ad32be59b067441e00d"
+        },
+        {
+          "path": "upstream/scripts/brewpage-run.sh",
+          "sha256": "df67781602b2d846a49b944ff5cc592ca1d448e67afb3a18cf239554208d4d4e"
+        },
+        {
+          "path": "upstream/scripts/history.py",
+          "sha256": "3ea0d6c014a4b83bd1cc29c16c407f3a3b68ebd253b6e2a1ed031157216acba0"
+        },
+        {
+          "path": "upstream/scripts/publish.mjs",
+          "sha256": "e33d465050071d1880b924f22ac3bb440ed22e65b4c7a69299889fef7478a5f4"
+        }
+      ],
+      "validation": {
+        "zip_crc": "pass",
+        "zip_roundtrip_files": 13,
+        "upstream_source_hashes_match": 11,
+        "portable_body_sha256": "d6f6efd78461b24b1ea8929c6bdfeadc72170848539b51bc762bce0a9c23d14c",
+        "portable_body_chars": 4651,
+        "native_saved_instruction_body_is_separate_surface": true,
+        "native_import": "not repeated",
+        "runtime_publish": "not run"
+      },
+      "source_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
+      "user_agent": "brewpage-mistral-work/1.1.6 (+https://brewpage.app)",
+      "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
     }
   ]
 }

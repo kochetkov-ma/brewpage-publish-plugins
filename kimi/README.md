@@ -5,11 +5,11 @@
 
 Part of [BrewPage publishing plugins](https://github.com/kochetkov-ma/brewpage-publish-plugins#readme) for [BrewPage](https://brewpage.app).
 
-Version 1.1.5 packages the native `kimi.plugin.json` and eleven skill files from [claude-brewcode v6.13.8](https://github.com/kochetkov-ma/claude-brewcode/tree/66ea30dde0553a5984be446ffc9b59b28f2b9505/skills/brewpage-publish), including four recipes. The bundled files differ from that commit only in the User-Agent `brewpage-kimi/1.1.5 (+https://brewpage.app)`. Kimi controls the User-Agent for its connected MCP requests.
+Version 1.1.6 packages the native `kimi.plugin.json` and eleven skill files from [claude-brewcode v6.13.8](https://github.com/kochetkov-ma/claude-brewcode/tree/66ea30dde0553a5984be446ffc9b59b28f2b9505/skills/brewpage-publish), including four recipes. The bundled files differ from that commit only in the User-Agent `brewpage-kimi/1.1.6 (+https://brewpage.app)`. Kimi controls the User-Agent for its connected MCP requests.
 
 ## Install
 
-Extract [brewpage-kimi-code-1.1.5.zip](brewpage-kimi-code-1.1.5.zip) into a directory named `brewpage-publish`, then install that directory in Kimi Code.
+Extract [brewpage-kimi-code-1.1.6.zip](brewpage-kimi-code-1.1.6.zip) into a directory named `brewpage-publish`, then install that directory in Kimi Code.
 
 ```text
 /plugins install /absolute/path/to/brewpage-publish
@@ -21,11 +21,13 @@ Extract [brewpage-kimi-code-1.1.5.zip](brewpage-kimi-code-1.1.5.zip) into a dire
 
 Use the bundled workflow to choose publication content, namespace, password and TTL. The native `skillInstructions` override selects connected BrewPage tools at `https://brewpage.app/mcp` exclusively. It leaves unsupported operations pending and asks directly for any missing namespace or password choice. The connected tools and Kimi's permissions govern execution.
 
+> **Remote MCP: sign-in recommended.** BrewPage works without signing in, so most AI clients never ask you to. Start sign-in once in your client, and the pages you publish there land in your BrewPage account: open them on any device and from every signed-in client. Without sign-in, each page is kept by an owner token that only that client holds. If the client offers it, start sign-in next to BrewPage in its MCP server list (often **Authenticate**). Steps for every client: https://brewpage.app/integrations#mcp-sign-in
+
 Before a write that can return a private management link or owner key, the skill verifies owner-only result delivery or a protected handoff. A create that may issue a key also needs private storage or owner-only delivery arranged in advance. The skill returns the exact reader link and relevant notices. It delivers the management link and any owner proof privately, and confirms storage through private readback. Anyone with the management link can edit or delete the page. If the outcome is uncertain, the skill checks the selected owner's receipt or inventory before another write.
 
 ## Verification
 
-[The 1.1.5 receipt](refresh-verification-1.1.5.json) records the twelve-file archive roundtrip, eleven synced upstream files and syntax checks. Fresh native import, model-driven publishing and private delivery on Kimi remain unverified for this version.
+[The 1.1.6 receipt](refresh-verification-1.1.6.json) records the twelve-file archive roundtrip, eleven synced upstream files and syntax checks. Fresh native import, model-driven publishing and private delivery on Kimi remain unverified for this version.
 
 ## Historical packages and checks
 
