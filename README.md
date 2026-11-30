@@ -94,3 +94,7 @@ Questions and problems: [info@brewpage.app](mailto:info@brewpage.app).
 
 MIT; see [LICENSE](LICENSE). The license covers the files in this repository,
 not the hosted BrewPage service or vendor products.
+
+---
+
+Also by the author: [Yasna](https://yasna.bot) — personal AI assistant for work and family: reminders, shopping, budget and plans in one chat on Telegram and MAX.
