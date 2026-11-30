@@ -1,0 +1,86 @@
+identity:
+  name: upload_file
+  author: brewpage
+  label:
+    en_US: Upload file
+description:
+  human:
+    en_US: Uploads a file to BrewPage and returns its HTTPS link and a private manage link. An .html or .md file becomes a web page.
+  llm: Upload a file (image, PDF, document, media, archive or text) to brewpage.app and return its link and a private manage link that only the user should receive. Private (unlisted) by default.
+parameters:
+  - name: file
+    type: file
+    required: true
+    label:
+      en_US: File
+    human_description:
+      en_US: The file to upload. Current size limits are listed at https://brewpage.app/api/limits.
+    llm_description: The file to upload.
+    form: llm
+  - name: filename
+    type: string
+    required: false
+    label:
+      en_US: File name
+    human_description:
+      en_US: Optional name with extension, for example report.pdf. Defaults to the name of the uploaded file.
+    llm_description: Optional file name with extension.
+    form: llm
+  - name: visibility
+    type: select
+    required: false
+    default: private
+    options:
+      - value: private
+        label:
+          en_US: Private (unlisted, anyone with the link)
+      - value: public
+        label:
+          en_US: Public (gallery and search engines)
+    label:
+      en_US: Visibility
+    human_description:
+      en_US: Private is unlisted and not indexed, but anyone with the link can open it. Public is listed in the BrewPage gallery and can be indexed.
+    llm_description: private (default) unless the user explicitly asks for a public, listed file. Never publish secrets or personal data as public.
+    form: llm
+  - name: ttl
+    type: number
+    required: false
+    min: 1
+    max: 90
+    label:
+      en_US: Lifetime (days)
+    human_description:
+      en_US: How many days the file stays online. Up to 30 without an account, up to 90 with a free profile owner token. Blank uses the default.
+    llm_description: Optional whole number of days the file stays online, 1 to 90.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    link:
+      type: string
+      description: HTTPS link to share.
+    manage_url:
+      type: string
+      description: Private manage link with full control of this file; give it only to its owner.
+    id:
+      type: string
+      description: Publication ID.
+    visibility:
+      type: string
+      description: private or public.
+    expires_at:
+      type: string
+      description: Expiry time, ISO 8601.
+    owner_token:
+      type: string
+      description: Owner token returned for this publication; keep it private.
+    reused_existing:
+      type: boolean
+      description: True when identical content returned an existing publication.
+    notices:
+      type: string
+      description: Advisories from BrewPage, if any.
+extra:
+  python:
+    source: tools/upload_file.py

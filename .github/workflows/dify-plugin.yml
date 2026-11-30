@@ -1,0 +1,56 @@
+name: Dify plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - integrations/dify-plugin/**
+      - .github/workflows/dify-plugin.yml
+  pull_request:
+    paths:
+      - integrations/dify-plugin/**
+      - .github/workflows/dify-plugin.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dify-plugin-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DIFY_CLI_VERSION: 0.6.16
+  DIFY_CLI_SHA256: f7778a1a9b3631e8716cd6d9071368d61bbece4bb2b2103bb1d9705ff1723a39
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: integrations/dify-plugin
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: 3.12.16
+      - name: Install pinned dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Test
+        run: python -m pytest -q -p no:cacheprovider tests
+      - name: Package with the pinned Dify CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/dify" "https://github.com/langgenius/dify-plugin-daemon/releases/download/${DIFY_CLI_VERSION}/dify-plugin-linux-amd64"
+          echo "${DIFY_CLI_SHA256}  $RUNNER_TEMP/dify" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/dify"
+          rm -rf tests/__pycache__ __pycache__ provider/__pycache__ tools/__pycache__
+          cd ..
+          "$RUNNER_TEMP/dify" plugin package ./dify-plugin -o "$RUNNER_TEMP/brewpage.difypkg"
+          unzip -Z1 "$RUNNER_TEMP/brewpage.difypkg" | sort > "$RUNNER_TEMP/members.txt"
+          cat "$RUNNER_TEMP/members.txt"
+          diff -u <(printf '%s\n' .difyignore LICENSE PRIVACY.md README.md _assets/icon.png brewpage_client.py main.py manifest.yaml provider/brewpage.py provider/brewpage.yaml requirements.txt tools/publish_page.py tools/publish_page.yaml tools/upload_file.py tools/upload_file.yaml | sort) "$RUNNER_TEMP/members.txt"

@@ -1,0 +1,28 @@
+identity:
+  author: brewpage
+  name: brewpage
+  label:
+    en_US: BrewPage
+  description:
+    en_US: Publish HTML or Markdown pages and upload files to BrewPage and get back a shareable HTTPS link. No signup or API key.
+  icon: icon.png
+  tags:
+    - productivity
+    - utilities
+credentials_for_provider:
+  owner_token:
+    type: secret-input
+    required: false
+    label:
+      en_US: Owner token (optional)
+    placeholder:
+      en_US: Leave blank to publish without an account
+    help:
+      en_US: Optional. Leave blank and each publication gets its own private manage link. Paste a token from a free BrewPage profile to keep publications in that profile and allow lifetimes up to 90 days.
+    url: https://account.brewpage.app
+tools:
+  - tools/publish_page.yaml
+  - tools/upload_file.yaml
+extra:
+  python:
+    source: provider/brewpage.py

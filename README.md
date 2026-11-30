@@ -34,6 +34,7 @@ custom domains and ownership. Both can be installed from a local checkout.
 | n8n workflow template | `integrations/n8n-templates/` | Import `brewpage-release-digest.json` as a workflow; no community node or credentials | [README](integrations/n8n-templates/README.md) |
 | AnythingLLM | `integrations/anythingllm-skill/` | Publish from an authenticated interactive chat in AnythingLLM 1.20.0. The guide covers direct installation, Hub imports and safe replacement. | [README](integrations/anythingllm-skill/README.md) |
 | Zapier | `integrations/zapier-app/` | Source of the Zapier integration; App Directory listing pending | [README](integrations/zapier-app/README.md) |
+| Dify | `integrations/dify-plugin/` | Tool plugin: build with `dify plugin package`, then install the `.difypkg` as a local package; Marketplace listing pending | [README](integrations/dify-plugin/README.md) |
 
 Every package states its pinned host versions, verification records and limits
 in its guide. [PROVENANCE.json](PROVENANCE.json) lists the source and release
