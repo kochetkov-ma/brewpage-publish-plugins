@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.5",
+  "version": "1.1.6",
   "catalog": "BuildWithClaude",
   "base": {
     "repository": "https://github.com/kochetkov-ma/brewpage-publish-plugins",
-    "tag": "brewpage-agent-plugin-v1.1.4",
-    "commit": "75b65c7fce2981beb236b2d52642bf8ff5830ad0",
+    "tag": "brewpage-agent-plugin-v1.1.5",
+    "commit": "e45138cf8e9239c90828ab27711cddc1e54e701b",
     "directory": "agent-plugin"
   },
   "upstream": {
@@ -14,14 +14,14 @@
     "directory": "openclaw/brewpage-publish",
     "memberManifestSha256": "081abaecbfcad77c4e99433d4d2705517eac78c38da97e7688d2ac6358ac4f30"
   },
-  "userAgent": "brewpage-agent-plugin/1.1.5 (+https://brewpage.app)",
+  "userAgent": "brewpage-agent-plugin/1.1.6 (+https://brewpage.app)",
   "hostEntry": "skills/brewpage-publish/SKILL.md",
   "hostPolicy": "User confirmation of visibility, password and expiry before each new upload. MCP preferred; authorized REST available.",
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
       "mode": "0644",
-      "sha256": "2f3532e3673c0c8722d9facc8f34f750dcc4ddedfaf7ea6745188625dd714809"
+      "sha256": "b49d2c08568eb2e81426bae4187681f10e8f890a004f007f03b03a88515dc0d5"
     },
     {
       "path": ".mcp.json",
@@ -36,7 +36,7 @@
     {
       "path": "README.md",
       "mode": "0644",
-      "sha256": "8ccd4b8db68b0f6fcf70cfb5267a65b0d0087e4d55073b4b56f50f7d313f4534"
+      "sha256": "0d5b698adc2311952b53a9c1f152dd6daf1efc435a2d7b3e858b322d06aa8383"
     },
     {
       "path": "assets/icon.svg",
@@ -51,12 +51,12 @@
     {
       "path": "skills/brewpage-publish/README.md",
       "mode": "0644",
-      "sha256": "7c1498a0f6fd84aec4424d8303e2781c9bc4294e921547cf253234593b8907aa"
+      "sha256": "6160eda3f9a8fe8172b29ebe6172b379f92bf1507c2e9a972fa296de726fba48"
     },
     {
       "path": "skills/brewpage-publish/SKILL.md",
       "mode": "0644",
-      "sha256": "7a8158c837e9251dfa71a6597c078f34c37edda2c0f838721ffda77a04e96217"
+      "sha256": "9138ec75d5285107b177622b06fd453f19c731dfd660276c56d9c053590e6240"
     },
     {
       "path": "skills/brewpage-publish/references/custom-domain.md",
@@ -86,7 +86,7 @@
     {
       "path": "skills/brewpage-publish/scripts/brewpage-lib.sh",
       "mode": "0644",
-      "sha256": "153a75a32542800a15fb28050f4e5d3c0d20e3091bc1f8977dab5ac783ae9d64"
+      "sha256": "4cf82e9c20ff276d57f50e7e217b8c7ab515016b70e33d8df9aac5f49823f25c"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-run.sh",
