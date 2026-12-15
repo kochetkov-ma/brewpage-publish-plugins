@@ -24,6 +24,6 @@ if [ -n "$git_dir" ]; then options+=(--git "$git_dir"); fi
 if [ -n "$upstream" ]; then options+=(--upstream "$upstream"); fi
 
 python3 "$here/release.py" vendor "${options[@]}"
-# npm writes deepseek/dsh-brewpage-<version>.tgz from package.json "files"; no lifecycle scripts, no network.
-(cd "$repo/deepseek" && npm pack --ignore-scripts > /dev/null)
+# Release files up to 1.1.6 list deepseek: npm writes its tarball from package.json "files"; no scripts, no network.
+if grep -q '"deepseek":' "$config"; then (cd "$repo/deepseek" && npm pack --ignore-scripts > /dev/null); fi
 python3 "$here/release.py" build "${options[@]}"

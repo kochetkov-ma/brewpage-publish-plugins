@@ -1,0 +1,36 @@
+{
+  "distribution_version": "1.2.0",
+  "baseline": "v1.1.6",
+  "upstream_commit": "ae24aad97822d50afc9c095f2093325cc4dca2d6",
+  "upstream_label": "claude-brewcode v6.16.1",
+  "skill_layout": "recipes",
+  "versions": {
+    "qwen": "1.2.0",
+    "mistral-vibe": "1.2.0",
+    "kimi": "1.2.0",
+    "yandex": "1.2.0",
+    "mistral-work": "1.2.0"
+  },
+  "catalog_versions": {
+    "gitverse": "1.2.0",
+    "sourcecraft": "1.2.0"
+  },
+  "tools": {
+    "python": "3.14.10",
+    "zlib": "1.2.12",
+    "node": "24.15.0",
+    "npm": "11.12.1"
+  },
+  "notes": {
+    "change": "Qwen Code connects the hosted MCP server https://brewpage.app/mcp instead of a local brewpage-mcp@3.0.0; the Qwen, Kimi and Mistral Vibe guides give one install route each and say where sign-in works; skill files change only in the User-Agent",
+    "limit": "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate.",
+    "isolation_asserts": "reader-safe receipt output, private receipt delivery with no printed owner key or management link, a declined-history receipt directory, protected recovery of unsaved owner proof, and refusal to upload reserved history and recovery files",
+    "mistral_work_adaptation": "The active instruction keeps publishing within compatible connected tools and requires private result delivery.",
+    "kimi_tests": {},
+    "kimi_note": "Kimi uses the connected BrewPage MCP tools. The host sets the MCP User-Agent.",
+    "kimi_limits": [
+      "Sign-in from Kimi Code 2.10.0 is refused by the BrewPage authorization server: Kimi puts the server name into its client name."
+    ],
+    "yandex_native_import": "pending native import of the 1.2.0 archive; prior provider evidence applies to its recorded version"
+  }
+}

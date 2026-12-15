@@ -99,10 +99,12 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf8')
 
 
-def refresh(repo, upstream, commit, version):
-    """Vendor the OpenClaw tree at commit into each add-on; current bytes must equal its recorded commit."""
+def refresh(repo, upstream, commit, version, only=None):
+    """Vendor the OpenClaw tree at commit into each add-on (or only one); current bytes must equal its recorded commit."""
     new = entries(upstream, commit, SOURCE)
     for folder, product in ADDONS.items():
+        if only and folder != only:
+            continue
         root = repo / folder
         provenance = load(root / 'PROVENANCE.json')
         old = entries(upstream, provenance['upstream']['commit'], SOURCE)
@@ -287,6 +289,7 @@ def main():
     parser.add_argument('--git', type=Path, default=ROOT, help='repository that holds the refs (default: this checkout)')
     parser.add_argument('--upstream', type=Path, help='local claude-brewcode clone (refresh, check)')
     parser.add_argument('--commit', help='full claude-brewcode commit to vendor (refresh)')
+    parser.add_argument('--only', choices=sorted(ADDONS), help='refresh this add-on alone (refresh)')
     parser.add_argument('--base-ref', help='released agent-plugin tag to rebase onto (catalog)')
     parser.add_argument('--version', help='new package version (refresh, catalog)')
     parser.add_argument('--ref', help='release tag to archive (zip)')
@@ -301,7 +304,7 @@ def main():
     if args.command == 'refresh':
         if not re.fullmatch(r'[0-9a-f]{40}', args.commit):
             fail('--commit must be a full commit hash')
-        refresh(args.repo, args.upstream, args.commit, args.version)
+        refresh(args.repo, args.upstream, args.commit, args.version, args.only)
     elif args.command == 'catalog':
         catalog(args.repo, args.git, args.base_ref, args.version)
     elif args.command == 'directory':

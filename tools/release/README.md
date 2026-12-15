@@ -1,7 +1,7 @@
 # Release tooling for the AI-agent packages
 
-Rebuilds everything a release of the six host packages (`qwen/`, `deepseek/`,
-`mistral/`, `kimi/`, `yandex/`, `common/`) derives from the hand-written files:
+Rebuilds everything a release of the five host packages (`qwen/`, `mistral/`,
+`kimi/`, `yandex/`, `common/`) derives from the hand-written files:
 the vendored publishing skill, the archives, the manifests and receipts,
 `PROVENANCE.json` and `SHASUMS256.txt`. The add-on packages `agent-plugin/`,
 `integrations/antigravity-plugin/` and `catalogs/buildwithclaude/` have their own
@@ -19,9 +19,10 @@ release assets byte for byte.
 | --- | --- |
 | `releases/<version>.json` | Inputs of one release |
 | `release.py` | `vendor`, `build`, `outputs`, `assets` (and `reset`, used by `check.sh`) |
-| `generate.sh` | `vendor`, `npm pack` in `deepseek/`, `build`; writes into the checkout |
+| `generate.sh` | `vendor`, `build`; writes into the checkout |
 | `check.sh` | Rebuilds a committed release in a temp dir and compares; the checkout is only read |
 | `addons.py` | Add-on packages: `refresh`, `catalog`, `directory`, `zip`, `check` |
+| `lint.py` | CI check of all host folders: hosted MCP by default, no old pins, archives match their sources |
 
 ## Inputs
 
@@ -39,10 +40,8 @@ One release file per release, `releases/<distribution version>.json`:
 | `tools` | Exact Python, zlib, Node and npm versions; the scripts refuse to run with others |
 | `notes` | Release wording that goes into the receipts and manifests |
 
-`notes.deepseek_verify_native` is the result of the by-hand native check in
-`deepseek/README.md` (it installs the Harness from npm); the build records the
-text and does not run that check. Everything else the receipts call `pass` is
-run by `build`.
+Release files up to 1.1.6 also list `deepseek`; `check.sh` still rebuilds them with it.
+Everything the receipts call `pass` is run by `build`.
 
 Archive bytes depend on the toolchain (zlib output, `zipfile` headers, npm
 tarball layout), so `tools` pins it. 1.0.5 was built with Python 3.14.10,
@@ -59,8 +58,8 @@ distribution version.
 
 1. Write `tools/release/releases/X.json` (copy the previous one).
 2. Edit by hand what the release changes: package versions in
-   `qwen/plugin.json`, `deepseek/package.json`, `mistral/brewpage/plugin.json`
-   and `kimi/brewpage-publish/kimi.plugin.json`, the host `SKILL.md` adapters,
+   `qwen/plugin.json`, `mistral/brewpage/plugin.json` and
+   `kimi/brewpage-publish/kimi.plugin.json`, the host `SKILL.md` adapters,
    `verify-isolation.py`, the package READMEs and the root `README.md`.
 3. Generate:
 
@@ -87,26 +86,24 @@ distribution version.
 `python3 tools/release/release.py outputs --config tools/release/releases/X.json`
 prints the exact list. In short:
 
-- the configured skill members in each of the seven package folders, plus the two
+- the configured skill members in each of the six package folders, plus the two
   code-host catalog folders when `catalog_versions` is set (upstream bytes;
   host packages differ only in the User-Agent value). The SourceCraft
   `SKILL.md` above its `upstream/` is hand-written; `build` checks its
   frontmatter, that every `{{ input }}` is declared, and its User-Agent
-- the new archive of every package, `common/brewpage-publish.zip` and the
-  DeepSeek npm tarball
+- the new archive of every package and `common/brewpage-publish.zip`
 - `common/manifest.json`, `qwen/manifest.json`, `mistral/manifest.json`,
   `yandex/manifest.json` and the kept copies `qwen/manifest-<previous>.json`,
   `mistral/manifest-<previous>.json`, `mistral/validation-<previous>.json`
-- `qwen/refresh-verification-<v>.json`, `deepseek/refresh-verification-<v>.json`,
-  `kimi/refresh-verification-<v>.json`, `mistral/validation.json`
-- `deepseek/directory-manifest.json`, `kimi/directory-manifest.json`,
-  `kimi/source-hashes.json`
+- `qwen/refresh-verification-<v>.json`, `kimi/refresh-verification-<v>.json`,
+  `mistral/validation.json`
+- `kimi/directory-manifest.json`, `kimi/source-hashes.json`
 - `PROVENANCE.json`, `SHASUMS256.txt`
 - release only, not committed: `brewpage-publish-plugins-<X>.zip`, the source
   snapshot of the release commit, written by `assets`
 
 Archive conventions: deflate, byte-sorted entry names, entry date 2026-01-01,
-executable bit from the file mode. Qwen, Mistral Vibe and DeepSeek retain their
+executable bit from the file mode. Qwen and Mistral Vibe retain their
 baseline host files and take the vendored skill members from the selected layout.
 
 ## Verify
@@ -131,15 +128,11 @@ bash tools/release/check.sh tools/release/releases/1.0.5.json --ref v1.0.5 --ass
 
 `build` itself runs the checks the receipts cite: source bytes against raw
 GitHub, `bash -n`, `node --check`, Python compile, the credential pattern
-scan, archive CRC and roundtrip, the isolation verifiers
-`qwen/verify-isolation.py` and `deepseek/verify-isolation.py`, and
+scan, archive CRC and roundtrip, `qwen/verify-isolation.py` and
 `mistral/brewpage/skills/brewpage-publish/run.py --check-isolation`.
 
 ## Steps that stay by hand
 
-- DeepSeek native check (`deepseek/README.md`). It needs the new tarball: run
-  step 3, run the check against `deepseek/dsh-brewpage-<v>.tgz`, write its
-  result into `notes.deepseek_verify_native`, run step 3 again.
 - GitHub release: tag `vX` on the release commit, title
   `BrewPage publishing plugins X`, people-facing notes, and every file of the
   `assets` directory uploaded (`gh release create vX <dir>/*`).
@@ -163,6 +156,7 @@ upstream commit.
    `agent-plugin/.claude-plugin/plugin.json`, `agent-plugin/.cursor-plugin/plugin.json`
    and `integrations/antigravity-plugin/plugin.json`, and the versions in both READMEs.
 2. `python3 tools/release/addons.py refresh --upstream ../claude-brewcode --commit SHA --version V`
+   (`--only integrations/antigravity-plugin` moves Antigravity alone)
    rewrites the vendored files and both `PROVENANCE.json`. It refuses when a
    vendored file differs from its recorded upstream or an upstream member was
    removed; a member added upstream is vendored as a new file.
@@ -189,8 +183,7 @@ for byte, with the same mode.
 
 Since 1.2.0 `deepseek/` is released alone on the tag `dsh-brewpage@X`, the form the
 Harness index generator reads for one package of a repository. `PROVENANCE.json` and
-`SHASUMS256.txt` keep describing the last `vX` release. `release.py` still lists
-`deepseek` among its six packages; take it out there before the next `vX` release.
+`SHASUMS256.txt` describe the `vX` releases, which no longer include it.
 
 1. Edit `version` in `deepseek/package.json` and write `deepseek/release-X.json`
    (`version`, `upstream_commit`, `change`, `verification`). Keep `engines.dsh` open
@@ -228,6 +221,6 @@ push there is a new version for its review. After an edit:
 
 ## Limits
 
-All six host packages move to a new version in one release and take the same
+All five host packages move to a new version in one release and take the same
 upstream commit. A release that changes host-owned archive members needs an
 explicit update to the member selection in `release.py`.
