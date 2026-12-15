@@ -1,0 +1,82 @@
+name: DeepSeek npm
+
+# Publishes the tarball of a dsh-brewpage@X release. Sign-in is npm trusted publishing; the first version is the owner's.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version of dsh-brewpage, for example 1.2.0
+        required: true
+        type: string
+      dry_run:
+        description: Dry run, nothing is published
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deepseek-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'kochetkov-ma/brewpage-publish-plugins'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ inputs.version }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24.15.0
+
+      - name: Install pinned npm with trusted publishing support
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.15.0 --ignore-scripts
+          test "$(npm --version)" = 11.15.0
+
+      - name: Download the release tarball and check it against its record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mkdir "$RUNNER_TEMP/dist" && cd "$RUNNER_TEMP/dist"
+          gh release download "dsh-brewpage@$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "dsh-brewpage-$VERSION.tgz" --pattern "release-$VERSION.json"
+          echo "$(jq -r .sha256 "release-$VERSION.json")  dsh-brewpage-$VERSION.tgz" | sha256sum -c -
+          tar -xzOf "dsh-brewpage-$VERSION.tgz" package/package.json > package.json
+          jq -e --arg version "$VERSION" '.name == "dsh-brewpage" and .version == $version and (has("scripts") | not)' package.json
+
+      - name: Check what npm already has
+        id: npm
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o "$RUNNER_TEMP/npm.json" -w '%{http_code}' https://registry.npmjs.org/dsh-brewpage)
+          case "$code" in
+            200) exists=$(jq --arg version "$VERSION" '.versions | has($version)' "$RUNNER_TEMP/npm.json") ;;
+            404)
+              exists=false
+              if [[ "$DRY_RUN" != true ]]; then
+                echo "::error::dsh-brewpage is not on npm yet: the owner publishes the first version and adds this workflow (deepseek-npm.yml, no environment) as its trusted publisher"
+                exit 1
+              fi ;;
+            *) echo "::error::npm answered $code"; exit 1 ;;
+          esac
+          echo "exists=$exists" >> "$GITHUB_OUTPUT"
+          echo "dsh-brewpage $VERSION on npm: $exists"
+
+      - name: Publish
+        if: steps.npm.outputs.exists == 'false'
+        run: |
+          set -euo pipefail
+          args=(--access public --provenance --ignore-scripts)
+          if [[ "$DRY_RUN" == true ]]; then args+=(--dry-run); fi
+          npm publish "$RUNNER_TEMP/dist/dsh-brewpage-$VERSION.tgz" "${args[@]}"

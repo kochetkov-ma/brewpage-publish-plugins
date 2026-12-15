@@ -1,0 +1,31 @@
+{
+  "version": "1.2.1",
+  "user_agent": "brewpage-qwen/1.2.1 (+https://brewpage.app)",
+  "upstream_commit": "ae24aad97822d50afc9c095f2093325cc4dca2d6",
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
+  "artifact": "brewpage-qwen-1.2.1.zip",
+  "sha256": "cb55433f5081b5b9ee5602e0787284491d07176f9ac69dc0a41364f59e8db202",
+  "baseline_artifact": "brewpage-qwen-1.2.0.zip",
+  "baseline_sha256": "b7ed511e6d6975b4fae68d760c92b38c5215b4c2b96ce413dd4c309cc1b97049",
+  "changed_files": [
+    "qwen/README.md",
+    "qwen/plugin.json",
+    "qwen/skills/brewpage-publish/upstream/README.md",
+    "qwen/skills/brewpage-publish/upstream/SKILL.md",
+    "qwen/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh"
+  ],
+  "file_count": 18,
+  "archive_roundtrip": "pass",
+  "synced_upstream_files": 11,
+  "tests": {
+    "syntax": "bash -n, node --check, Python parse: pass",
+    "verify-isolation.py": "pass; asserts upload -A == brewpage-qwen/1.2.1 (+https://brewpage.app), reader-safe receipt output, private receipt delivery with no printed owner key or management link, a declined-history receipt directory, protected recovery of unsaved owner proof, and refusal to upload reserved history and recovery files"
+  },
+  "native_import_repeated": false,
+  "mcp_execution_repeated": false,
+  "live_publish": "not run",
+  "limits": [
+    "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
+  ],
+  "change": "Publishing skill synced to upstream ae24aad9 (claude-brewcode v6.16.1). The Kimi Code and Mistral Vibe guides explain how to sign in to a BrewPage account; every package still connects https://brewpage.app/mcp, which needs no account; skill files change only in the User-Agent. User-Agent version moved to 1.2.1"
+}
