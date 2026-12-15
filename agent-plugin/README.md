@@ -28,7 +28,7 @@ plugin. To test this candidate, register a local checkout as the marketplace.
 
 Grok Build also reads Claude Code plugins. Load the candidate directly with
 `grok --plugin-dir /path/to/brewpage-publish-plugins/agent-plugin`. Version 1.1.5
-is a release candidate. Marketplace availability applies to the published version.
+is the current release. Marketplace availability applies to the published version.
 
 ## Use it
 
