@@ -1,0 +1,32 @@
+{
+  "version": "1.2.0",
+  "user_agent": "brewpage-mistral-vibe/1.2.0 (+https://brewpage.app)",
+  "upstream_commit": "ae24aad97822d50afc9c095f2093325cc4dca2d6",
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
+  "artifact": "brewpage-vibe-1.2.0.zip",
+  "sha256": "cd06a441b57b30f28e8dce453133b0ce9feffff07665dc083c8c6fae44740fdc",
+  "baseline_artifact": "brewpage-vibe-1.1.6.zip",
+  "baseline_sha256": "a07d310f11640afc2ba4b1d51950e46455a574a4428390176ca9aac1be648f4a",
+  "changed_files": [
+    "brewpage/README.md",
+    "brewpage/plugin.json",
+    "brewpage/skills/brewpage-publish/upstream/README.md",
+    "brewpage/skills/brewpage-publish/upstream/SKILL.md",
+    "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh"
+  ],
+  "file_count": 17,
+  "archive_roundtrip": "pass",
+  "synced_upstream_files": 11,
+  "tests": {
+    "syntax": "bash -n, node --check, Python parse: pass",
+    "run.py --check-isolation": "pass in a temporary VIBE_HOME (0700 state, 0600 history)",
+    "verify-isolation.py": "pass on extracted archive: protected management output and owner recovery"
+  },
+  "native_import_repeated": false,
+  "mcp_execution_repeated": false,
+  "live_publish": "not run",
+  "limits": [
+    "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
+  ],
+  "change": "Publishing skill synced to upstream ae24aad9 (claude-brewcode v6.16.1). Qwen Code connects the hosted MCP server https://brewpage.app/mcp instead of a local brewpage-mcp@3.0.0; the Qwen, Kimi and Mistral Vibe guides give one install route each and say where sign-in works; skill files change only in the User-Agent. User-Agent version moved to 1.2.0"
+}

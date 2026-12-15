@@ -196,6 +196,8 @@ Harness index generator reads for one package of a repository. `PROVENANCE.json`
 4. Record the results in `release-X.json`, repeat `build`, commit, then run `check`.
 5. After the merge, tag the commit `dsh-brewpage@X` and attach the tarball and
    `release-X.json` to its GitHub release. Do not mark it as the latest release.
+6. Run the `DeepSeek npm` workflow with `version=X`, first with `dry_run=true`. It publishes the
+   release tarball through npm trusted publishing; the first version needs the owner.
 
 ## Claude directory edition
 
