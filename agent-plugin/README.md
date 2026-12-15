@@ -19,14 +19,14 @@ The skill ships the eleven reviewed OpenClaw source members with the User-Agent
 ## Install
 
 For Claude Code, add this repository as a marketplace and install its BrewPage
-plugin. To test this candidate, register a local checkout as the marketplace.
+plugin. To install from a local checkout, register it as the marketplace.
 
 ```
 /plugin marketplace add /path/to/brewpage-publish-plugins
 /plugin install brewpage@brewpage
 ```
 
-Grok Build also reads Claude Code plugins. Load the candidate directly with
+Grok Build also reads Claude Code plugins. Load the plugin directly with
 `grok --plugin-dir /path/to/brewpage-publish-plugins/agent-plugin`. Version 1.1.5
 is the current release. Marketplace availability applies to the published version.
 
