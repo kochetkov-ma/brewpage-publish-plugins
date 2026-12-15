@@ -5,7 +5,7 @@
   "license": "MIT",
   "distribution_version": "1.2.1",
   "source_inventory_format": "UTF-8, sorted paths, one SHA256 + two spaces + path + LF per file",
-  "source_inventory_sha256": "1baecab2f1049f73a7b345e4d6d3895edb6f6e78dfe5e57c72d0b7ca7efc42a5",
+  "source_inventory_sha256": "14707fa40eb5e0a09d169afb6e76497ad31f41d8c307db12d2e19b666efddcad",
   "files": [
     {
       "path": ".sourcecraft/skills/brewpage-publish/SKILL.md",
@@ -233,7 +233,7 @@
     },
     {
       "path": "kimi/README.md",
-      "sha256": "6d01c2b360f22bdb7d49126a36284a0282db6351f6b2ddbbf8555f8cd7c92a0a"
+      "sha256": "2ffe152f4bed4200c0aeba699a2b3cf3d01ba1c76c104c2e7d97c20d85ab43c6"
     },
     {
       "path": "kimi/brewpage-kimi-code-1.0.0.zip",
@@ -349,7 +349,7 @@
     },
     {
       "path": "kimi/directory-manifest.json",
-      "sha256": "16156f936fb16ec3f27911ddbf83b9c9a99d509f1a46da271bb0175d926bcc6d"
+      "sha256": "93ad28c2d3a3ca735718b9b0573d55400a892c381ff220274cc47fbb14a8eadc"
     },
     {
       "path": "kimi/metadata-verification.json",
@@ -429,7 +429,7 @@
     },
     {
       "path": "mistral/brewpage/README.md",
-      "sha256": "9974239c652c86a3a22bf636ae3a7dd4ae1afbe9df5bacd33fec907e1ad95157"
+      "sha256": "c470f2ecf41e1d30c577b92a1b7ecd4ce40236523f1207fc878c76b24b90e15c"
     },
     {
       "path": "mistral/brewpage/mcp.json",
@@ -553,7 +553,7 @@
     },
     {
       "path": "mistral/brewpage-vibe-1.2.1.zip",
-      "sha256": "0af491523bae23d295f4833539f150a480d76abe7c39685930981f35a168426a"
+      "sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14"
     },
     {
       "path": "mistral/manifest-1.0.0.json",
@@ -617,7 +617,7 @@
     },
     {
       "path": "mistral/manifest.json",
-      "sha256": "0d534c52195cbb2b8ae1a5992a2befa82e1a78920e78e46dd3ac61a01830f863"
+      "sha256": "9e95ba8895e0d611ce6cceb60200b0dc235170b5b349032c99fa8231de144a64"
     },
     {
       "path": "mistral/validation-1.0.0.json",
@@ -681,7 +681,7 @@
     },
     {
       "path": "mistral/validation.json",
-      "sha256": "2b419d3d04a95038633ee0f602de58178a577834a8b8fb7cdc5f3216eb3c5b95"
+      "sha256": "5c13a00575d31cae0416bb4a19b5ddbe485705526b549ed18e9cd3c7b9aedfcf"
     },
     {
       "path": "mistral/verify-isolation.py",
@@ -693,7 +693,7 @@
     },
     {
       "path": "qwen/README.md",
-      "sha256": "41f7e251e79599eda018f5a8aa4a5581d5245e12505be69da435161623858148"
+      "sha256": "da55b3fa2ad4fc150f300ddfab2c5f048a2e992cbc4489cd62e7905501755e9b"
     },
     {
       "path": "qwen/brewpage-qwen-1.0.1.zip",
@@ -761,7 +761,7 @@
     },
     {
       "path": "qwen/brewpage-qwen-1.2.1.zip",
-      "sha256": "cb55433f5081b5b9ee5602e0787284491d07176f9ac69dc0a41364f59e8db202"
+      "sha256": "5234d580a71805111fdcd3250765538d8361d303398d6de593f8f2ae7c7b48d9"
     },
     {
       "path": "qwen/manifest-1.0.1.json",
@@ -829,7 +829,7 @@
     },
     {
       "path": "qwen/manifest.json",
-      "sha256": "adbff2d8637c9d9165c95fb6b0d8a1c6bf14d848091de19baa7b8e113f449d7c"
+      "sha256": "3a2d57246b5aa155636c261005753108738192469a770273a108adfb8237b6b9"
     },
     {
       "path": "qwen/mcp.json",
@@ -901,7 +901,7 @@
     },
     {
       "path": "qwen/refresh-verification-1.2.1.json",
-      "sha256": "00fffc6c9d2bcfe6e2dcd3706ba0f4f7f496f370cdce48fee664b9dee08a75f8"
+      "sha256": "eb284db94f79c39ed8fa11c2d0fa6a59cdc368bd687793234b4ee1fb0df95510"
     },
     {
       "path": "qwen/skills/brewpage-publish/SKILL.md",
@@ -1132,15 +1132,15 @@
     {
       "path": "qwen/brewpage-qwen-1.2.1.zip",
       "name": "brewpage-qwen-1.2.1.zip",
-      "sha256": "cb55433f5081b5b9ee5602e0787284491d07176f9ac69dc0a41364f59e8db202",
-      "bytes": 66613,
+      "sha256": "5234d580a71805111fdcd3250765538d8361d303398d6de593f8f2ae7c7b48d9",
+      "bytes": 66625,
       "archive_files": 18
     },
     {
       "path": "mistral/brewpage-vibe-1.2.1.zip",
       "name": "brewpage-vibe-1.2.1.zip",
-      "sha256": "0af491523bae23d295f4833539f150a480d76abe7c39685930981f35a168426a",
-      "bytes": 61834,
+      "sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14",
+      "bytes": 61851,
       "archive_files": 17
     },
     {
@@ -1187,7 +1187,7 @@
     {
       "path": "qwen/refresh-verification-1.2.1.json",
       "name": "qwen-refresh-verification-1.2.1.json",
-      "sha256": "00fffc6c9d2bcfe6e2dcd3706ba0f4f7f496f370cdce48fee664b9dee08a75f8"
+      "sha256": "eb284db94f79c39ed8fa11c2d0fa6a59cdc368bd687793234b4ee1fb0df95510"
     },
     {
       "path": "kimi/refresh-verification-1.2.1.json",
@@ -1197,7 +1197,7 @@
     {
       "path": "mistral/validation.json",
       "name": "mistral-vibe-validation-1.2.1.json",
-      "sha256": "2b419d3d04a95038633ee0f602de58178a577834a8b8fb7cdc5f3216eb3c5b95"
+      "sha256": "5c13a00575d31cae0416bb4a19b5ddbe485705526b549ed18e9cd3c7b9aedfcf"
     }
   ],
   "user_agents": {

@@ -13,7 +13,7 @@
   "artifact": {
     "zip": "brewpage-qwen-1.2.1.zip",
     "layout": "qwen/plugin.json",
-    "sha256": "cb55433f5081b5b9ee5602e0787284491d07176f9ac69dc0a41364f59e8db202",
+    "sha256": "5234d580a71805111fdcd3250765538d8361d303398d6de593f8f2ae7c7b48d9",
     "file_count": 18
   },
   "files": [
@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "41f7e251e79599eda018f5a8aa4a5581d5245e12505be69da435161623858148"
+      "sha256": "da55b3fa2ad4fc150f300ddfab2c5f048a2e992cbc4489cd62e7905501755e9b"
     },
     {
       "path": "mcp.json",

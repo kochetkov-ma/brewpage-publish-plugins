@@ -4,7 +4,7 @@
   "upstream_commit": "ae24aad97822d50afc9c095f2093325cc4dca2d6",
   "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
   "artifact": "brewpage-vibe-1.2.1.zip",
-  "sha256": "0af491523bae23d295f4833539f150a480d76abe7c39685930981f35a168426a",
+  "sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14",
   "baseline_artifact": "brewpage-vibe-1.2.0.zip",
   "baseline_sha256": "cd06a441b57b30f28e8dce453133b0ce9feffff07665dc083c8c6fae44740fdc",
   "changed_files": [

@@ -24,7 +24,7 @@ Pages you published earlier stay with their management links. To add one to your
 
 ## Compatibility
 
-Version 1.2.1 was installed on Kimi Code 2.10.0 from its archive, where it connected and published and deleted a test page. It has no upper version limit. The skill asks for visibility and password when you did not name them, and works only through the connected BrewPage tools.
+On Kimi Code 2.10.0, version 1.2.1 connected and opened the sign-in page; 1.2.0, with the same connection, published and deleted a test page. It has no upper version limit. The skill asks for visibility and password when you did not name them, and works only through the connected BrewPage tools.
 
 The bundled skill comes from the MIT-licensed [claude-brewcode skill](https://github.com/kochetkov-ma/claude-brewcode/tree/main/skills/brewpage-publish); [source-hashes.json](source-hashes.json) and [directory-manifest.json](directory-manifest.json) record every file and the earlier archives. Kimi's own guides: [plugins](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins.html), [MCP](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html).
 

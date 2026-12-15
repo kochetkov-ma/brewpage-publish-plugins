@@ -13,7 +13,7 @@
   "artifact": {
     "zip": "brewpage-vibe-1.2.1.zip",
     "layout": "brewpage/plugin.json",
-    "sha256": "0af491523bae23d295f4833539f150a480d76abe7c39685930981f35a168426a",
+    "sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14",
     "file_count": 17
   },
   "files": [
@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "9974239c652c86a3a22bf636ae3a7dd4ae1afbe9df5bacd33fec907e1ad95157"
+      "sha256": "c470f2ecf41e1d30c577b92a1b7ecd4ce40236523f1207fc878c76b24b90e15c"
     },
     {
       "path": "mcp.json",
