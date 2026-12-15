@@ -11,12 +11,14 @@ Ask Harness to publish a page, a site, a Markdown note or a file, and get an HTT
 ## Install
 
 ```sh
-dsh plugin --profile web add 'github:kochetkov-ma/brewpage-publish-plugins#path:/deepseek'
+dsh plugin --profile web add dsh-brewpage
 ```
 
-Or in Harness: **Plugins** > **Add plugin**, paste `github:kochetkov-ma/brewpage-publish-plugins#path:/deepseek`, then **Enable now**.
+Or in Harness: **Plugins** > **Add plugin**, enter the [npm package](https://www.npmjs.com/package/dsh-brewpage) name `dsh-brewpage`, then **Enable now**.
 
-The command needs [pnpm](https://pnpm.io/installation), like every Harness plugin. If you start Harness with `npx`, put `npx @deepseek-ai/dsh` in place of `dsh`. Run the same command again to update.
+The command needs [pnpm](https://pnpm.io/installation), like every Harness plugin. If you start Harness with `npx`, put `npx @deepseek-ai/dsh` in place of `dsh`. To update later, run `dsh plugin --profile web update --latest dsh-brewpage`.
+
+To install from GitHub instead, use `github:kochetkov-ma/brewpage-publish-plugins#path:/deepseek` in quotes in place of `dsh-brewpage`.
 
 The plugin connects Harness to BrewPage's hosted MCP server, `https://brewpage.app/mcp`, and adds a publishing skill for files on your computer. Nothing else is installed.
 
@@ -41,7 +43,7 @@ To connect BrewPage without the plugin, add this to `cordis.patch.yml` in your p
 
 ## Compatibility
 
-Works with Harness 0.2.0-rc.2 and newer. Version 1.2.0 was installed and used to publish, read and delete a page on 0.2.0-rc.2, 0.2.1-rc.2, 0.2.2-rc.5, 0.2.3-alpha.4 and 0.3.0-rc.2; details are in the [verification record](https://github.com/kochetkov-ma/brewpage-publish-plugins/blob/main/deepseek/release-1.2.0.json).
+Works with Harness 0.2.0-rc.2 and newer. Version 1.2.0 was installed and used to publish, read and delete a page on 0.2.0-rc.2, 0.2.1-rc.2, 0.2.2-rc.5, 0.2.3-alpha.4 and 0.3.0-rc.2; details are in the [verification record](https://github.com/kochetkov-ma/brewpage-publish-plugins/blob/main/deepseek/release-1.2.0.json). Version 1.2.1 connects the same way and adds the install by npm package name.
 
 BrewPage has 13 tools. Harness 0.2.3 and newer list them and load only those a task needs; set `toolLoading: eager` on the `brewpage-mcp` row to load all of them at once.
 
@@ -54,10 +56,10 @@ The skill publishes local files with Bash, curl, jq and Python 3; on Windows it 
 **安装**
 
 ```sh
-dsh plugin --profile web add 'github:kochetkov-ma/brewpage-publish-plugins#path:/deepseek'
+dsh plugin --profile web add dsh-brewpage
 ```
 
-也可以在 Harness 中打开**插件**，添加 `github:kochetkov-ma/brewpage-publish-plugins#path:/deepseek` 并启用。安装需要 [pnpm](https://pnpm.io/installation)；如果用 `npx` 启动 Harness，请把 `dsh` 换成 `npx @deepseek-ai/dsh`。再次运行同一命令即可更新。
+也可以在 Harness 中打开**插件** > **添加插件**，填入 npm 包名 `dsh-brewpage` 并启用。安装需要 [pnpm](https://pnpm.io/installation)；如果用 `npx` 启动 Harness，请把 `dsh` 换成 `npx @deepseek-ai/dsh`。更新时运行 `dsh plugin --profile web update --latest dsh-brewpage`。
 
 **管理页面**
 

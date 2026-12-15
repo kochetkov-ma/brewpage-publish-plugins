@@ -1,0 +1,18 @@
+{
+  "version": "1.2.1",
+  "upstream_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
+  "change": "The guide installs and updates the plugin by its npm package name, dsh-brewpage. The connection and the skill are those of 1.2.0.",
+  "verification": {
+    "date": "2026-12-15",
+    "environment": "macOS arm64, Node 24.22.3, pnpm 12.29.0, temporary DSH_HOME, no credentials",
+    "harness": {
+      "0.3.0-rc.2": "tarball install; both plugin rows in the composed web profile; native skill check; install of 1.2.0 by npm package name",
+      "0.2.0-rc.2": "tarball install; both plugin rows in the composed web profile; native skill check; install of 1.2.0 by npm package name"
+    },
+    "not_run": "Publishing, reading and deleting a page and account sign-in were not repeated; release-1.2.0.json records them for the same connection code."
+  },
+  "artifact": "dsh-brewpage-1.2.1.tgz",
+  "sha256": "b96104a43f2acb875e3f4ce246efb633ef49f0e0da1c94b69b3d9ddb6e5d137c",
+  "files": 23,
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
+}
