@@ -13,7 +13,7 @@ account when requested.
 
 ## Install and use
 
-Validate and install the 1.1.5 candidate from a local checkout using the
+Validate and install version 1.1.6 from a local checkout using the
 [Antigravity plugin CLI](https://antigravity.google/docs/build-plugins).
 
 ```
@@ -32,13 +32,12 @@ read the selected input and temporary snapshot. [Skill and recipes](skills/brewp
 > AI clients never ask you to. Start sign-in once in your client, and the pages you
 > publish there land in your BrewPage account: open them on any device and from
 > every signed-in client. Without sign-in, each page is kept by an owner token that
-> only that client holds. If the client offers it, start sign-in next to BrewPage in
-> its MCP server list (often **Authenticate**). Steps for every client:
+> only that client holds. In Antigravity open `/plugin`, expand **brewpage** under
+> Installed and choose **Sign in**. Steps for every client:
 > https://brewpage.app/integrations#mcp-sign-in
 
 `brewpage-local` may be enabled before a write when it supports the selected
-owner and request. It runs `npx -y brewpage-mcp@3.0.0` with Node.js 20 or newer.
-That pin requires MCP 3.0.0 to be published to the npm registry. The process
+owner and request. It runs `npx -y brewpage-mcp@3.9.2` with Node.js 20 or newer. The process
 still needs access to BrewPage's HTTPS service. A sent or uncertain write
 remains on its selected route for reconciliation.
 

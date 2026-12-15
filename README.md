@@ -11,10 +11,10 @@ No signup or API key. You set how long your publication stays online.
 
 ## Integrations
 
-Download the [1.1.6 host packages](https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/tag/v1.1.6)
-and verify them against the [asset checksums](SHASUMS256.txt). Qwen uses
-`brewpage-mcp@3.0.0` in its default setup; DeepSeek Harness has its own releases and
-connects the hosted MCP server.
+Download the [1.2.0 host packages](https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/tag/v1.2.0)
+and verify them against the [asset checksums](SHASUMS256.txt). Every package with an MCP
+connection uses the hosted server `https://brewpage.app/mcp`. DeepSeek Harness has its
+own releases.
 The Agent Plugin and Antigravity packages share recipes for publishing, Page data,
 custom domains and ownership. Both can be installed from a local checkout.
 
@@ -22,13 +22,13 @@ custom domains and ownership. Both can be installed from a local checkout.
 | --- | --- | --- | --- |
 | Claude Code, Grok Build, Cursor, GitHub Copilot | `agent-plugin/` | In Claude Code, register the local checkout as a marketplace and run `/plugin install brewpage@brewpage`. The skill prefers compatible MCP and can select protected REST before writing. | [README](agent-plugin/README.md) |
 | Claude plugin directory | `claude-directory/` | Script-free edition: one Markdown skill and the hosted MCP server; directory listing pending. To try it, run `claude --plugin-dir ./claude-directory` from the checkout. | [README](claude-directory/README.md) |
-| Google Antigravity | `integrations/antigravity-plugin/` | From the checkout, run `agy plugin install ./integrations/antigravity-plugin`. Writes use connected MCP. The optional local setup uses `brewpage-mcp@3.0.0`. | [README](integrations/antigravity-plugin/README.md) |
-| Qwen Code | `qwen/` | `qwen extensions install /absolute/path/to/qwen` from `brewpage-qwen-1.1.6.zip` | [README](qwen/README.md) |
+| Google Antigravity | `integrations/antigravity-plugin/` | From the checkout, run `agy plugin install ./integrations/antigravity-plugin`. Writes use the hosted MCP server; an optional local server, `brewpage-mcp@3.9.2`, is off by default. | [README](integrations/antigravity-plugin/README.md) |
+| Qwen Code | `qwen/` | `qwen extensions install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.0/brewpage-qwen-1.2.0.zip` | [README](qwen/README.md) |
 | DeepSeek Harness | `deepseek/` | `dsh plugin --profile web add 'github:kochetkov-ma/brewpage-publish-plugins#path:/deepseek'` | [README](deepseek/README.md) |
-| Mistral Vibe Code | `mistral/` | Extract `brewpage-vibe-1.1.6.zip` into `.vibe/plugins/`, then `/reload-plugins` | [README](mistral/README.md) |
-| Kimi Code | `kimi/` | Extract `brewpage-kimi-code-1.1.6.zip`, then `/plugins install /absolute/path/to/brewpage-publish` | [README](kimi/README.md) |
-| Yandex AI Studio | `yandex/` | Import `yandex-brewpage-publish-v1.1.6.zip` in Agent Core > Skills | [README](yandex/README.md) |
-| Mistral Work | `common/` | Use `mistral-work-brewpage-publish-v1.1.6.zip` | [SKILL.md](common/mistral-work/SKILL.md) |
+| Mistral Vibe Code | `mistral/` | Unzip `brewpage-vibe-1.2.0.zip` into `~/.vibe/plugins/`, then `/reload-plugins` | [README](mistral/README.md) |
+| Kimi Code | `kimi/` | `/plugins install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.0/brewpage-kimi-code-1.2.0.zip` | [README](kimi/README.md) |
+| Yandex AI Studio | `yandex/` | Import `yandex-brewpage-publish-v1.2.0.zip` in Agent Core > Skills | [README](yandex/README.md) |
+| Mistral Work | `common/` | Use `mistral-work-brewpage-publish-v1.2.0.zip` | [SKILL.md](common/mistral-work/SKILL.md) |
 | GitVerse skills, `npx skills` agents | `skills/brewpage-publish/` | `npx skills add https://github.com/kochetkov-ma/brewpage-publish-plugins.git --skill brewpage-publish` | [Code-host catalogs](#code-host-catalogs) |
 | SourceCraft Code Assistant | `.sourcecraft/skills/brewpage-publish/` | Import in `.sourcecraft/ai.yaml`, then `/brewpage-publish` in the chat | [Code-host catalogs](#code-host-catalogs) |
 | Any skill directory or ZIP | `common/` | Use the `brewpage-publish/` folder or `brewpage-publish.zip` (original Claude skill) | [README](common/README.md) |
@@ -44,7 +44,8 @@ custom domains and ownership. Both can be installed from a local checkout.
 > them on any device and from every signed-in client. Without sign-in, each page is
 > kept by an owner token that only that client holds. If the client offers it, start
 > sign-in next to BrewPage in its MCP server list (often **Authenticate**). Steps for
-> every client: https://brewpage.app/integrations#mcp-sign-in
+> every client: https://brewpage.app/integrations#mcp-sign-in. Kimi Code and Mistral Vibe
+> cannot sign in yet; publishing there works without it.
 
 Every package states its pinned host versions, verification records and limits
 in its guide. [PROVENANCE.json](PROVENANCE.json) lists the source and release
@@ -62,7 +63,7 @@ upstream commit as `common/brewpage-publish/`; they differ only in the
 User-Agent value.
 
 - `skills/brewpage-publish/`: the eleven canonical files with User-Agent
-  `brewpage-gitverse/1.1.6 (+https://brewpage.app)`, the layout of the
+  `brewpage-gitverse/1.2.0 (+https://brewpage.app)`, the layout of the
   [GitVerse skills catalog](https://gitverse.ru/marketplace/skills) and of
   `npx skills`. The skill uses a compatible connected tool and can run
   `scripts/brewpage-run.sh` with Bash, curl, jq and Python 3 when the host permits HTTPS fallback.
@@ -70,7 +71,7 @@ User-Agent value.
   (inputs `path`, `visibility`, `ttl`) that prefers compatible BrewPage MCP with
   the selected owner and verified private result delivery. When permitted, it can select
   protected REST with the same owner before writing. The bundled REST runner sends
-  `brewpage-sourcecraft/1.1.6 (+https://brewpage.app)` as its User-Agent. The `upstream/`
+  `brewpage-sourcecraft/1.2.0 (+https://brewpage.app)` as its User-Agent. The `upstream/`
   directory contains the runner, recipes and `SKILL.md.source`. The host loads one active `SKILL.md`.
 
 SourceCraft imports a public skill by repository and path in

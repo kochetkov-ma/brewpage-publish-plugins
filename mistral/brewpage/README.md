@@ -1,33 +1,30 @@
 # BrewPage for Mistral Vibe Code
 
-An Agent Plugins 1.0 package containing the MIT-licensed BrewPage publishing skill and a connection to the remote BrewPage MCP server.
-
-Version 1.1.6 bundles the publishing workflow and four recipes for publishing, Page data, custom domains and ownership.
+Ask Vibe to publish a page, a site, a Markdown note or a file, and get an HTTPS link you can send to anyone. [BrewPage](https://brewpage.app) is free to use and needs no account or API key.
 
 ## Install
 
-Review the files, then extract `brewpage-vibe-1.1.6.zip` into your project's `.vibe/plugins/` directory. The resulting manifest must be `.vibe/plugins/brewpage/plugin.json`. Trust that project in Vibe Code, then start a session or run `/reload-plugins`. Open `/plugins` to inspect BrewPage and `/mcp` to inspect its remote server.
+```sh
+curl -fsSLO https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.0/brewpage-vibe-1.2.0.zip
+unzip -o brewpage-vibe-1.2.0.zip -d ~/.vibe/plugins
+```
 
-Vibe Code exposes the bundled skill as `/brewpage:brewpage-publish`. The MCP endpoint is `https://brewpage.app/mcp` over Streamable HTTP. Anonymous publishing needs no BrewPage account or API key. Normal Vibe approval rules apply to MCP tools.
+Start Vibe, or run `/reload-plugins` in an open session. `/mcp` shows `brewpage` with 13 tools, and the skill is `/brewpage:brewpage-publish`. For one project only, unzip into its `.vibe/plugins/` instead. Run the same commands with a newer version to update.
 
-> **Remote MCP: sign-in recommended.** BrewPage works without signing in, so most AI clients never ask you to. Start sign-in once in your client, and the pages you publish there land in your BrewPage account: open them on any device and from every signed-in client. Without sign-in, each page is kept by an owner token that only that client holds. If the client offers it, start sign-in next to BrewPage in its MCP server list (often **Authenticate**). Steps for every client: https://brewpage.app/integrations#mcp-sign-in
+The plugin connects BrewPage's hosted MCP server, `https://brewpage.app/mcp`, and adds a publishing skill for files on your computer.
 
-## Existing skill compatibility
+## Keep your pages
 
-The eleven skill files under `skills/brewpage-publish/upstream/` come from [claude-brewcode v6.13.8 at `66ea30dde0553a5984be446ffc9b59b28f2b9505`](https://github.com/kochetkov-ma/claude-brewcode/tree/66ea30dde0553a5984be446ffc9b59b28f2b9505/skills/brewpage-publish). Their only change is the runner's User-Agent `brewpage-mistral-vibe/1.1.6 (+https://brewpage.app)`.
+Every new page comes with a private management link and an owner token. Save them: either one lets you change or delete the page, and so can anyone you give them to. To add a page to your BrewPage account, open https://account.brewpage.app/claim and paste its management link.
 
-The [native adapter](skills/brewpage-publish/SKILL.md) prefers an exposed BrewPage MCP tool that supports the requested material and options, the selected owner and verified private result delivery. If MCP cannot support the request or its local bytes, the skill can select the authorized `run.py` launcher with the same owner before dispatch. An explicit MCP-only request stays pending without a compatible binding. Vibe's normal approvals apply. A refused write stays on its chosen route. An uncertain result must be reconciled before another write.
+Signing in to BrewPage from inside Vibe does not work yet. Publishing does not need it.
 
-The launcher runs the bundled REST helper with absolute content and password paths and its own Mistral state. It isolates Claude and Git settings from the host session. Owner history and its sibling recovery receipt live under `$VIBE_HOME/brewpage-publish-state/`. The default history path is `~/.vibe/brewpage-publish-state/.claude/brewpage-history.md`, with a `0700` state directory and `0600` history. Run `python3 '<installed skill directory>/run.py' --check-isolation` to check local state without uploading content.
+## Compatibility
 
-The skill returns the reader link and relevant notices. It delivers a management link or owner key only through a verified owner-only result and chat. Anyone holding the management link can edit or delete the page. The launcher reports a saved key after private readback and supports protected recovery.
+Version 1.2.0 was loaded on Vibe 3.2.3, where it connected and published and deleted a test page. Mistral calls [plugin support](https://docs.mistral.ai/vibe/code/cli/plugins) experimental. This package is separate from a connector configured in Le Chat.
 
-## License and verification
+The skill publishes local files with Bash, curl, jq and Python 3. The MCP tools need none of these. Its history is `~/.vibe/brewpage-publish-state/.claude/brewpage-history.md`, readable only by you; it never reads another client's history or credentials. `python3 '<installed skill directory>/run.py' --check-isolation` checks that without any upload. See the [adapter](skills/brewpage-publish/SKILL.md) for how it chooses between MCP and the local runner.
 
-The package and bundled skill use MIT. See [LICENSE](LICENSE). The distribution's `manifest.json` and `validation.json` record the seventeen-file archive roundtrip, syntax and isolated launcher checks, including protected owner recovery. Fresh native loading, tool discovery and model-driven publishing remain unverified for 1.1.6.
+## License
 
-The package follows [Mistral's plugin documentation](https://docs.mistral.ai/vibe/code/cli/plugins). Plugin support is experimental. This CLI package is separate from any connector configured in Le Chat.
-
-## Historical packages and checks
-
-Version 1.0.0 was checked for native loading, skill exposure and MCP discovery without a model call or publication. Versions 1.0.1 through 1.0.6 retained schema, archive and launcher hash checks. Version 1.0.1 updated discovery metadata. Versions 1.0.2, 1.0.3 and 1.0.4 synced upstream commits `809e0fa2`, `48255159` and `5da825f1` respectively. Version 1.0.3 added reader and management receipt guidance, and 1.0.4 added Page data guidance. Versions 1.0.5 and 1.0.6 changed the version.
+MIT, see [LICENSE](LICENSE). The files under `skills/brewpage-publish/upstream/` come from the [claude-brewcode skill](https://github.com/kochetkov-ma/claude-brewcode/tree/main/skills/brewpage-publish); the distribution's `manifest.json` records the exact commit and every hash.

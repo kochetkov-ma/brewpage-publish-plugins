@@ -1,4 +1,4 @@
-"""Release tooling for the six AI-agent packages: vendor, build, outputs, reset, assets. Usage: README.md."""
+"""Release tooling for the shared AI-agent packages: vendor, build, outputs, reset, assets. Usage: README.md."""
 import argparse
 import hashlib
 import io
@@ -27,6 +27,8 @@ RELEASES = 'https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/ta
 DEVIATION = 'User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples'
 SYNTAX = 'bash -n, node --check, Python parse: pass'
 HOSTS = ('qwen', 'deepseek', 'mistral-vibe', 'kimi', 'yandex', 'mistral-work')
+# Released alone since dsh-brewpage@1.2.0; release files up to 1.1.6 still list it.
+OWN_RELEASE = 'deepseek'
 # Package key -> (vendored skill directory, renamed members).
 VENDORED = {
     'original-skill': ('common/brewpage-publish', {}),
@@ -78,8 +80,8 @@ def read_config(path):
     cfg = json.loads(Path(path).read_text(encoding='utf-8'))
     if not re.fullmatch(r'[0-9a-f]{40}', cfg['upstream_commit']):
         fail('upstream_commit must be a full 40-character commit hash')
-    if sorted(cfg['versions']) != sorted(HOSTS):
-        fail('versions must list exactly: ' + ', '.join(HOSTS))
+    if sorted({OWN_RELEASE, *cfg['versions']}) != sorted(HOSTS):
+        fail('versions must list exactly: ' + ', '.join(key for key in HOSTS if key != OWN_RELEASE))
     if 'catalog_versions' in cfg and sorted(cfg['catalog_versions']) != sorted(CATALOGS):
         fail('catalog_versions must list exactly: ' + ', '.join(CATALOGS))
     if cfg.get('skill_layout', 'legacy') not in SKILL_LAYOUTS:
@@ -95,12 +97,16 @@ def catalogs(cfg):
     return {key: CATALOGS[key] for key in cfg.get('catalog_versions', {})}
 
 
+def shared(cfg, key):
+    return key != OWN_RELEASE or OWN_RELEASE in cfg['versions']
+
+
 def vendored_map(cfg):
-    return {**VENDORED, **catalogs(cfg)}
+    return {**{key: value for key, value in VENDORED.items() if shared(cfg, key)}, **catalogs(cfg)}
 
 
 def dirs(cfg):
-    return DIRS + (CATALOG_ROOTS if catalogs(cfg) else ())
+    return tuple(name for name in DIRS if shared(cfg, name)) + (CATALOG_ROOTS if catalogs(cfg) else ())
 
 
 def check_tools(cfg):
@@ -120,9 +126,10 @@ def user_agent(cfg, key):
 
 
 def archives(versions):
+    own = {OWN_RELEASE: 'deepseek/dsh-brewpage-' + versions[OWN_RELEASE] + '.tgz'} if OWN_RELEASE in versions else {}
     return {
         'qwen': 'qwen/brewpage-qwen-' + versions['qwen'] + '.zip',
-        'deepseek': 'deepseek/dsh-brewpage-' + versions['deepseek'] + '.tgz',
+        **own,
         'mistral-vibe': 'mistral/brewpage-vibe-' + versions['mistral-vibe'] + '.zip',
         'kimi': 'kimi/brewpage-kimi-code-' + versions['kimi'] + '.zip',
         'mistral-work': 'common/mistral-work-brewpage-publish-v' + versions['mistral-work'] + '.zip',
@@ -135,13 +142,14 @@ def previous_versions(cfg, source):
     ref = cfg['baseline']
     previous = {
         'qwen': json.loads(show(source, ref, 'qwen/manifest.json'))['version'],
-        'deepseek': json.loads(show(source, ref, 'deepseek/package.json'))['version'],
         'mistral-vibe': json.loads(show(source, ref, 'mistral/manifest.json'))['version'],
         'kimi': json.loads(show(source, ref, 'kimi/brewpage-publish/kimi.plugin.json'))['version'],
         'yandex': json.loads(show(source, ref, 'yandex/manifest.json'))['package_version'],
         'mistral-work': json.loads(show(source, ref, 'common/manifest.json'))['provider_artifacts'][-1]['version'],
     }
-    same = [key for key in HOSTS if previous[key] == cfg['versions'][key]]
+    if OWN_RELEASE in cfg['versions']:
+        previous[OWN_RELEASE] = json.loads(show(source, ref, 'deepseek/package.json'))['version']
+    same = [key for key in previous if previous[key] == cfg['versions'][key]]
     if same:
         fail('every package must move to a new version; unchanged since ' + ref + ': ' + ', '.join(same))
     return previous
@@ -149,12 +157,11 @@ def previous_versions(cfg, source):
 
 def outputs(cfg, previous):
     versions = cfg['versions']
-    return sorted(list(archives(versions).values()) + [
+    own = ['deepseek/directory-manifest.json', 'deepseek/refresh-verification-' + versions[OWN_RELEASE] + '.json'] if OWN_RELEASE in versions else []
+    return sorted(list(archives(versions).values()) + own + [
         'PROVENANCE.json',
         'SHASUMS256.txt',
         'common/manifest.json',
-        'deepseek/directory-manifest.json',
-        'deepseek/refresh-verification-' + versions['deepseek'] + '.json',
         'kimi/directory-manifest.json',
         'kimi/refresh-verification-' + versions['kimi'] + '.json',
         'kimi/source-hashes.json',
@@ -342,7 +349,8 @@ def build(args):
     check_tools(cfg)
     previous = previous_versions(cfg, source)
     new, old_archives = archives(versions), archives(previous)
-    agents = {key: user_agent(cfg, key) for key in HOSTS}
+    own_release = OWN_RELEASE in versions
+    agents = {key: user_agent(cfg, key) for key in HOSTS if key in versions}
     written = []
 
     def head(path):
@@ -395,7 +403,7 @@ def build(args):
             fail(label + '\n' + result.stdout + result.stderr)
 
     for key, path in VERSION_FILES.items():
-        if json.loads((repo / path).read_text(encoding='utf-8'))['version'] != versions[key]:
+        if key in versions and json.loads((repo / path).read_text(encoding='utf-8'))['version'] != versions[key]:
             fail(path + ' version differs from the release file')
 
     # Source proof: every vendored copy equals raw GitHub at the immutable commit plus the User-Agent swap.
@@ -422,7 +430,7 @@ def build(args):
     print('SYNTAX ' + SYNTAX)
     print('SECRETS embedded credential pattern scan: pass')
     isolation_options = ['--recipes'] if recipe_layout else []
-    for package in ('qwen', 'deepseek'):
+    for package in ('qwen', OWN_RELEASE) if own_release else ('qwen',):
         run(package + '/verify-isolation.py', [sys.executable, str(repo / package / 'verify-isolation.py'), *isolation_options])
         print('ISOLATION ' + package + '/verify-isolation.py: pass')
     with tempfile.TemporaryDirectory(prefix='vibe-home-') as vibe:
@@ -450,17 +458,18 @@ def build(args):
             run('mistral/verify-isolation.py', [sys.executable, str(repo / 'mistral/verify-isolation.py'), '--skill', str(skill)])
         vibe_tests['verify-isolation.py'] = 'pass on extracted archive: protected management output and owner recovery'
         print('MISTRAL emitted archive receipt and recovery: pass')
-    tgz = new['deepseek']
-    if not (repo / tgz).is_file():
-        fail(tgz + ' is missing: run npm pack --ignore-scripts in deepseek/ first')
-    tgz_new = tar_members((repo / tgz).read_bytes())
-    tgz_previous = tar_members(head(old_archives['deepseek']))
-    deepseek_files = package_members(cfg, 'deepseek', 'deepseek', [name.removeprefix('package/') for name in tgz_previous])
-    check_members(tgz_new, ('package/' + name for name in deepseek_files), 'deepseek tarball')
-    for name, digest in tgz_new.items():
-        if digest != fsha('deepseek/' + name[len('package/'):]):
-            fail('tarball member differs from tree: ' + name)
-    print('CHECKED ' + tgz + ' ' + fsha(tgz) + ' files=' + str(len(tgz_new)))
+    tgz = new.get(OWN_RELEASE)
+    if own_release:
+        if not (repo / tgz).is_file():
+            fail(tgz + ' is missing: run npm pack --ignore-scripts in deepseek/ first')
+        tgz_new = tar_members((repo / tgz).read_bytes())
+        tgz_previous = tar_members(head(old_archives['deepseek']))
+        deepseek_files = package_members(cfg, 'deepseek', 'deepseek', [name.removeprefix('package/') for name in tgz_previous])
+        check_members(tgz_new, ('package/' + name for name in deepseek_files), 'deepseek tarball')
+        for name, digest in tgz_new.items():
+            if digest != fsha('deepseek/' + name[len('package/'):]):
+                fail('tarball member differs from tree: ' + name)
+        print('CHECKED ' + tgz + ' ' + fsha(tgz) + ' files=' + str(len(tgz_new)))
 
     def receipt(key, artifact, baseline_artifact, members, baseline_members, strip, tests):
         return {
@@ -554,14 +563,15 @@ def build(args):
     dump('qwen/manifest.json', manifest)
 
     # deepseek: receipt for the npm tarball and a hash per file of the folder.
-    dump('deepseek/refresh-verification-' + versions['deepseek'] + '.json', {
-        **receipt('deepseek', tgz, old_archives['deepseek'], tgz_new, tgz_previous, 'package/',
-                  {'syntax': SYNTAX, 'verify-isolation.py': isolation('deepseek'), 'verify-native.mjs': notes['deepseek_verify_native']}),
-        'limits': [notes['limit']],
-        'change': change('deepseek'),
-    })
-    names = sorted((name for name in tree('deepseek') if name != 'directory-manifest.json'), key=component)
-    dump('deepseek/directory-manifest.json', {name: fsha('deepseek/' + name) for name in names})
+    if own_release:
+        dump('deepseek/refresh-verification-' + versions['deepseek'] + '.json', {
+            **receipt('deepseek', tgz, old_archives['deepseek'], tgz_new, tgz_previous, 'package/',
+                      {'syntax': SYNTAX, 'verify-isolation.py': isolation('deepseek'), 'verify-native.mjs': notes['deepseek_verify_native']}),
+            'limits': [notes['limit']],
+            'change': change('deepseek'),
+        })
+        names = sorted((name for name in tree('deepseek') if name != 'directory-manifest.json'), key=component)
+        dump('deepseek/directory-manifest.json', {name: fsha('deepseek/' + name) for name in names})
 
     # mistral vibe: the previous manifest and validation are kept under their version.
     old_manifest = head('mistral/manifest.json')
@@ -629,7 +639,7 @@ def build(args):
         check_sourcecraft((repo / SOURCECRAFT_SKILL).read_text(encoding='utf-8'), user_agent(cfg, 'sourcecraft'))
         print('SOURCECRAFT ' + SOURCECRAFT_SKILL + ': frontmatter, inputs and User-Agent pass')
 
-    # PROVENANCE.json and SHASUMS256.txt: every file of the six folders, then the release assets.
+    # PROVENANCE.json and SHASUMS256.txt: every file of the shared folders, then the release assets.
     prov = json.loads(head('PROVENANCE.json'))
     old_inventory = prov['source_inventory_sha256']
     paths = sorted((directory + '/' + name for directory in dirs(cfg) for name in tree(directory)), key=component)
@@ -637,7 +647,7 @@ def build(args):
     prov['distribution_version'] = cfg['distribution_version']
     prov['files'] = [{'path': path, 'sha256': fsha(path)} for path in paths]
     prov['source_inventory_sha256'] = sha(''.join(row['sha256'] + '  ' + row['path'] + '\n' for row in prov['files']).encode())
-    assets = [(new['qwen'], len(qwen_new)), (tgz, len(tgz_new)), (new['mistral-vibe'], len(vibe_new)), (new['kimi'], len(kimi_new)),
+    assets = [(new['qwen'], len(qwen_new)), *([(tgz, len(tgz_new))] if own_release else []), (new['mistral-vibe'], len(vibe_new)), (new['kimi'], len(kimi_new)),
               (new['mistral-work'], len(work_files)), (new['yandex'], yandex_count), (new['original-skill'], member_count)]
     prov['release_assets'] = [{'path': path, 'name': path.split('/')[-1], 'sha256': fsha(path), 'bytes': (repo / path).stat().st_size, 'archive_files': count}
                               for path, count in assets]
@@ -647,7 +657,7 @@ def build(args):
         prov['upstream_members'] = [{'path': name, 'sha256': sha(files[name])} for name in members]
     prov['baseline_release'] = {'url': RELEASES + baseline, 'source_archive_sha256': sha(snapshot(source, baseline)[1]), 'source_inventory_sha256': old_inventory}
     verification = [('qwen/' + qwen_receipt, 'qwen-' + qwen_receipt),
-                    ('deepseek/refresh-verification-' + versions['deepseek'] + '.json', 'deepseek-refresh-verification-' + versions['deepseek'] + '.json'),
+                    *([('deepseek/refresh-verification-' + versions['deepseek'] + '.json', 'deepseek-refresh-verification-' + versions['deepseek'] + '.json')] if own_release else []),
                     ('kimi/refresh-verification-' + versions['kimi'] + '.json', 'kimi-refresh-verification-' + versions['kimi'] + '.json'),
                     ('mistral/validation.json', 'mistral-vibe-validation-' + versions['mistral-vibe'] + '.json')]
     prov['verification_assets'] = [{'path': path, 'name': name, 'sha256': fsha(path)} for path, name in verification]
@@ -655,7 +665,7 @@ def build(args):
     dump('PROVENANCE.json', prov)
     lines = [row['sha256'] + '  ' + row['name'] for row in prov['release_assets'] + prov['verification_assets']]
     emit('SHASUMS256.txt', ('\n'.join(lines) + '\n').encode())
-    if sorted(written + [tgz]) != outputs(cfg, previous):
+    if sorted(written + ([tgz] if own_release else [])) != outputs(cfg, previous):
         fail('written files differ from the declared outputs')
     print('inventory ' + prov['source_inventory_sha256'] + ' files=' + str(len(paths)))
 
@@ -690,8 +700,9 @@ def assets(args):
     """Check PROVENANCE.json against a git ref and write that ref's release assets into a new directory."""
     source, ref = args.git or args.repo, args.ref
     prov = json.loads(show(source, ref, 'PROVENANCE.json'))
-    tracked = [path for path in git(source, 'ls-tree', '-r', '--name-only', ref, *DIRS, *CATALOG_ROOTS).decode().split('\n') if path]
     listed = [row['path'] for row in prov['files']]
+    folders = [name for name in DIRS if name != OWN_RELEASE or any(path.startswith(OWN_RELEASE + '/') for path in listed)]
+    tracked = [path for path in git(source, 'ls-tree', '-r', '--name-only', ref, *folders, *CATALOG_ROOTS).decode().split('\n') if path]
     bad = [row['path'] for row in prov['files'] if sha(show(source, ref, row['path'])) != row['sha256']]
     inventory = sha(''.join(row['sha256'] + '  ' + row['path'] + '\n' for row in prov['files']).encode())
     if bad or inventory != prov['source_inventory_sha256'] or listed != sorted(tracked, key=component):

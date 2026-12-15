@@ -1,0 +1,32 @@
+{
+  "version": "1.1.6",
+  "user_agent": "brewpage-mistral-vibe/1.1.6 (+https://brewpage.app)",
+  "upstream_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
+  "artifact": "brewpage-vibe-1.1.6.zip",
+  "sha256": "a07d310f11640afc2ba4b1d51950e46455a574a4428390176ca9aac1be648f4a",
+  "baseline_artifact": "brewpage-vibe-1.1.5.zip",
+  "baseline_sha256": "00e1df72b536734d71d659a5f3640182cee206a97982be36b98726d56c0ad4ce",
+  "changed_files": [
+    "brewpage/README.md",
+    "brewpage/plugin.json",
+    "brewpage/skills/brewpage-publish/upstream/README.md",
+    "brewpage/skills/brewpage-publish/upstream/SKILL.md",
+    "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh"
+  ],
+  "file_count": 17,
+  "archive_roundtrip": "pass",
+  "synced_upstream_files": 11,
+  "tests": {
+    "syntax": "bash -n, node --check, Python parse: pass",
+    "run.py --check-isolation": "pass in a temporary VIBE_HOME (0700 state, 0600 history)",
+    "verify-isolation.py": "pass on extracted archive: protected management output and owner recovery"
+  },
+  "native_import_repeated": false,
+  "mcp_execution_repeated": false,
+  "live_publish": "not run",
+  "limits": [
+    "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
+  ],
+  "change": "Publishing skill synced to upstream 66ea30dd (claude-brewcode v6.13.8). Package guides say BrewPage works without signing in and that signing in is recommended, with where to start it; skill files change only in the User-Agent. User-Agent version moved to 1.1.6"
+}
