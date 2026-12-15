@@ -185,6 +185,25 @@ published archives of agent-plugin 1.1.1 to 1.1.5 and BuildWithClaude 1.1.2 to
 catalog rebase from their parent commits. Every package file must come out byte
 for byte, with the same mode.
 
+## DeepSeek Harness bundle
+
+Since 1.2.0 `deepseek/` is released alone on the tag `dsh-brewpage@X`, the form the
+Harness index generator reads for one package of a repository. `PROVENANCE.json` and
+`SHASUMS256.txt` keep describing the last `vX` release. `release.py` still lists
+`deepseek` among its six packages; take it out there before the next `vX` release.
+
+1. Edit `version` in `deepseek/package.json` and write `deepseek/release-X.json`
+   (`version`, `upstream_commit`, `change`, `verification`). Keep `engines.dsh` open
+   upwards: an exact version hides the bundle from every other Harness.
+2. `python3 tools/release/deepseek.py vendor --upstream ../claude-brewcode`, then the same with
+   `build`. `build` runs the isolation check, packs the tarball and fills in its digest.
+3. In a temporary `DSH_HOME`, install the tarball on the current Harness and on the oldest
+   supported one. Publish, read and delete a test page. For the skill, copy
+   `verify-native.mjs` beside a `node_modules` with the Harness and the tarball, and run it.
+4. Record the results in `release-X.json`, repeat `build`, commit, then run `check`.
+5. After the merge, tag the commit `dsh-brewpage@X` and attach the tarball and
+   `release-X.json` to its GitHub release. Do not mark it as the latest release.
+
 ## Claude directory edition
 
 `claude-directory/` is the script-free plugin for the Claude plugin directory: one

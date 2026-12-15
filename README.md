@@ -12,8 +12,9 @@ No signup or API key. You set how long your publication stays online.
 ## Integrations
 
 Download the [1.1.6 host packages](https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/tag/v1.1.6)
-and verify them against the [asset checksums](SHASUMS256.txt). Qwen and DeepSeek
-use `brewpage-mcp@3.0.0` in their default setup.
+and verify them against the [asset checksums](SHASUMS256.txt). Qwen uses
+`brewpage-mcp@3.0.0` in its default setup; DeepSeek Harness has its own releases and
+connects the hosted MCP server.
 The Agent Plugin and Antigravity packages share recipes for publishing, Page data,
 custom domains and ownership. Both can be installed from a local checkout.
 
@@ -23,7 +24,7 @@ custom domains and ownership. Both can be installed from a local checkout.
 | Claude plugin directory | `claude-directory/` | Script-free edition: one Markdown skill and the hosted MCP server; directory listing pending. To try it, run `claude --plugin-dir ./claude-directory` from the checkout. | [README](claude-directory/README.md) |
 | Google Antigravity | `integrations/antigravity-plugin/` | From the checkout, run `agy plugin install ./integrations/antigravity-plugin`. Writes use connected MCP. The optional local setup uses `brewpage-mcp@3.0.0`. | [README](integrations/antigravity-plugin/README.md) |
 | Qwen Code | `qwen/` | `qwen extensions install /absolute/path/to/qwen` from `brewpage-qwen-1.1.6.zip` | [README](qwen/README.md) |
-| DeepSeek Harness | `deepseek/` | `dsh plugin --profile brewpage add ./dsh-brewpage-1.1.6.tgz` | [README](deepseek/README.md) |
+| DeepSeek Harness | `deepseek/` | `dsh plugin --profile web add 'github:kochetkov-ma/brewpage-publish-plugins#path:/deepseek'` | [README](deepseek/README.md) |
 | Mistral Vibe Code | `mistral/` | Extract `brewpage-vibe-1.1.6.zip` into `.vibe/plugins/`, then `/reload-plugins` | [README](mistral/README.md) |
 | Kimi Code | `kimi/` | Extract `brewpage-kimi-code-1.1.6.zip`, then `/plugins install /absolute/path/to/brewpage-publish` | [README](kimi/README.md) |
 | Yandex AI Studio | `yandex/` | Import `yandex-brewpage-publish-v1.1.6.zip` in Agent Core > Skills | [README](yandex/README.md) |

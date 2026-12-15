@@ -1,0 +1,22 @@
+{
+  "version": "1.2.0",
+  "upstream_commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
+  "change": "Hosted MCP server instead of a local one, optional account sign-in on the Plugins page, and an open Harness version range.",
+  "verification": {
+    "date": "2026-12-15",
+    "environment": "macOS arm64, Node 24.22.3, pnpm 12.29.0, temporary DSH_HOME, no real credentials",
+    "model": "A scripted local stand-in chose the tool calls; no live model was used.",
+    "harness": {
+      "0.3.0-rc.2": "install; 13 tools; publish, read, delete through the plugin; production sign-in request accepted up to the consent page; account connect, switch and sign-out with a local mock authorization server",
+      "0.2.3-alpha.4": "install; publish, read, delete through the plugin; account connect, switch and sign-out with a local mock authorization server",
+      "0.2.2-rc.5": "install; 13 tools; publish, read, delete through the plugin",
+      "0.2.1-rc.2": "install; 13 tools; publish, read, delete through the plugin",
+      "0.2.0-rc.2": "install; 13 tools; publish, read, delete through the plugin"
+    },
+    "not_run": "Sign-in with a real BrewPage account in Harness; publishing local files through the skill with a live model."
+  },
+  "artifact": "dsh-brewpage-1.2.0.tgz",
+  "sha256": "664cee04b156c03426fc663c75a97918414e3790b60e26a2712a1f1c3f60cc41",
+  "files": 23,
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
+}
