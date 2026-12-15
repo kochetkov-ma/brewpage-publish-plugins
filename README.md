@@ -24,7 +24,7 @@ custom domains and ownership. Both can be installed from a local checkout.
 | Claude plugin directory | `claude-directory/` | Script-free edition: one Markdown skill and the hosted MCP server; directory listing pending. To try it, run `claude --plugin-dir ./claude-directory` from the checkout. | [README](claude-directory/README.md) |
 | Google Antigravity | `integrations/antigravity-plugin/` | From the checkout, run `agy plugin install ./integrations/antigravity-plugin`. Writes use the hosted MCP server; an optional local server, `brewpage-mcp@3.9.2`, is off by default. | [README](integrations/antigravity-plugin/README.md) |
 | Qwen Code | `qwen/` | `qwen extensions install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.1/brewpage-qwen-1.2.1.zip` | [README](qwen/README.md) |
-| DeepSeek Harness | `deepseek/` | `dsh plugin --profile web add dsh-brewpage` | [README](deepseek/README.md) |
+| DeepSeek Harness | `deepseek/` | `dsh plugin --profile web add dsh-brewpage` | [README](deepseek/README.md), [web guide](https://brewpage.app/deepseek-harness-mcp-server) |
 | Mistral Vibe Code | `mistral/` | Unzip `brewpage-vibe-1.2.1.zip` into `~/.vibe/plugins/`, then `/reload-plugins` | [README](mistral/README.md) |
 | Kimi Code | `kimi/` | `/plugins install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.1/brewpage-kimi-code-1.2.1.zip` | [README](kimi/README.md) |
 | Yandex AI Studio | `yandex/` | Import `yandex-brewpage-publish-v1.2.1.zip` in Agent Core > Skills | [README](yandex/README.md) |
