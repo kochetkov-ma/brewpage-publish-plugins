@@ -2,10 +2,4 @@
     - id: brewpage-skills
       name: dsh-brewpage
     - id: brewpage-mcp
-      name: '@deepseek-ai/dsh-mcp-client'
-      config:
-        serverName: brewpage
-        transport: stdio
-        command: npx
-        args: ['-y', 'brewpage-mcp@3.0.0']
-        failOnStartupError: true
+      name: dsh-brewpage/mcp.js

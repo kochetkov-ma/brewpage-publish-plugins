@@ -1,13 +1,24 @@
 {
   "name": "dsh-brewpage",
-  "version": "1.1.6",
-  "description": "Host HTML pages and static sites, publish AI artifacts, and share Markdown, documents, reports or any file with BrewPage.",
-  "keywords": ["html-hosting", "static-sites", "ai-artifacts", "publishing", "file-sharing", "markdown", "documents", "reports", "brewpage"],
+  "version": "1.2.0",
+  "description": "Publish HTML pages, sites, Markdown and files from a conversation to BrewPage and get an HTTPS link. No account or API key needed.",
+  "keywords": ["dsh-plugin", "mcp", "html-hosting", "static-sites", "ai-artifacts", "publishing", "file-sharing", "markdown", "documents", "reports", "brewpage"],
+  "homepage": "https://brewpage.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kochetkov-ma/brewpage-publish-plugins.git",
+    "directory": "deepseek"
+  },
+  "author": "BrewPage (https://brewpage.app)",
   "type": "module",
   "license": "MIT",
+  "icon": "./icon.svg",
   "main": "skills.js",
-  "files": ["skills.js", "cordis.patch.yml", "skills", "LICENSE", "README.md", "verify-native.mjs", "verify-isolation.py", "verification.json"],
-  "engines": { "dsh": "0.2.1-rc.2" },
-  "peerDependencies": { "@deepseek-ai/dsh-skill-filesystem": "0.2.1-rc.2" },
+  "files": ["skills.js", "mcp.js", "account-copy.js", "icon.svg", "locale", "cordis.patch.yml", "skills", "LICENSE", "README.md"],
+  "engines": { "dsh": ">=0.2.0-rc.2" },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": ">=0.2.0-rc.2",
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.2.0-rc.2"
+  },
   "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
 }
