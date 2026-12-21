@@ -14,7 +14,7 @@ an account.
 | Skill | `skills/brewpage-publish/` | Bundled workflow, recipes and local runner |
 
 The skill ships the eleven reviewed OpenClaw source members with the User-Agent
-`brewpage-agent-plugin/1.1.5 (+https://brewpage.app)`. [Source and file digests](PROVENANCE.json)
+`brewpage-agent-plugin/1.1.6 (+https://brewpage.app)`. [Source and file digests](PROVENANCE.json)
 
 ## Install
 
@@ -27,7 +27,7 @@ plugin. To install from a local checkout, register it as the marketplace.
 ```
 
 Grok Build also reads Claude Code plugins. Load the plugin directly with
-`grok --plugin-dir /path/to/brewpage-publish-plugins/agent-plugin`. Version 1.1.5
+`grok --plugin-dir /path/to/brewpage-publish-plugins/agent-plugin`. Version 1.1.6
 is the current release. Marketplace availability applies to the published version.
 
 ## Use it

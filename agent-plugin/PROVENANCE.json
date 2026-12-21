@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.5",
+  "version": "1.1.6",
   "upstream": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
-    "commit": "66ea30dde0553a5984be446ffc9b59b28f2b9505",
+    "commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
     "directory": "openclaw/brewpage-publish",
-    "memberManifestSha256": "081abaecbfcad77c4e99433d4d2705517eac78c38da97e7688d2ac6358ac4f30"
+    "memberManifestSha256": "f799eed699563d327fd7b85e63505ff4db9ed7b6dbeea7882fc329ab6d5e8aae"
   },
-  "userAgent": "brewpage-agent-plugin/1.1.5 (+https://brewpage.app)",
+  "userAgent": "brewpage-agent-plugin/1.1.6 (+https://brewpage.app)",
   "hostEntry": "skills/brewpage-publish/SKILL.md",
   "hostPolicy": "MCP-preferred; authorized REST available",
   "vendoredFiles": [
@@ -21,13 +21,13 @@
       "path": "skills/brewpage-publish/README.md",
       "mode": "0644",
       "upstreamSha256": "0f63815c8144713f28eb929d1933f21f50383234c6d24d63da91e0db08f0c0d6",
-      "sha256": "b8235b1d1c6f4ba543ae1193272265d034bfcdf08a243e62e788eca2279fa94b"
+      "sha256": "69b9b8792dc91ff160815068f9fb427454039e672554dd7de4bd212e42aabd42"
     },
     {
       "path": "skills/brewpage-publish/SKILL.md",
       "mode": "0644",
-      "upstreamSha256": "c17f8f7b17162649930d94d25766f0851f541db689044b8bed3face8867ef353",
-      "sha256": "4cb9b44cc69ce1e8ae528b46cb32db14a57fcb197818daee4d4d60c60053281b"
+      "upstreamSha256": "98201734b4205babaa62f1ca82becf030c89eaee7bcac11f8c8b423df0f0082a",
+      "sha256": "56c3a175c25866b94843454342e5431b4ed3f9505a309f4e1654ca2d76ef7635"
     },
     {
       "path": "skills/brewpage-publish/references/custom-domain.md",
@@ -63,7 +63,7 @@
       "path": "skills/brewpage-publish/scripts/brewpage-lib.sh",
       "mode": "0644",
       "upstreamSha256": "98e7ae519f0fb61787a45e9bf0a3c04a4c71214af07d1b1a8d9ed2190a162efc",
-      "sha256": "153a75a32542800a15fb28050f4e5d3c0d20e3091bc1f8977dab5ac783ae9d64"
+      "sha256": "4cf82e9c20ff276d57f50e7e217b8c7ab515016b70e33d8df9aac5f49823f25c"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-run.sh",
