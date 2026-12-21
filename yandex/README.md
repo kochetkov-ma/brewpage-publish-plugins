@@ -5,7 +5,7 @@
 
 Part of [BrewPage publishing plugins](https://github.com/kochetkov-ma/brewpage-publish-plugins#readme) for [BrewPage](https://brewpage.app).
 
-Import [yandex-brewpage-publish-v1.2.1.zip](yandex-brewpage-publish-v1.2.1.zip) through Agent Core → Skills → Create skill. Its twelve files share one top-level `brewpage-publish/` folder and one active [SKILL.md](brewpage-publish/SKILL.md). The Russian description covers HTML hosting, static sites, AI artifacts, Markdown, documents, reports, JSON and files shared by link.
+Import [yandex-brewpage-publish-v1.2.2.zip](yandex-brewpage-publish-v1.2.2.zip) through Agent Core → Skills → Create skill. Its twelve files share one top-level `brewpage-publish/` folder and one active [SKILL.md](brewpage-publish/SKILL.md). The Russian description covers HTML hosting, static sites, AI artifacts, Markdown, documents, reports, JSON and files shared by link.
 
 For anonymous publishing, connect `https://brewpage.app/mcp` using Streamable HTTP. The skill uses the connected BrewPage MCP tools and their schemas exclusively. It leaves unavailable operations pending and retains explicit visibility and password choices, preview, TTL, archive review and failure handling.
 
@@ -13,9 +13,9 @@ For anonymous publishing, connect `https://brewpage.app/mcp` using Streamable HT
 
 A write that can issue a private management link or owner key requires verified owner-only delivery or a protected handoff. Before creating a new publication that can issue a key, the skill arranges private storage or owner-only delivery. It returns the reader link, expiry and relevant notices after success. Anyone with the private management link can edit or delete the page. The skill confirms saved proof through private readback and reconciles an uncertain result before another write.
 
-The eleven MIT-licensed upstream files, including four recipes, come from [claude-brewcode v6.16.1 at `ae24aad97822d50afc9c095f2093325cc4dca2d6`](https://github.com/kochetkov-ma/claude-brewcode/tree/ae24aad97822d50afc9c095f2093325cc4dca2d6/skills/brewpage-publish). The package renames the original manifest to `upstream/SKILL.md.source` and substitutes the bundled User-Agent `brewpage-yandex/1.2.1 (+https://brewpage.app)`. [manifest.json](manifest.json) maps the imported names and hashes.
+The eleven MIT-licensed upstream files, including four recipes, come from [claude-brewcode v6.16.1 at `e0707bbb8abe08dc37f819456ed04e5092608e6c`](https://github.com/kochetkov-ma/claude-brewcode/tree/e0707bbb8abe08dc37f819456ed04e5092608e6c/skills/brewpage-publish). The package renames the original manifest to `upstream/SKILL.md.source` and substitutes the bundled User-Agent `brewpage-yandex/1.2.2 (+https://brewpage.app)`. [manifest.json](manifest.json) maps the imported names and hashes.
 
-The 1.2.1 verification covers archive integrity, the twelve-file roundtrip, one active manifest and eleven upstream file hashes. Fresh native import, model-driven publishing and marketplace acceptance remain unverified. See Yandex's [skill documentation](https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/agents/skills) and [pricing](https://aistudio.yandex.ru/ru/docs/ai-studio/pricing) for service and model costs.
+The 1.2.2 verification covers archive integrity, the twelve-file roundtrip, one active manifest and eleven upstream file hashes. Fresh native import, model-driven publishing and marketplace acceptance remain unverified. See Yandex's [skill documentation](https://aistudio.yandex.ru/ru/docs/ai-studio/concepts/agents/skills) and [pricing](https://aistudio.yandex.ru/ru/docs/ai-studio/pricing) for service and model costs.
 
 ## Historical packages and checks
 

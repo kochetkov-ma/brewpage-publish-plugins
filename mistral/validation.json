@@ -1,12 +1,12 @@
 {
-  "version": "1.2.1",
-  "user_agent": "brewpage-mistral-vibe/1.2.1 (+https://brewpage.app)",
-  "upstream_commit": "ae24aad97822d50afc9c095f2093325cc4dca2d6",
+  "version": "1.2.2",
+  "user_agent": "brewpage-mistral-vibe/1.2.2 (+https://brewpage.app)",
+  "upstream_commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
   "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
-  "artifact": "brewpage-vibe-1.2.1.zip",
-  "sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14",
-  "baseline_artifact": "brewpage-vibe-1.2.0.zip",
-  "baseline_sha256": "cd06a441b57b30f28e8dce453133b0ce9feffff07665dc083c8c6fae44740fdc",
+  "artifact": "brewpage-vibe-1.2.2.zip",
+  "sha256": "3a91a7145b0f7a109a7a77b6e980c7a1fa8c63278af10215fb757a0583d36927",
+  "baseline_artifact": "brewpage-vibe-1.2.1.zip",
+  "baseline_sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14",
   "changed_files": [
     "brewpage/README.md",
     "brewpage/plugin.json",
@@ -28,5 +28,5 @@
   "limits": [
     "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
   ],
-  "change": "Publishing skill synced to upstream ae24aad9 (claude-brewcode v6.16.1). The Kimi Code and Mistral Vibe guides explain how to sign in to a BrewPage account; every package still connects https://brewpage.app/mcp, which needs no account; skill files change only in the User-Agent. User-Agent version moved to 1.2.1"
+  "change": "Publishing skill synced to upstream e0707bbb (claude-brewcode v6.16.1). The skill description is English only; the Russian trigger words stay in the skill's trigger table; every package still connects https://brewpage.app/mcp, which needs no account. User-Agent version moved to 1.2.2"
 }

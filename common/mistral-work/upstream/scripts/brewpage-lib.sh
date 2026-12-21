@@ -40,7 +40,7 @@ HISTORY_FILE="$BP_ROOT/.claude/brewpage-history.md"
 BP_TMPDIR="${TMPDIR:-/tmp}"
 BP_TMPDIR="${BP_TMPDIR%/}"
 # User-Agent on every brewpage.app request: <client>/<shipped version> (+https://brewpage.app).
-BP_UA="brewpage-mistral-work/1.2.1 (+https://brewpage.app)"
+BP_UA="brewpage-mistral-work/1.2.2 (+https://brewpage.app)"
 
 bp_history() {
   local operation="$1"

@@ -1,6 +1,6 @@
 ---
 name: brewpage-publish
-description: "Prepare BrewPage drafts, publish supplied content or a new page, and update a specific BrewPage publication. Supports HTML, Markdown, JSON, files, built sites, and forms with saved visitor answers. Use for BrewPage, share this as a link, publish site, RSVP, poll, черновик BrewPage, опубликуй, обнови страницу."
+description: "Prepare BrewPage drafts, publish supplied content or a new page, and update a specific BrewPage publication. Supports HTML, Markdown, JSON, files, built sites, and forms with saved visitor answers. Use for BrewPage, share this as a link, publish site, RSVP, poll."
 allowed-tools: Read Glob AskUserQuestion Bash(bash ${CLAUDE_SKILL_DIR}/scripts/brewpage-run.sh *)
 license: MIT
 ---
@@ -54,7 +54,7 @@ For the bundled runner, substitute this installed path for `{runner}` in the pub
 ${CLAUDE_SKILL_DIR}/scripts/brewpage-run.sh
 ```
 
-The runner uses `brewpage-mistral-vibe/1.2.1 (+https://brewpage.app)` for direct REST requests.
+The runner uses `brewpage-mistral-vibe/1.2.2 (+https://brewpage.app)` for direct REST requests.
 
 To keep private receipts out of Git, the runner adds its history, recovery and reconciliation file names to the workspace `.gitignore` when the workspace is a Git repository or already has one.
 

@@ -1,0 +1,29 @@
+{
+  "version": "1.2.2",
+  "user_agent": "brewpage-kimi/1.2.2 (+https://brewpage.app)",
+  "upstream_commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
+  "artifact": "brewpage-kimi-code-1.2.2.zip",
+  "sha256": "81c1efe7e44f13e05f2889ad05b0afb03825c70d522d09dafe5a2e9bfe86acec",
+  "baseline_artifact": "brewpage-kimi-code-1.2.1.zip",
+  "baseline_sha256": "58e6c5ef5a7fcfeed88672891bd3e11c4c34682e08f33ca661daf020604848e5",
+  "changed_files": [
+    "kimi.plugin.json",
+    "skills/brewpage-publish/README.md",
+    "skills/brewpage-publish/SKILL.md",
+    "skills/brewpage-publish/scripts/brewpage-lib.sh"
+  ],
+  "file_count": 12,
+  "archive_roundtrip": "pass",
+  "synced_upstream_files": 11,
+  "tests": {
+    "syntax": "bash -n, node --check, Python parse: pass"
+  },
+  "native_import_repeated": false,
+  "mcp_execution_repeated": false,
+  "live_publish": "not run",
+  "note": "Kimi uses the connected BrewPage MCP tools. The host sets the MCP User-Agent.",
+  "limits": [
+    "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
+  ]
+}
