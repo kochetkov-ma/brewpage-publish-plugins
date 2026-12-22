@@ -1,0 +1,39 @@
+{
+  "version": "1.2.3",
+  "user_agent": "brewpage-qwen/1.2.3 (+https://brewpage.app)",
+  "upstream_commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
+  "artifact": "brewpage-qwen-1.2.3.zip",
+  "sha256": "7302bc522abacb7f74f7b321139a95db1f72e2c77eec658781b3c5e89e750a64",
+  "baseline_artifact": "brewpage-qwen-1.2.2.zip",
+  "baseline_sha256": "2ecd1710193ef01cb2b0deb619fa8d1833aba9d537234a8ceee8dd8b6ba498ed",
+  "changed_files": [
+    "qwen/README.md",
+    "qwen/plugin.json",
+    "qwen/skills/brewpage-publish/upstream/README.md",
+    "qwen/skills/brewpage-publish/upstream/SKILL.md",
+    "qwen/skills/brewpage-publish/upstream/references/custom-domain.md",
+    "qwen/skills/brewpage-publish/upstream/references/ownership.md",
+    "qwen/skills/brewpage-publish/upstream/references/page-data.md",
+    "qwen/skills/brewpage-publish/upstream/references/publishing.md",
+    "qwen/skills/brewpage-publish/upstream/references/reconcile.md",
+    "qwen/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
+    "qwen/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
+    "qwen/skills/brewpage-publish/upstream/scripts/history.py",
+    "qwen/skills/brewpage-publish/upstream/scripts/publish.mjs"
+  ],
+  "file_count": 19,
+  "archive_roundtrip": "pass",
+  "synced_upstream_files": 12,
+  "tests": {
+    "syntax": "bash -n, node --check, Python parse: pass",
+    "verify-isolation.py": "pass; asserts upload -A == brewpage-qwen/1.2.3 (+https://brewpage.app), reader-safe receipt output, private receipt delivery with no printed owner key or management link, a declined-history receipt directory, protected recovery of unsaved owner proof, and refusal to upload reserved history and recovery files"
+  },
+  "native_import_repeated": false,
+  "mcp_execution_repeated": false,
+  "live_publish": "not run",
+  "limits": [
+    "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
+  ],
+  "change": "Publishing skill synced to upstream 93f5aa5f (claude-brewcode v7.0.1). The local runner takes sites of up to 300 files and videos of up to 20 MB inside a site, as BrewPage does; the skill texts are shorter and an unanswered upload has its own guide, references/reconcile.md. User-Agent version moved to 1.2.3"
+}

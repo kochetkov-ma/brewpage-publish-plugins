@@ -34,7 +34,7 @@ One release file per release, `releases/<distribution version>.json`:
 | `baseline` | Tag of the previous release; old manifests, archives and versions are read from it |
 | `upstream_commit` | Full commit hash in `kochetkov-ma/claude-brewcode`; source of `skills/brewpage-publish` |
 | `upstream_label` | Upstream version as written in receipts, e.g. `claude-brewcode v6.12.11` |
-| `skill_layout` | `recipes` packages the four canonical `references/` files plus the existing entry, guide, license and four helpers; `legacy` (the default for historical releases) packages the original seven files |
+| `skill_layout` | `reconcile` (upstream v7.0.0 and later) packages the five canonical `references/` files plus the entry, guide, license and four helpers; `recipes` is the same without `reconcile.md`; `legacy` (the default for historical releases) packages the original seven files |
 | `versions` | New version of each host package; every one must differ from the baseline |
 | `catalog_versions` | Optional since 1.0.8: User-Agent version of the code-host catalog copies `gitverse` (`skills/brewpage-publish/`) and `sourcecraft` (`.sourcecraft/skills/brewpage-publish/upstream/`); when present, both folders are vendored, checked and listed in `PROVENANCE.json` |
 | `tools` | Exact Python, zlib, Node and npm versions; the scripts refuse to run with others |
@@ -49,7 +49,7 @@ zlib 1.2.12, Node 24.15.0 and npm 11.12.1.
 
 The scripts read the release's skill members from raw GitHub at
 `upstream_commit`. `--upstream <clone>` checks the exact local Git tree and
-compares the member bytes against it. Use this option for a `recipes` release.
+compares the member bytes against it. A `recipes` or `reconcile` release needs it.
 
 ## Release sequence
 
@@ -144,7 +144,7 @@ scan, archive CRC and roundtrip, `qwen/verify-isolation.py` and
 
 ## Add-on packages
 
-`agent-plugin/` and `integrations/antigravity-plugin/` vendor the eleven files of
+`agent-plugin/` and `integrations/antigravity-plugin/` vendor every file of
 claude-brewcode `openclaw/brewpage-publish` with their own User-Agent;
 `catalogs/buildwithclaude/` is `agent-plugin/` plus its own skill edits. Each
 `PROVENANCE.json` records the upstream commit, the member manifest (SHA-256 of

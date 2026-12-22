@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "name": "brewpage-publish",
-  "package_version": "1.2.2",
+  "package_version": "1.2.3",
   "source": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
-    "commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
+    "commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
     "directory": "skills/brewpage-publish",
     "license": "MIT",
     "deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
   },
   "artifact": {
     "folder": "brewpage-publish",
-    "zip": "yandex-brewpage-publish-v1.2.2.zip",
-    "sha256": "fbe999ed66329ed154c8d1cd25540600ea057cbf6ac4dbaca9c85ca3d673383b",
-    "layout": "one top-level folder; one active SKILL.md; 12 files",
+    "zip": "yandex-brewpage-publish-v1.2.3.zip",
+    "sha256": "78e87132376bcbc5d09143006419a7dde3b03c688125b18f8f6dad7f9e609fcc",
+    "layout": "one top-level folder; one active SKILL.md; 13 files",
     "same_bytes_as_native_imported_archive": false
   },
   "active_manifest": {
@@ -36,60 +36,65 @@
     {
       "original_path": "README.md",
       "archive_path": "brewpage-publish/upstream/README.md",
-      "sha256": "9edd7da8b820d2516e9cedca5179952250559a77e7b7c26bf3074d334f7955b3"
+      "sha256": "7ba6b278646892d48d44f324be316b977f632c599dbf67f25496537e28f282bf"
     },
     {
       "original_path": "SKILL.md",
       "archive_path": "brewpage-publish/upstream/SKILL.md.source",
-      "sha256": "ff243b115630b026ab542b8dfa5a7b2574a8e8cec3f69dd2c01ea78ad9a5d99d"
+      "sha256": "15eba2c74bd00a1da755bd56e7a649a1b7b4ef06544a079283e0b94a875a7602"
     },
     {
       "original_path": "scripts/brewpage-lib.sh",
       "archive_path": "brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "b04db02e61eb6a4afbc55647d3a2cdd3f54b7e2eea5d8871b3e37530093cd6b6"
+      "sha256": "b9e0e7850296deae715751260fbe5cbc30ee43a607355e446747cd7494ec9d82"
     },
     {
       "original_path": "scripts/brewpage-run.sh",
       "archive_path": "brewpage-publish/upstream/scripts/brewpage-run.sh",
-      "sha256": "df67781602b2d846a49b944ff5cc592ca1d448e67afb3a18cf239554208d4d4e"
+      "sha256": "5ff2c45cf7ab6b776cf0f0a965db2e5d1fbeac1b486465d5b1df4de9e7afd4a2"
     },
     {
       "original_path": "scripts/history.py",
       "archive_path": "brewpage-publish/upstream/scripts/history.py",
-      "sha256": "3ea0d6c014a4b83bd1cc29c16c407f3a3b68ebd253b6e2a1ed031157216acba0"
+      "sha256": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58"
     },
     {
       "original_path": "scripts/publish.mjs",
       "archive_path": "brewpage-publish/upstream/scripts/publish.mjs",
-      "sha256": "e33d465050071d1880b924f22ac3bb440ed22e65b4c7a69299889fef7478a5f4"
+      "sha256": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b"
     },
     {
       "original_path": "references/custom-domain.md",
       "archive_path": "brewpage-publish/upstream/references/custom-domain.md",
-      "sha256": "cac818abac9021f9b7d4583ccecda240dd4a71d9f74f4753c83fc2abdd80f0ef"
+      "sha256": "b0faef7a5fd5b744f6b9256b98697625b8cbde95257ff4bb4aa025fc11f3e3db"
     },
     {
       "original_path": "references/ownership.md",
       "archive_path": "brewpage-publish/upstream/references/ownership.md",
-      "sha256": "22aeaefc11f5e1766f8256446eb8ccba54a73696f441974341dd2fbefea00776"
+      "sha256": "a32721c0e34d0b48db3041c5a42da626f7288a22e01677f68a513a7e94969dad"
     },
     {
       "original_path": "references/page-data.md",
       "archive_path": "brewpage-publish/upstream/references/page-data.md",
-      "sha256": "03d3027b22978adc332e92513aede535f1a8481643788341db422ca92dec522b"
+      "sha256": "ebf02ce015665b24b6fd7485e7cb5f39b6358f49c0816a98e62e555fed09f682"
     },
     {
       "original_path": "references/publishing.md",
       "archive_path": "brewpage-publish/upstream/references/publishing.md",
-      "sha256": "b72f155e2edb4129b4828f98994373a556a2faab826f3ead1f53ae1e9568512a"
+      "sha256": "9e27bba826a917e7494e00980d41694d2352c90485b3984f85280dfedd239d2a"
+    },
+    {
+      "original_path": "references/reconcile.md",
+      "archive_path": "brewpage-publish/upstream/references/reconcile.md",
+      "sha256": "daf71770a6f1eec60ddbaa4969c84627381dda545d70e7e51d27a1d99304feca"
     }
   ],
   "validation": {
     "archive_crc": "pass",
-    "archive_roundtrip_files": 12,
+    "archive_roundtrip_files": 13,
     "active_manifests": 1,
-    "upstream_hashes_match": 11,
-    "native_import": "pending native import of the 1.2.2 archive; prior provider evidence applies to its recorded version",
+    "upstream_hashes_match": 12,
+    "native_import": "pending native import of the 1.2.3 archive; prior provider evidence applies to its recorded version",
     "runtime_publish": "not run",
     "public_marketplace_submission": false
   },
@@ -98,6 +103,12 @@
     "https://aistudio.yandex.ru/ru/docs/ai-studio/pricing"
   ],
   "historical_artifacts": [
+    {
+      "zip": "yandex-brewpage-publish-v1.2.2.zip",
+      "sha256": "fbe999ed66329ed154c8d1cd25540600ea057cbf6ac4dbaca9c85ca3d673383b",
+      "source_commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
+      "same_bytes_as_native_imported_archive": false
+    },
     {
       "zip": "yandex-brewpage-publish-v1.2.1.zip",
       "sha256": "5720565e0f3cdef9b495981f7fe4d3a01a2f9216478f5625163c9c8041a102e5",

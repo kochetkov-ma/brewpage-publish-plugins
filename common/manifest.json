@@ -3,7 +3,7 @@
   "name": "brewpage-publish",
   "source": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
-    "commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
+    "commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
     "directory": "skills/brewpage-publish",
     "license": "MIT"
   },
@@ -11,7 +11,7 @@
     "folder": "brewpage-publish",
     "zip": "brewpage-publish.zip",
     "zip_layout": "SKILL.md at archive root",
-    "sha256": "1e00321afb8273d93ce917ac96db24998846c66b75bef247ff6169b782c735bb"
+    "sha256": "11a0b09beb938f877d25702823c78fce29a5cb4e32be7ecd75896a377d1ee9f6"
   },
   "files": [
     {
@@ -20,55 +20,59 @@
     },
     {
       "path": "README.md",
-      "sha256": "a1eb14df770350504af4d88c8b62083209338367739ea09b91c9d01ec9a0eaf6"
+      "sha256": "0ba832255449c4cfdfea8e62e403af6f3754569c4ae77174f0e31d7f99b1911a"
     },
     {
       "path": "SKILL.md",
-      "sha256": "20ac5df03306380788b1f76dfe2fb3008f21165a1c84b52444ff5c55c908036a"
+      "sha256": "4a25c17dc858d1ecb7805c88f92c88a97bdb19633cd0db549a96414936f28934"
     },
     {
       "path": "scripts/brewpage-lib.sh",
-      "sha256": "18044100ba30aee0bd8c7396d20cba6f06e202e62ca454070b82772fbf111980"
+      "sha256": "458c2ac6845f071d6f20187db8a4e7e2b2d5d2b08a7b3701b2e20dd0d7eed006"
     },
     {
       "path": "scripts/brewpage-run.sh",
-      "sha256": "df67781602b2d846a49b944ff5cc592ca1d448e67afb3a18cf239554208d4d4e"
+      "sha256": "5ff2c45cf7ab6b776cf0f0a965db2e5d1fbeac1b486465d5b1df4de9e7afd4a2"
     },
     {
       "path": "scripts/history.py",
-      "sha256": "3ea0d6c014a4b83bd1cc29c16c407f3a3b68ebd253b6e2a1ed031157216acba0"
+      "sha256": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58"
     },
     {
       "path": "scripts/publish.mjs",
-      "sha256": "e33d465050071d1880b924f22ac3bb440ed22e65b4c7a69299889fef7478a5f4"
+      "sha256": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b"
     },
     {
       "path": "references/custom-domain.md",
-      "sha256": "cac818abac9021f9b7d4583ccecda240dd4a71d9f74f4753c83fc2abdd80f0ef"
+      "sha256": "b0faef7a5fd5b744f6b9256b98697625b8cbde95257ff4bb4aa025fc11f3e3db"
     },
     {
       "path": "references/ownership.md",
-      "sha256": "22aeaefc11f5e1766f8256446eb8ccba54a73696f441974341dd2fbefea00776"
+      "sha256": "a32721c0e34d0b48db3041c5a42da626f7288a22e01677f68a513a7e94969dad"
     },
     {
       "path": "references/page-data.md",
-      "sha256": "03d3027b22978adc332e92513aede535f1a8481643788341db422ca92dec522b"
+      "sha256": "ebf02ce015665b24b6fd7485e7cb5f39b6358f49c0816a98e62e555fed09f682"
     },
     {
       "path": "references/publishing.md",
-      "sha256": "b72f155e2edb4129b4828f98994373a556a2faab826f3ead1f53ae1e9568512a"
+      "sha256": "9e27bba826a917e7494e00980d41694d2352c90485b3984f85280dfedd239d2a"
+    },
+    {
+      "path": "references/reconcile.md",
+      "sha256": "daf71770a6f1eec60ddbaa4969c84627381dda545d70e7e51d27a1d99304feca"
     }
   ],
   "validation": {
-    "source_files_refetched_from_immutable_raw_github": 11,
-    "zip_roundtrip_files": 11,
+    "source_files_refetched_from_immutable_raw_github": 12,
+    "zip_roundtrip_files": 12,
     "shell_syntax": "pass",
     "node_syntax": "pass",
     "python_syntax": "pass",
     "embedded_credential_pattern_scan": "pass",
     "runtime_publish": "not run",
     "compatibility": "Upstream skill metadata preserved; native compatibility requires native verification.",
-    "source_hashes_match_local_git_object": 11
+    "source_hashes_match_local_git_object": 12
   },
   "provider_artifacts": [
     {
@@ -1258,6 +1262,86 @@
       },
       "source_commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
       "user_agent": "brewpage-mistral-work/1.2.2 (+https://brewpage.app)",
+      "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
+    },
+    {
+      "provider": "Mistral Work",
+      "version": "1.2.3",
+      "folder": "mistral-work",
+      "zip": "mistral-work-brewpage-publish-v1.2.3.zip",
+      "zip_layout": "SKILL.md at archive root; unchanged source files under upstream/",
+      "sha256": "99b407513369c52c4fc0779ad8d6f75c92c009023bc72bf5565179803efb6939",
+      "adaptation": "The active instruction keeps publishing within compatible connected tools and requires private result delivery.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "bd8e68d005b0f59f29d5b46db614b7dd520217b1862643caebfa016ecadf0c51"
+        },
+        {
+          "path": "upstream/LICENSE",
+          "sha256": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84"
+        },
+        {
+          "path": "upstream/README.md",
+          "sha256": "cef0dd390bb85a1916c95308776c116e6ee46a2ee45cdfc012d38fba5eb95e4b"
+        },
+        {
+          "path": "upstream/SKILL.md",
+          "sha256": "9e92c69e4c8f710240d8da7661ca2ea9046e87f0fc64a15bdf9c76007a5edc93"
+        },
+        {
+          "path": "upstream/references/custom-domain.md",
+          "sha256": "b0faef7a5fd5b744f6b9256b98697625b8cbde95257ff4bb4aa025fc11f3e3db"
+        },
+        {
+          "path": "upstream/references/ownership.md",
+          "sha256": "a32721c0e34d0b48db3041c5a42da626f7288a22e01677f68a513a7e94969dad"
+        },
+        {
+          "path": "upstream/references/page-data.md",
+          "sha256": "ebf02ce015665b24b6fd7485e7cb5f39b6358f49c0816a98e62e555fed09f682"
+        },
+        {
+          "path": "upstream/references/publishing.md",
+          "sha256": "9e27bba826a917e7494e00980d41694d2352c90485b3984f85280dfedd239d2a"
+        },
+        {
+          "path": "upstream/references/reconcile.md",
+          "sha256": "daf71770a6f1eec60ddbaa4969c84627381dda545d70e7e51d27a1d99304feca"
+        },
+        {
+          "path": "upstream/scripts/brewpage-lib.sh",
+          "sha256": "3db112166de80998738ef0ceb2304e1f79f1f5e57bbba6faa1aecd4f38f1f58d"
+        },
+        {
+          "path": "upstream/scripts/brewpage-run.sh",
+          "sha256": "5ff2c45cf7ab6b776cf0f0a965db2e5d1fbeac1b486465d5b1df4de9e7afd4a2"
+        },
+        {
+          "path": "upstream/scripts/history.py",
+          "sha256": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58"
+        },
+        {
+          "path": "upstream/scripts/publish.mjs",
+          "sha256": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b"
+        }
+      ],
+      "validation": {
+        "zip_crc": "pass",
+        "zip_roundtrip_files": 14,
+        "upstream_source_hashes_match": 12,
+        "portable_body_sha256": "d6f6efd78461b24b1ea8929c6bdfeadc72170848539b51bc762bce0a9c23d14c",
+        "portable_body_chars": 4651,
+        "native_saved_instruction_body_is_separate_surface": true,
+        "native_import": "not repeated",
+        "runtime_publish": "not run"
+      },
+      "source_commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+      "user_agent": "brewpage-mistral-work/1.2.3 (+https://brewpage.app)",
       "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
     }
   ]

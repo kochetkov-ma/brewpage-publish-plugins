@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DIRS = ('common', 'deepseek', 'kimi', 'mistral', 'qwen', 'yandex')
 CORE_MEMBERS = ('LICENSE', 'README.md', 'SKILL.md', 'scripts/brewpage-lib.sh', 'scripts/brewpage-run.sh', 'scripts/history.py', 'scripts/publish.mjs')
 RECIPE_MEMBERS = ('references/custom-domain.md', 'references/ownership.md', 'references/page-data.md', 'references/publishing.md')
-SKILL_LAYOUTS = {'legacy': CORE_MEMBERS, 'recipes': CORE_MEMBERS + RECIPE_MEMBERS}
+REFERENCE_MEMBERS = RECIPE_MEMBERS + ('references/reconcile.md',)
+SKILL_LAYOUTS = {'legacy': CORE_MEMBERS, 'recipes': CORE_MEMBERS + RECIPE_MEMBERS, 'reconcile': CORE_MEMBERS + REFERENCE_MEMBERS}
+COUNT_WORDS = {7: 'seven', 11: 'eleven', 12: 'twelve'}
 DATE = (2026, 1, 1, 0, 0, 0)
 RAW = 'https://raw.githubusercontent.com/kochetkov-ma/claude-brewcode/'
 UPSTREAM_DIRECTORY = 'skills/brewpage-publish'
@@ -85,12 +87,16 @@ def read_config(path):
     if 'catalog_versions' in cfg and sorted(cfg['catalog_versions']) != sorted(CATALOGS):
         fail('catalog_versions must list exactly: ' + ', '.join(CATALOGS))
     if cfg.get('skill_layout', 'legacy') not in SKILL_LAYOUTS:
-        fail('skill_layout must be legacy or recipes')
+        fail('skill_layout must be one of: ' + ', '.join(SKILL_LAYOUTS))
     return cfg
 
 
 def skill_members(cfg):
     return SKILL_LAYOUTS[cfg.get('skill_layout', 'legacy')]
+
+
+def has_recipes(cfg):
+    return cfg.get('skill_layout', 'legacy') != 'legacy'
 
 
 def catalogs(cfg):
@@ -179,8 +185,8 @@ def outputs(cfg, previous):
 def upstream(cfg, local):
     commit = cfg['upstream_commit']
     members = skill_members(cfg)
-    if cfg.get('skill_layout') == 'recipes' and not local:
-        fail('recipes layout needs --upstream to verify the pinned source tree')
+    if has_recipes(cfg) and not local:
+        fail(cfg['skill_layout'] + ' layout needs --upstream to verify the pinned source tree')
     if local:
         if git(local, 'rev-parse', '--verify', commit + '^{commit}').decode().strip() != commit:
             fail('upstream_commit does not identify a commit object')
@@ -326,7 +332,7 @@ def vendor(args):
             fail('symlink in vendored file path: ' + relative)
         if target.exists() and not target.is_file():
             fail('vendored path is not a regular file: ' + relative)
-        if not target.is_file() and key not in CATALOGS and name not in RECIPE_MEMBERS:
+        if not target.is_file() and key not in CATALOGS and name not in REFERENCE_MEMBERS:
             fail('vendored file is missing: ' + relative)
     for key, name, relative, data in entries:
         target = args.repo / relative
@@ -343,7 +349,7 @@ def build(args):
     cfg = read_config(args.config)
     repo, source, baseline = args.repo, args.git or args.repo, cfg['baseline']
     commit, versions, notes = cfg['upstream_commit'], cfg['versions'], cfg['notes']
-    recipe_layout = cfg.get('skill_layout') == 'recipes'
+    recipe_layout = has_recipes(cfg)
     members = skill_members(cfg)
     member_count = len(members)
     check_tools(cfg)
@@ -651,7 +657,7 @@ def build(args):
               (new['mistral-work'], len(work_files)), (new['yandex'], yandex_count), (new['original-skill'], member_count)]
     prov['release_assets'] = [{'path': path, 'name': path.split('/')[-1], 'sha256': fsha(path), 'bytes': (repo / path).stat().st_size, 'archive_files': count}
                               for path, count in assets]
-    description = 'Original eleven-file skill' if recipe_layout else 'Original seven-file skill'
+    description = f'Original {COUNT_WORDS[member_count]}-file skill'
     prov['limits'] = prov['limits'][:3] + [description + ' is byte-identical to upstream ' + commit[:8] + '; host packages deviate only in the User-Agent value.']
     if recipe_layout:
         prov['upstream_members'] = [{'path': name, 'sha256': sha(files[name])} for name in members]
@@ -689,7 +695,7 @@ def reset(args):
         target = args.repo / relative
         if relative in tracked:
             target.write_bytes(show(args.git, baseline, relative))
-        elif key in CATALOGS or name in RECIPE_MEMBERS:
+        elif key in CATALOGS or name in REFERENCE_MEMBERS:
             target.unlink()
         else:
             fail('baseline is missing vendored file: ' + relative)
@@ -709,7 +715,8 @@ def assets(args):
         fail('PROVENANCE.json does not match ' + ref + ': ' + ', '.join(bad))
     if 'upstream_members' in prov:
         originals = prov['upstream_members']
-        check_members((row['path'] for row in originals), SKILL_LAYOUTS['recipes'], 'provenance upstream skill')
+        layout = 'reconcile' if any(row['path'] == REFERENCE_MEMBERS[-1] for row in originals) else 'recipes'
+        check_members((row['path'] for row in originals), SKILL_LAYOUTS[layout], 'provenance upstream skill')
         root = VENDORED['original-skill'][0]
         hashes = {row['path']: row['sha256'] for row in prov['files']}
         if any(hashes.get(root + '/' + row['path']) != row['sha256'] for row in originals):

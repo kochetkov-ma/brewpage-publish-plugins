@@ -9,11 +9,11 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # also under python3 -I
-from release import DEVIATION, RAW, RECIPE_MEMBERS, CORE_MEMBERS, ROOT, SECRET, UPSTREAM_DIRECTORY, git, sha, swapped, tar_members  # noqa: E402
+from release import DEVIATION, RAW, REFERENCE_MEMBERS, CORE_MEMBERS, ROOT, SECRET, UPSTREAM_DIRECTORY, git, sha, swapped, tar_members  # noqa: E402
 
 FOLDER = 'deepseek'
 VENDORED = 'skills/brewpage-publish/upstream/'
-MEMBERS = CORE_MEMBERS + RECIPE_MEMBERS
+MEMBERS = CORE_MEMBERS + REFERENCE_MEMBERS
 
 
 def fail(message):

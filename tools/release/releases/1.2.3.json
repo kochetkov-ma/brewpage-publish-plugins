@@ -1,0 +1,34 @@
+{
+  "distribution_version": "1.2.3",
+  "baseline": "v1.2.2",
+  "upstream_commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+  "upstream_label": "claude-brewcode v7.0.1",
+  "skill_layout": "reconcile",
+  "versions": {
+    "qwen": "1.2.3",
+    "mistral-vibe": "1.2.3",
+    "kimi": "1.2.3",
+    "yandex": "1.2.3",
+    "mistral-work": "1.2.3"
+  },
+  "catalog_versions": {
+    "gitverse": "1.2.3",
+    "sourcecraft": "1.2.3"
+  },
+  "tools": {
+    "python": "3.14.10",
+    "zlib": "1.2.12",
+    "node": "24.15.0",
+    "npm": "11.20.0"
+  },
+  "notes": {
+    "change": "The local runner takes sites of up to 300 files and videos of up to 20 MB inside a site, as BrewPage does; the skill texts are shorter and an unanswered upload has its own guide, references/reconcile.md",
+    "limit": "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate.",
+    "isolation_asserts": "reader-safe receipt output, private receipt delivery with no printed owner key or management link, a declined-history receipt directory, protected recovery of unsaved owner proof, and refusal to upload reserved history and recovery files",
+    "mistral_work_adaptation": "The active instruction keeps publishing within compatible connected tools and requires private result delivery.",
+    "kimi_tests": {},
+    "kimi_note": "Kimi uses the connected BrewPage MCP tools. The host sets the MCP User-Agent.",
+    "kimi_limits": [],
+    "yandex_native_import": "pending native import of the 1.2.3 archive; prior provider evidence applies to its recorded version"
+  }
+}

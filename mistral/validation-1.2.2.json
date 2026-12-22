@@ -1,0 +1,32 @@
+{
+  "version": "1.2.2",
+  "user_agent": "brewpage-mistral-vibe/1.2.2 (+https://brewpage.app)",
+  "upstream_commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
+  "artifact": "brewpage-vibe-1.2.2.zip",
+  "sha256": "3a91a7145b0f7a109a7a77b6e980c7a1fa8c63278af10215fb757a0583d36927",
+  "baseline_artifact": "brewpage-vibe-1.2.1.zip",
+  "baseline_sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14",
+  "changed_files": [
+    "brewpage/README.md",
+    "brewpage/plugin.json",
+    "brewpage/skills/brewpage-publish/upstream/README.md",
+    "brewpage/skills/brewpage-publish/upstream/SKILL.md",
+    "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh"
+  ],
+  "file_count": 17,
+  "archive_roundtrip": "pass",
+  "synced_upstream_files": 11,
+  "tests": {
+    "syntax": "bash -n, node --check, Python parse: pass",
+    "run.py --check-isolation": "pass in a temporary VIBE_HOME (0700 state, 0600 history)",
+    "verify-isolation.py": "pass on extracted archive: protected management output and owner recovery"
+  },
+  "native_import_repeated": false,
+  "mcp_execution_repeated": false,
+  "live_publish": "not run",
+  "limits": [
+    "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
+  ],
+  "change": "Publishing skill synced to upstream e0707bbb (claude-brewcode v6.16.1). The skill description is English only; the Russian trigger words stay in the skill's trigger table; every package still connects https://brewpage.app/mcp, which needs no account. User-Agent version moved to 1.2.2"
+}

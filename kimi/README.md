@@ -10,7 +10,7 @@ Ask Kimi Code to publish a page, a site, a Markdown note or a file, and get an H
 In Kimi Code:
 
 ```text
-/plugins install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.2/brewpage-kimi-code-1.2.2.zip
+/plugins install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.3/brewpage-kimi-code-1.2.3.zip
 ```
 
 Choose **Trust and install**, then run `/new`. `/mcp` shows `brewpage` connected with 13 tools. The plugin connects BrewPage's hosted MCP server, `https://brewpage.app/mcp`; nothing else runs on your computer. Run the same command with a newer version to update.
@@ -24,7 +24,7 @@ Pages you published earlier stay with their management links. To add one to your
 
 ## Compatibility
 
-On Kimi Code 2.10.0, version 1.2.1 connected and opened the sign-in page; 1.2.0, with the same connection, published and deleted a test page; 1.2.2 keeps that connection. It has no upper version limit. The skill asks for visibility and password when you did not name them, and works only through the connected BrewPage tools.
+On Kimi Code 2.10.0, version 1.2.1 connected and opened the sign-in page; 1.2.0, with the same connection, published and deleted a test page; 1.2.2 and 1.2.3 keep that connection. It has no upper version limit. The skill asks for visibility and password when you did not name them, and works only through the connected BrewPage tools.
 
 The bundled skill comes from the MIT-licensed [claude-brewcode skill](https://github.com/kochetkov-ma/claude-brewcode/tree/main/skills/brewpage-publish); [source-hashes.json](source-hashes.json) and [directory-manifest.json](directory-manifest.json) record every file and the earlier archives. Kimi's own guides: [plugins](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/plugins.html), [MCP](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html).
 

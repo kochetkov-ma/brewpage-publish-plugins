@@ -1,13 +1,14 @@
 {
   "LICENSE": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84",
-  "README.md": "c03c5b6be2f29dc6de192e495b3bafd1c106432eacf39ae23ea3286f8d3716c7",
-  "SKILL.md": "b945653815ccdba520b07efe36acf3964c3575fa097b6414af2cf1cff0d34448",
-  "scripts/brewpage-lib.sh": "50ff26d8c9eb827c423b40203f709898a1da95ec642500f11c6f36ba82024834",
-  "scripts/brewpage-run.sh": "df67781602b2d846a49b944ff5cc592ca1d448e67afb3a18cf239554208d4d4e",
-  "scripts/history.py": "3ea0d6c014a4b83bd1cc29c16c407f3a3b68ebd253b6e2a1ed031157216acba0",
-  "scripts/publish.mjs": "e33d465050071d1880b924f22ac3bb440ed22e65b4c7a69299889fef7478a5f4",
-  "references/custom-domain.md": "cac818abac9021f9b7d4583ccecda240dd4a71d9f74f4753c83fc2abdd80f0ef",
-  "references/ownership.md": "22aeaefc11f5e1766f8256446eb8ccba54a73696f441974341dd2fbefea00776",
-  "references/page-data.md": "03d3027b22978adc332e92513aede535f1a8481643788341db422ca92dec522b",
-  "references/publishing.md": "b72f155e2edb4129b4828f98994373a556a2faab826f3ead1f53ae1e9568512a"
+  "README.md": "323acbdaf3b820699e5c6a244519bca609fbb87babeeea6aaa49480b9520ee10",
+  "SKILL.md": "8583127ae38b858670daaaef71006a4fae9b17f3d437942239092c078341c671",
+  "scripts/brewpage-lib.sh": "19ca678c06dc14c86741f4e4fd0c9685a6830a15201f912eef53ea9de4ce46a6",
+  "scripts/brewpage-run.sh": "5ff2c45cf7ab6b776cf0f0a965db2e5d1fbeac1b486465d5b1df4de9e7afd4a2",
+  "scripts/history.py": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58",
+  "scripts/publish.mjs": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b",
+  "references/custom-domain.md": "b0faef7a5fd5b744f6b9256b98697625b8cbde95257ff4bb4aa025fc11f3e3db",
+  "references/ownership.md": "a32721c0e34d0b48db3041c5a42da626f7288a22e01677f68a513a7e94969dad",
+  "references/page-data.md": "ebf02ce015665b24b6fd7485e7cb5f39b6358f49c0816a98e62e555fed09f682",
+  "references/publishing.md": "9e27bba826a917e7494e00980d41694d2352c90485b3984f85280dfedd239d2a",
+  "references/reconcile.md": "daf71770a6f1eec60ddbaa4969c84627381dda545d70e7e51d27a1d99304feca"
 }

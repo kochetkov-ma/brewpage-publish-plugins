@@ -1,22 +1,30 @@
 {
-  "version": "1.2.2",
-  "user_agent": "brewpage-mistral-vibe/1.2.2 (+https://brewpage.app)",
-  "upstream_commit": "e0707bbb8abe08dc37f819456ed04e5092608e6c",
+  "version": "1.2.3",
+  "user_agent": "brewpage-mistral-vibe/1.2.3 (+https://brewpage.app)",
+  "upstream_commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
   "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
-  "artifact": "brewpage-vibe-1.2.2.zip",
-  "sha256": "3a91a7145b0f7a109a7a77b6e980c7a1fa8c63278af10215fb757a0583d36927",
-  "baseline_artifact": "brewpage-vibe-1.2.1.zip",
-  "baseline_sha256": "ce1fb617707b8521c00a921bf968772b48769a6547b8665e4edfb7ce31b86b14",
+  "artifact": "brewpage-vibe-1.2.3.zip",
+  "sha256": "328789efd97f7efab84b7d89c1131cd3baf4413c324c85fc496f836124dbe6c5",
+  "baseline_artifact": "brewpage-vibe-1.2.2.zip",
+  "baseline_sha256": "3a91a7145b0f7a109a7a77b6e980c7a1fa8c63278af10215fb757a0583d36927",
   "changed_files": [
     "brewpage/README.md",
     "brewpage/plugin.json",
     "brewpage/skills/brewpage-publish/upstream/README.md",
     "brewpage/skills/brewpage-publish/upstream/SKILL.md",
-    "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh"
+    "brewpage/skills/brewpage-publish/upstream/references/custom-domain.md",
+    "brewpage/skills/brewpage-publish/upstream/references/ownership.md",
+    "brewpage/skills/brewpage-publish/upstream/references/page-data.md",
+    "brewpage/skills/brewpage-publish/upstream/references/publishing.md",
+    "brewpage/skills/brewpage-publish/upstream/references/reconcile.md",
+    "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
+    "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
+    "brewpage/skills/brewpage-publish/upstream/scripts/history.py",
+    "brewpage/skills/brewpage-publish/upstream/scripts/publish.mjs"
   ],
-  "file_count": 17,
+  "file_count": 18,
   "archive_roundtrip": "pass",
-  "synced_upstream_files": 11,
+  "synced_upstream_files": 12,
   "tests": {
     "syntax": "bash -n, node --check, Python parse: pass",
     "run.py --check-isolation": "pass in a temporary VIBE_HOME (0700 state, 0600 history)",
@@ -28,5 +36,5 @@
   "limits": [
     "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
   ],
-  "change": "Publishing skill synced to upstream e0707bbb (claude-brewcode v6.16.1). The skill description is English only; the Russian trigger words stay in the skill's trigger table; every package still connects https://brewpage.app/mcp, which needs no account. User-Agent version moved to 1.2.2"
+  "change": "Publishing skill synced to upstream 93f5aa5f (claude-brewcode v7.0.1). The local runner takes sites of up to 300 files and videos of up to 20 MB inside a site, as BrewPage does; the skill texts are shorter and an unanswered upload has its own guide, references/reconcile.md. User-Agent version moved to 1.2.3"
 }

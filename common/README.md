@@ -5,9 +5,9 @@
 
 Part of [BrewPage publishing plugins](https://github.com/kochetkov-ma/brewpage-publish-plugins#readme) for [BrewPage](https://brewpage.app).
 
-The 1.2.2 distribution preserves all eleven MIT-licensed files from [brewpage-publish at `e0707bbb8abe08dc37f819456ed04e5092608e6c`](https://github.com/kochetkov-ma/claude-brewcode/tree/e0707bbb8abe08dc37f819456ed04e5092608e6c/skills/brewpage-publish) (claude-brewcode v6.16.1), byte for byte.
+The 1.2.3 distribution preserves all twelve MIT-licensed files from [brewpage-publish at `93f5aa5f46c174457bf5e098c29e35e179d4608c`](https://github.com/kochetkov-ma/claude-brewcode/tree/93f5aa5f46c174457bf5e098c29e35e179d4608c/skills/brewpage-publish) (claude-brewcode v7.0.1), byte for byte.
 
-Use the `brewpage-publish` folder where a provider accepts a skill directory, or upload [brewpage-publish.zip](brewpage-publish.zip) where it accepts a ZIP. The ZIP opens directly to `SKILL.md`, `README.md`, `LICENSE`, `scripts/` and `references/`. The four recipes cover publishing, Page data, custom domains and ownership. [manifest.json](manifest.json) records source and artifact hashes.
+Use the `brewpage-publish` folder where a provider accepts a skill directory, or upload [brewpage-publish.zip](brewpage-publish.zip) where it accepts a ZIP. The ZIP opens directly to `SKILL.md`, `README.md`, `LICENSE`, `scripts/` and `references/`. The five recipes cover publishing, Page data, custom domains, ownership and an unanswered upload. [manifest.json](manifest.json) records source and artifact hashes.
 
 The generic skill prefers a compatible BrewPage MCP tool with the selected owner and protected delivery of any private result. It can use authorized REST with the same owner if required and selected before writing. An MCP-only request stays pending if the connected tool cannot perform it. Drafts stay local. If a write outcome is uncertain, check the selected owner's receipt or inventory before another write. The [bundled guide](brewpage-publish/README.md) describes the routes and recovery steps.
 
@@ -15,11 +15,11 @@ The generic skill prefers a compatible BrewPage MCP tool with the selected owner
 
 ## Mistral Work
 
-Use [mistral-work-brewpage-publish-v1.2.2.zip](mistral-work-brewpage-publish-v1.2.2.zip). The thirteen files include a root `LICENSE`, the active [SKILL.md](mistral-work/SKILL.md) and eleven files under `upstream/` with the bundled User-Agent `brewpage-mistral-work/1.2.2 (+https://brewpage.app)`. The active skill uses connected BrewPage MCP only and leaves unsupported operations pending. It keeps explicit visibility and password choices, preview, TTL and archive review.
+Use [mistral-work-brewpage-publish-v1.2.3.zip](mistral-work-brewpage-publish-v1.2.3.zip). The fourteen files include a root `LICENSE`, the active [SKILL.md](mistral-work/SKILL.md) and twelve files under `upstream/` with the bundled User-Agent `brewpage-mistral-work/1.2.3 (+https://brewpage.app)`. The active skill uses connected BrewPage MCP only and leaves unsupported operations pending. It keeps explicit visibility and password choices, preview, TTL and archive review.
 
 The skill returns the reader link and delivers any private management link or owner key through a verified owner-only channel. Anyone with the management link can edit or delete the publication. Arrange private storage or protected delivery before a write that can issue a key. The skill confirms storage through private readback.
 
-Packaging verified immutable source hashes, the eleven-file generic and thirteen-file Work ZIP roundtrips, shell, Node.js and Python syntax, and embedded credential patterns. Fresh native Work import and publishing remain unverified.
+Packaging verified immutable source hashes, the twelve-file generic and fourteen-file Work ZIP roundtrips, shell, Node.js and Python syntax, and embedded credential patterns. Fresh native Work import and publishing remain unverified.
 
 ## Historical packages
 
