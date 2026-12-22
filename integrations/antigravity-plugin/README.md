@@ -37,7 +37,7 @@ read the selected input and temporary snapshot. [Skill and recipes](skills/brewp
 > https://brewpage.app/integrations#mcp-sign-in
 
 `brewpage-local` may be enabled before a write when it supports the selected
-owner and request. It runs `npx -y brewpage-mcp@3.12.1` with Node.js 20 or newer. The process
+owner and request. It runs `npx -y brewpage-mcp@3.12.2` with Node.js 20 or newer. The process
 still needs access to BrewPage's HTTPS service. A sent or uncertain write
 remains on its selected route for reconciliation.
 
