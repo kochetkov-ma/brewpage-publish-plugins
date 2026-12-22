@@ -39,7 +39,7 @@ intent, use `requireAccount: true` only on a compatible connection and follow
 the client's consent flow. Cancellation or inadequate scope leaves the operation
 pending. Fresh anonymous intent requires an unsigned connection without saved owner proof.
 
-For local files, use the [shared preflight](references/publishing.md#check-inputs-for-mcp)
+For local files, use the [shared preflight](references/publishing.md#inspect-local-inputs-before-sending-bytes)
 before sending bytes. Resolve `{runner}` to `scripts/brewpage-run.sh` in the
 installed skill directory. Use its local `preflight` and `cleanup` commands only
 when the host permits them. Consume only the checked snapshot or file list.

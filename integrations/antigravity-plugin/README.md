@@ -13,7 +13,7 @@ account when requested.
 
 ## Install and use
 
-Validate and install version 1.1.6 from a local checkout using the
+Validate and install version 1.1.7 from a local checkout using the
 [Antigravity plugin CLI](https://antigravity.google/docs/build-plugins).
 
 ```
