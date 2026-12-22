@@ -39,12 +39,14 @@ PUBLISHED = {
     ('agent-plugin', 'brewpage-agent-plugin-v1.1.4'): '020df51f75fc3e7cb3a69431b24c3ffa51ee0f92ff722db5321c6a0f121a5020',
     ('agent-plugin', 'brewpage-agent-plugin-v1.1.5'): '1fc32670d9793cd603962d3b1c4e5458cab39cede9b9936ad53f428a726ddbb9',
     ('agent-plugin', 'brewpage-agent-plugin-v1.1.6'): '39439ffaab5e437dca47c22febfb32b0550aab032efc00644b2c666bc8d7d882',
+    ('agent-plugin', 'brewpage-agent-plugin-v1.1.7'): '1212c2f060b478fdd94354b8206eac69f8cc4b0df8977b7df6ad7bcad0c15d80',
     ('buildwithclaude', 'brewpage-buildwithclaude-plugin-v1.1.2'): 'a40408247ec646219e085c4ef403e1eb459a12fc25ea29625eb4e6f6e8ebc2f8',
     ('buildwithclaude', 'brewpage-buildwithclaude-plugin-v1.1.3'): 'cc46c589a27a2fc78af947f0f484dc4ded4490f30a77ba6d4efed6d3df7c3614',
     ('buildwithclaude', 'brewpage-buildwithclaude-plugin-v1.1.4'): '5f9c52f5a32d085d40052337275a760121b14c79bfffe6aee526db763eab42d9',
     ('buildwithclaude', 'brewpage-buildwithclaude-plugin-v1.1.5'): '6641ade5011e470c16ed110430c48dbbd144af124033c707e68bbfc6b899adad',
     ('buildwithclaude', 'brewpage-buildwithclaude-plugin-v1.1.6'): '4134d9f396cfb13c4b00d0ebb690b06a923d8837c9069fef207d6b1eedbebe63',
     ('buildwithclaude', 'brewpage-buildwithclaude-plugin-v1.1.7'): 'b757499deed5a0d8ad4abea896dee4d23d9fc9c3d7abe1f0dc6f5e8028f956f5',
+    ('buildwithclaude', 'brewpage-buildwithclaude-plugin-v1.1.8'): '1fcc1b35f12475f70b2e5a4468a3c8548011dcc0dd7aaecea9fad7935b2ef751',
 }
 REFRESH_REPLAY = ('585373a578d70135a86f967270e1da4e3caf8df2', '82c303d1ee5f0324cfebc8f4529f463bbdc0fc16',
                   '94e3d609e3308be34c0696276a20331fb65c26f4', '1.1.2')
