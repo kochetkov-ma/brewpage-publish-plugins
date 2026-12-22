@@ -43,7 +43,7 @@ To connect BrewPage without the plugin, add this to `cordis.patch.yml` in your p
 
 ## Compatibility
 
-Works with Harness 0.2.0-rc.2 and newer. Version 1.2.0 was installed and used to publish, read and delete a page on 0.2.0-rc.2, 0.2.1-rc.2, 0.2.2-rc.5, 0.2.3-alpha.4 and 0.3.0-rc.2; details are in the [verification record](https://github.com/kochetkov-ma/brewpage-publish-plugins/blob/main/deepseek/release-1.2.0.json). Version 1.2.1 connects the same way and adds the install by npm package name.
+Works with Harness 0.2.0-rc.2 and newer. Version 1.2.0 was installed and used to publish, read and delete a page on 0.2.0-rc.2, 0.2.1-rc.2, 0.2.2-rc.5, 0.2.3-alpha.4 and 0.3.0-rc.2; details are in the [verification record](https://github.com/kochetkov-ma/brewpage-publish-plugins/blob/main/deepseek/release-1.2.0.json). Versions 1.2.1 and 1.2.2 connect the same way; 1.2.1 adds the install by npm package name.
 
 BrewPage has 13 tools. Harness 0.2.3 and newer list them and load only those a task needs; set `toolLoading: eager` on the `brewpage-mcp` row to load all of them at once.
 

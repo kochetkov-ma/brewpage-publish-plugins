@@ -29,10 +29,10 @@ try {
   assert.deepEqual(skills.map(s => [s.name, s.provider, s.invocation]), [
     ['brewpage-publish', 'brewpage-bundled', { modelInvocable: true, userInvocable: true }],
   ], 'native registry must expose exactly the packaged publishing skill');
-  assert.deepEqual(members, ['LICENSE', 'README.md', 'SKILL.md', ...recipes, 'scripts/brewpage-lib.sh', 'scripts/brewpage-run.sh',
-    'scripts/history.py', 'scripts/publish.mjs'], 'installed source has exactly the eleven canonical members');
+  assert.deepEqual(members, ['LICENSE', 'README.md', 'SKILL.md', ...recipes, 'references/reconcile.md', 'scripts/brewpage-lib.sh', 'scripts/brewpage-run.sh',
+    'scripts/history.py', 'scripts/publish.mjs'], 'installed source has exactly the twelve canonical members');
   const linked = [...new Set([...source.matchAll(/\]\((references\/[a-z-]+\.md)\)/g)].map(match => match[1]))].sort();
-  assert.deepEqual(linked, recipes, 'the installed workflow links all four recipes');
+  assert.deepEqual(linked, recipes, 'the installed workflow links its four recipes; ownership.md links reconcile.md');
   assert.match(skill.content, /Read \[the bundled workflow\]\(upstream\/SKILL.md\)/, 'native activation points to the installed workflow');
   assert.match(skill.content, /verified private delivery of any credential-bearing result/, 'native MCP writes enforce the private result boundary');
   assert.match(await readFile(new URL('mcp.js', installed), 'utf8'), /^const URL = 'https:\/\/brewpage\.app\/mcp';$/m, 'the bundle connects the hosted server');

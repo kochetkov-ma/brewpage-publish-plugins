@@ -1,0 +1,18 @@
+{
+  "version": "1.2.2",
+  "upstream_commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+  "change": "The bundled skill publishes sites of up to 300 files and videos of up to 20 MB inside a site, as BrewPage does. The connection is that of 1.2.1.",
+  "verification": {
+    "date": "2026-12-22",
+    "environment": "macOS arm64, Node 26.13.1, pnpm 12.29.0, temporary DSH_HOME, no credentials",
+    "harness": {
+      "0.3.0-rc.4": "tarball install; both plugin rows in the composed web profile; native skill check",
+      "0.2.0-rc.2": "tarball install; both plugin rows in the composed web profile; native skill check"
+    },
+    "not_run": "Publishing, reading and deleting a page through Harness and account sign-in were not repeated; release-1.2.0.json records them for the same connection code. The bundled publish.mjs published, read and deleted a site of 250 files from a workspace outside Harness."
+  },
+  "artifact": "dsh-brewpage-1.2.2.tgz",
+  "sha256": "298d5c04f4f774162e2722864e606dd040df1223581d7123c2f984f08c743aee",
+  "files": 24,
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
+}
