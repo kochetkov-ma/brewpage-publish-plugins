@@ -1,0 +1,66 @@
+{
+  "version": "8.1.1",
+  "content_version": "8.1.0",
+  "generated_by": "brewtools:task-board-setup",
+  "last_updated": "2026-12-22",
+  "cap": 30,
+  "archive": "all",
+  "vars": {
+    "repoName": "brewpage-publish-plugins",
+    "domains": [
+      "RELEASE",
+      "HOST",
+      "ADDON",
+      "DEEPSEEK",
+      "REST"
+    ],
+    "lang": "English",
+    "domainAgents": [
+      {
+        "agent": "release-tooling",
+        "domains": [
+          "RELEASE"
+        ],
+        "specialty": "host releases, checksums, CI lint, mirrors, root README"
+      },
+      {
+        "agent": "host-packages",
+        "domains": [
+          "HOST"
+        ],
+        "specialty": "Qwen, Mistral, Kimi, Yandex and SourceCraft packages"
+      },
+      {
+        "agent": "addon-packages",
+        "domains": [
+          "ADDON"
+        ],
+        "specialty": "agent plugin, Antigravity, BuildWithClaude, Claude directory"
+      },
+      {
+        "agent": "deepseek-bundle",
+        "domains": [
+          "DEEPSEEK"
+        ],
+        "specialty": "DeepSeek Harness bundle"
+      },
+      {
+        "agent": "rest-clients",
+        "domains": [
+          "REST"
+        ],
+        "specialty": "Zapier, Dify, AnythingLLM and n8n clients"
+      }
+    ]
+  },
+  "files": {
+    "features/TRACKER.md": "97ad7f31da3a1e616441565d6204615ce95ec2746b94f65babf11cfb2545d254",
+    "features/tasks.mjs": "fab6d75249e2042f66f688b4c0be8c4c0ea2e507eba42de65fb5e1a4409335a5",
+    "features/templates/task.md": "ddaecdeb4504827a691938adbd79b713fb4da590199016998ba53be203dea778",
+    "features/templates/spec.md": "0dd491516b32607493d2742479cbb7245ee5ef0319246be796912a6b2ebab0c8",
+    "agents/task-tracker.md": "3cc34080c71ba2852492d1e428ef7f3e77358c1d18cc3b2f66e51df37ff61da6",
+    "skills/task-board/SKILL.md": "7c3b74b0c6da67d0729714ee9df1368256ead660357c01735451977420f3a89a",
+    "skills/task-spec/SKILL.md": "e9952e6515e6704ae06fc6bd34485ab02d7ddfd44811c241f0d645cb0e6ba8e5",
+    "rules/tasks.md": "02b153fddd041d2c253eb48c8d00be9a21fe593f75913ea7bebb46c697c198d4"
+  }
+}

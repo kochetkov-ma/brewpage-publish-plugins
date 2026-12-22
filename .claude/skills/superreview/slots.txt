@@ -1,0 +1,94 @@
+# Values of this review. An edit here changes no file: /brewcode:superreview-setup upgrade "<what changed>" does.
+@@ PROJECT_NAME
+BrewPage publishing plugins
+@@ ARBITER_AGENT
+general-purpose
+@@ SCOPE_AGENT
+task-tracker
+@@ TRACKER_LABEL
+.claude/features board (read-only)
+@@ SPEC_LOCATION
+.claude/features/tasks/*/spec*.md, .claude/features/tasks/*/design.md
+@@ PLAN_LOCATION
+.claude/features/**
+@@ POLICY_LOCATION
+AGENTS.md, CLAUDE.md, tools/release/README.md, .claude/rules/**, .claude/convention/**
+@@ TEAM_NOTE
+published packages, marketplaces and three code-host mirrors consume the surfaces below
+@@ PATHSPEC
+'*.py' '*.js' '*.mjs' '*.cjs' '*.sh' '*package.json' '*package-lock.json' '*requirements*.txt' '*plugin.json' '*marketplace.json' '*mcp.json' '*mcp_config.json' '*.yml' '*.yaml' '*SKILL.md' 'integrations/n8n-templates/*.json' 'deepseek/locale/*' 'tools/release/releases/*.json' ':(exclude)deepseek/skills/brewpage-publish/upstream/**' ':(exclude)qwen/skills/brewpage-publish/upstream/**' ':(exclude)mistral/brewpage/skills/brewpage-publish/upstream/**' ':(exclude)yandex/brewpage-publish/upstream/**' ':(exclude)common/mistral-work/upstream/**' ':(exclude).sourcecraft/skills/brewpage-publish/upstream/**'
+@@ BOARD_DIRS
+'.claude/features'
+@@ TASK_ID_RE
+[A-Z]+-[0-9]+
+@@ FILE_GROUP_MAP
+| Group | Paths | Agent |
+|---|---|---|
+| release tooling | `tools/release/release.py`, `tools/release/lint.py`, `tools/release/*.sh`, `tools/release/releases/**`, `tools/release/README.md`, `.github/workflows/host-packages.yml`, `.github/workflows/mirrors.yml`, `skills/**`, `PROVENANCE.json`, `SHASUMS256.txt`, `README.md`, `AGENTS.md` | `release-tooling` |
+| host packages | `qwen/**`, `mistral/**`, `kimi/**`, `yandex/**`, `common/**`, `.sourcecraft/**` | `host-packages` |
+| add-on packages | `agent-plugin/**`, `integrations/antigravity-plugin/**`, `catalogs/**`, `claude-directory/**`, `.claude-plugin/**`, `.cursor-plugin/**`, `tools/release/addons.py`, `tools/release/directory_text.py`, `tools/release/claude-directory.json` | `addon-packages` |
+| DeepSeek bundle | `deepseek/**`, `tools/release/deepseek.py`, `.github/workflows/deepseek-npm.yml` | `deepseek-bundle` |
+| REST clients | `integrations/zapier-app/**`, `integrations/dify-plugin/**`, `integrations/anythingllm-skill/**`, `integrations/n8n-templates/**`, `integrations/n8n-community-node/**`, `.github/workflows/zapier-app.yml`, `.github/workflows/dify-plugin.yml` | `rest-clients` |
+| everything else | paths that no row above claims | DEGRADED -> Explore |
+@@ RULE_POINTER_TABLE
+| File | What it decides |
+|---|---|
+| `AGENTS.md` | what is generated and never edited by hand, scoped checks, which actions are separate releases |
+| `tools/release/README.md` | release steps, generated files, pinned tools and archive conventions |
+| `.claude/convention/project-architecture.md` | where things live, build traps, deliberate deviations |
+| `.claude/convention/reference-patterns.md` | what to copy for clients and host adapters, what not to copy |
+| `.claude/convention/testing-conventions.md` | form of tests, mocks and isolation checks |
+| `.claude/rules/convention.md` | when to open which convention document |
+| `.claude/rules/semble-first.md` | which search tool to use |
+| `.claude/rules/tasks.md` | how the task board is used |
+@@ FOCUS_TABLE
+| Rank | Focus |
+|---|---|
+| 1 | correctness |
+| 2 | architecture and borders: generated against hand-written files, independent packages |
+| 3 | reuse |
+| 4 | pinned versions |
+| 5 | business requirements |
+@@ SHARED_SURFACES_TABLE
+| Surface | Paths | Who depends on it |
+|---|---|---|
+| Hosted MCP connection | `agent-plugin/mcp.json`, `agent-plugin/.mcp.json`, `catalogs/buildwithclaude/.mcp.json`, `claude-directory/.mcp.json`, `qwen/mcp.json`, `mistral/brewpage/mcp.json`, `kimi/brewpage-publish/kimi.plugin.json`, `integrations/antigravity-plugin/mcp_config.json`, `deepseek/mcp.js` | every installed package |
+| Marketplaces and manifests | `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`, `**/plugin.json`, `deepseek/package.json` | hosts and catalogs that install from this repository |
+| Release library | `tools/release/release.py` | `tools/release/deepseek.py` imports it; published archives must rebuild byte for byte |
+| CI lint | `tools/release/lint.py`, `.github/workflows/host-packages.yml` | all packages |
+| Checksums and provenance | `SHASUMS256.txt`, `PROVENANCE.json`, `**/PROVENANCE.json` | people who verify a download |
+| Mirrors | `.github/workflows/mirrors.yml` | three other code hosts receive every push to main |
+| Directory edition | `claude-directory/**` | the Claude plugin directory reviews every push as a new version |
+@@ GATES
+gate lint-packages . python3 python3 -B tools/release/lint.py
+gate directory-text . python3 python3 -B tools/release/directory_text.py
+gate anythingllm-test . node node --test integrations/anythingllm-skill/handler.test.cjs
+gate zapier-lint integrations/zapier-app node_modules npm run lint
+gate zapier-test integrations/zapier-app node_modules npm test
+gate dify-test integrations/dify-plugin .venv/bin/python .venv/bin/python -m pytest -q -p no:cacheprovider tests
+@@ PROJECT_INVARIANTS_TABLE
+| Invariant | This project | Drift signal |
+|---|---|---|
+| Planned scale | independent packages per host, each a thin adapter around one shared skill or the hosted MCP server; user numbers not stated in this project (`README.md`) | `intent#scale`: a queue, cache, retry layer or option in a client that no host asked for |
+| Testing policy | small table-driven tests without network for Zapier, Dify and AnythingLLM; packages are proven by `tools/release/lint.py` and byte-for-byte rebuilds (`.claude/convention/testing-conventions.md`, `tools/release/README.md`) | `intent#tests`: a new framework, a test that reaches brewpage.app, or a changed test instead of a changed client |
+| Dependency policy | exact versions everywhere, release scripts use only the Python standard library (`integrations/zapier-app/package.json`, `integrations/dify-plugin/requirements.txt`, `tools/release/release.py`) | `intent#deps`: a version range, or a package for something `fetch`, `requests` or the standard library already does |
+| File layout policy | one folder per distribution; vendored skill, archives, checksums and provenance are generated, never edited by hand (`AGENTS.md`) | `intent#files`: a hand edit under `upstream/`, in `SHASUMS256.txt` or in a manifest digest, or a new top-level folder |
+| Architecture stance | the skill source is upstream in claude-brewcode; here it is only regenerated, and publishing, tagging and submissions are separate actions (`AGENTS.md`) | `intent#arch`: a skill fix made in a copy, shared code pulled across independent packages, or a release step inside a docs change |
+@@ DRIFT_EXAMPLES_TABLE
+| Rule | Looks like here |
+|---|---|
+| `intent#scope` | a README wording task that also raises versions in `qwen/plugin.json` or adds a tag |
+| `intent#files` | `scripts/brewpage-lib.sh` changed in one package copy instead of upstream plus a regeneration |
+| `intent#policy` | `claude-directory/` edited as part of an unrelated setup change: every push there is a new version for the directory's review |
+| `intent#indirection` | a common base client for `integrations/zapier-app/lib/brewpage.js` and `integrations/dify-plugin/brewpage_client.py`, which are independent distributions |
+| `intent#skip` | an add-on release reported as done while its tag and SHA-256 are missing in `PUBLISHED` of `tools/release/addons.py` |
+| `intent#deps` | an HTTP library added to `integrations/anythingllm-skill/handler.js`, which uses the global `fetch` |
+@@ EVIDENCE_COMMANDS_BASH
+```bash
+git diff --stat HEAD
+git log --oneline -10
+git status --short
+git diff --name-status --diff-filter=A HEAD
+git diff HEAD -- 'integrations/zapier-app/package.json' 'integrations/dify-plugin/requirements.txt' 'deepseek/package.json'
+git ls-files '*.test.js' '*.test.cjs' 'integrations/dify-plugin/tests/*.py' | wc -l
+```
