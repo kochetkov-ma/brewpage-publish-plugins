@@ -183,8 +183,8 @@ upstream commit.
    `python3 tools/release/addons.py check --upstream ../claude-brewcode`
 
 `python3 tools/release/addons.py check --upstream ../claude-brewcode` rebuilds the
-published archives of agent-plugin 1.1.1 to 1.1.7 and BuildWithClaude 1.1.2 to
-1.1.8 and compares their SHA-256. It then replays the 1.1.2 refresh and the 1.1.3
+published archives of agent-plugin 1.1.1 to 1.1.8 and BuildWithClaude 1.1.2 to
+1.1.9 and compares their SHA-256. It then replays the 1.1.2 refresh and the 1.1.3
 catalog rebase from their parent commits. Every package file must come out byte
 for byte, with the same mode.
 
