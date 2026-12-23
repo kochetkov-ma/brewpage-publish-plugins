@@ -22,8 +22,8 @@ last_updated: "2026-12-22"
 |---|---|---|
 | New package, manifest or MCP connection | `tools/release/lint.py::MANIFESTS` | CI checks only what is listed in `MANIFESTS`, `CONNECTIONS`, `GUIDES` and `SHIPPED`; an unlisted package passes unchecked |
 | Pinned local MCP server | `tools/release/lint.py::OLDEST_LOCAL` | raise it together with the pins, else CI accepts the old ones |
-| After an add-on release | `tools/release/addons.py::PUBLISHED` | add the tag and archive SHA-256 in a follow-up commit; the playbook steps do not name it |
-| CI coverage of releases | `.github/workflows/host-packages.yml` | runs `tools/release/lint.py` only; `tools/release/check.sh`, the `check` of `tools/release/addons.py` and `tools/release/deepseek.py`, and `tools/release/directory_text.py` run by hand |
+| After an add-on release | `tools/release/addons.py::PUBLISHED` | add the tag and archive SHA-256 in a follow-up commit: step 6 of "Add-on packages" in `tools/release/README.md` |
+| CI coverage of releases | `.github/workflows/host-packages.yml` | runs only `tools/release/lint.py` and its test `tools/release/test_lint.py`; `tools/release/check.sh`, the `check` of `tools/release/addons.py` and `tools/release/deepseek.py`, and `tools/release/directory_text.py` run by hand |
 | DeepSeek digests | `tools/release/deepseek.py::directory_manifest` | hashes every file under `deepseek/`, untracked ones too: remove `node_modules` and `__pycache__` before build and check |
 | Version of a REST client | `integrations/dify-plugin/brewpage_client.py::VERSION` | also in `integrations/dify-plugin/manifest.yaml`; AnythingLLM has it in `integrations/anythingllm-skill/plugin.json` and `integrations/anythingllm-skill/handler.js`; Zapier reads `integrations/zapier-app/package.json` |
 

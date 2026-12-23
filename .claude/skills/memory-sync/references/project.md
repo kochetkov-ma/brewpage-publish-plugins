@@ -40,7 +40,7 @@ The first row that matches a file counts; a file without a row is edited by `gen
 | what the CI lint covers | `rg -n -A3 '^(MANIFESTS\|CONNECTIONS\|GUIDES\|SHIPPED\|OLDEST_LOCAL)' tools/release/lint.py` |
 | pin of the optional local MCP server | `rg -o 'brewpage-mcp@[0-9.]+' README.md integrations/antigravity-plugin` |
 | published add-on archives | `rg -o 'plugin-v[0-9.]+' tools/release/addons.py` |
-| the CI of the host packages runs only the lint | `rg -n 'run:' .github/workflows/host-packages.yml` |
+| the CI of the host packages runs only the lint and its test | `rg -n 'run:' .github/workflows/host-packages.yml` |
 | number of mirrors | `rg -n 'url: git@' .github/workflows/mirrors.yml` |
 | the npm workflow of the DeepSeek bundle starts as a dry run | `rg -n -A4 'dry_run:' .github/workflows/deepseek-npm.yml` |
 | Zapier scripts | `jq -r .scripts integrations/zapier-app/package.json` |

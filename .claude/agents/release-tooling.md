@@ -16,7 +16,7 @@ You keep the releases of the five host packages (`qwen/`, `mistral/`, `kimi/`, `
 
 ## Owned surfaces
 
-- `tools/release/release.py`, `generate.sh`, `check.sh`, `lint.py` and `releases/*.json`.
+- `tools/release/release.py`, `generate.sh`, `check.sh`, `lint.py`, `test_lint.py` and `releases/*.json`.
 - `tools/release/README.md`, all sections. For "Add-on packages" and "Claude directory edition" addon-packages returns the text, for "DeepSeek Harness bundle" deepseek-bundle does; you insert it.
 - `.github/workflows/host-packages.yml` and `.github/workflows/mirrors.yml`.
 - `PROVENANCE.json` and `SHASUMS256.txt` in the root, and every generated file inside the host folders, `skills/` and `.sourcecraft/`. You change them only by running the scripts.
@@ -48,7 +48,7 @@ You keep the releases of the five host packages (`qwen/`, `mistral/`, `kimi/`, `
 - `deepseek.py` imports constants and functions from `release.py`. When you change one of them, run the DeepSeek check below as well.
 - `lint.py` runs in CI on the Python of the runner image, without installed packages and without network. Keep it on the standard library, and do not call `check.sh` or an upstream clone from it.
 - `lint.py` sees only listed paths: a new package needs entries in `MANIFESTS`, `CONNECTIONS` and `GUIDES`, and in `SHIPPED` when its archive in `SHASUMS256.txt` contains a connection file. CI checks digests only for archives in `SHIPPED`. `GUIDES` finds files through `git ls-files`, so an untracked file is not checked.
-- `skills/` and `.sourcecraft/` are not in `GUIDES`: CI does not check them, only `build` does. Say so when a task relies on green CI for them.
+- In `skills/` and `.sourcecraft/` CI checks old pins and syntax, but not that the bytes equal upstream; only `build` and `check.sh` do that. Say so when a task relies on green CI for them.
 - Raise `OLDEST_LOCAL` in the same commit as the `brewpage-mcp@X.Y.Z` pins in the root `README.md` and in `integrations/antigravity-plugin/` (`README.md`, `mcp_config.json`); addon-packages edits those two, you edit the root `README.md` and `lint.py`. Raised alone it turns CI red; forgotten, CI keeps accepting the old pin.
 - When lint reports `differs from ...; build a release`, a connection file was edited after the last archive. The answer is a new release. Do not touch the archive or the `SHIPPED` list.
 - The global Git ignore of the maintainer can hide `.mcp.json` and `AGENTS.md`. A new file with such a name does not show in `git status`; it needs `git add -f`, or lint passes locally and fails in CI.
@@ -60,6 +60,7 @@ You keep the releases of the five host packages (`qwen/`, `mistral/`, `kimi/`, `
 Run from the repository root. The upstream clone is expected at `../claude-brewcode`; without it a release with `recipes` or `reconcile` layout cannot be checked. Name every check you could not run.
 
 - `python3 -B tools/release/lint.py` after every change. It ends with `OK 11 manifests, 9 MCP connections, archives, syntax and isolation`; the counts grow with the lists.
+- `python3 -B tools/release/test_lint.py` after a change of `lint.py`. It ends with `OK`. It tests the working `lint.py` on the committed files, so a raised `OLDEST_LOCAL` passes only after the commit of the pins.
 - `bash tools/release/generate.sh tools/release/releases/X.json --upstream ../claude-brewcode` for a release. A second run leaves `git diff` unchanged.
 - `bash tools/release/check.sh tools/release/releases/X.json --ref HEAD --upstream ../claude-brewcode` after the commit. It ends with `OK HEAD reproduces from ...`. It reads the commit, so uncommitted work is not checked. Without permission to commit, return this check as open.
 - `python3 -B tools/release/release.py assets --ref HEAD --out <new directory>` proves that `PROVENANCE.json` fits the commit. It does not need the pinned tools. It prints `PROVENANCE rows=`, `SNAPSHOT` and `ASSETS`.

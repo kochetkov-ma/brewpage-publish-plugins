@@ -11,7 +11,7 @@ last_updated: "2026-12-22"
 
 | Need | Copy from | Trap |
 |---|---|---|
-| Form of every test | `integrations/zapier-app/test/create_json.test.js` | title `GIVEN .. WHEN .. THEN ..` in all 8 Zapier tests; all 13 JS and Python tests compare whole values and give the assert a message |
+| Form of every test | `integrations/zapier-app/test/create_json.test.js` | title `GIVEN .. WHEN .. THEN ..` in all 8 Zapier tests; all 14 JS and Python tests compare whole values and give the assert a message |
 | Zapier HTTP mock | `integrations/zapier-app/test/helpers.js::intercept` | call `reset` at the start of each table row: a row that must send nothing leaves its interceptor for the next one |
 | Zapier error check | `integrations/zapier-app/test/helpers.js::appError` | the SDK puts message, code and status as JSON into `error.message` |
 | Zapier download without credentials | `integrations/zapier-app/test/upload_file.test.js::source` | expect User-Agent `Zapier` and no owner token on every source and redirect hop |

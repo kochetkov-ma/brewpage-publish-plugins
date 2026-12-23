@@ -20,7 +20,8 @@ MANIFESTS = ('.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json
 CONNECTIONS = {'agent-plugin/.mcp.json': 'url', 'agent-plugin/mcp.json': 'url', 'agent-plugin/.cursor-plugin/plugin.json': 'url',
                'catalogs/buildwithclaude/.mcp.json': 'url', 'claude-directory/.mcp.json': 'url', 'integrations/antigravity-plugin/mcp_config.json': 'serverUrl',
                'kimi/brewpage-publish/kimi.plugin.json': 'url', 'mistral/brewpage/mcp.json': 'url', 'qwen/mcp.json': 'url'}
-GUIDES = ('README.md', 'qwen', 'kimi', 'mistral', 'yandex', 'common', 'agent-plugin', 'integrations', 'claude-directory', 'catalogs', 'deepseek')
+GUIDES = ('README.md', 'qwen', 'kimi', 'mistral', 'yandex', 'common', 'agent-plugin', 'integrations', 'claude-directory', 'catalogs', 'deepseek',
+          'skills', '.sourcecraft')
 # Archive of a package -> (member, its source file); the shipped connection must be the reviewed one.
 SHIPPED = {'brewpage-qwen-': ('qwen', 'qwen/mcp.json', 'qwen/mcp.json'), 'brewpage-vibe-': ('mistral', 'brewpage/mcp.json', 'mistral/brewpage/mcp.json'),
            'brewpage-kimi-code-': ('kimi', 'kimi.plugin.json', 'kimi/brewpage-publish/kimi.plugin.json')}
