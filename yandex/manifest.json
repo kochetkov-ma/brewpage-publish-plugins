@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "name": "brewpage-publish",
-  "package_version": "1.2.3",
+  "package_version": "1.2.4",
   "source": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
-    "commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+    "commit": "f3a7c298886fa7e550b6c1fdb081cf20deab926b",
     "directory": "skills/brewpage-publish",
     "license": "MIT",
     "deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
   },
   "artifact": {
     "folder": "brewpage-publish",
-    "zip": "yandex-brewpage-publish-v1.2.3.zip",
-    "sha256": "78e87132376bcbc5d09143006419a7dde3b03c688125b18f8f6dad7f9e609fcc",
+    "zip": "yandex-brewpage-publish-v1.2.4.zip",
+    "sha256": "fd7600e080cc9d3578495888c4853cba68e5565f21dd626ed64531d76aab334a",
     "layout": "one top-level folder; one active SKILL.md; 13 files",
     "same_bytes_as_native_imported_archive": false
   },
@@ -36,32 +36,32 @@
     {
       "original_path": "README.md",
       "archive_path": "brewpage-publish/upstream/README.md",
-      "sha256": "7ba6b278646892d48d44f324be316b977f632c599dbf67f25496537e28f282bf"
+      "sha256": "65871be5aab1102049e24ccaf3937508638b05ffbe15a3d35307c4c39086abac"
     },
     {
       "original_path": "SKILL.md",
       "archive_path": "brewpage-publish/upstream/SKILL.md.source",
-      "sha256": "15eba2c74bd00a1da755bd56e7a649a1b7b4ef06544a079283e0b94a875a7602"
+      "sha256": "5b018c583fe49f2aa79af5a343466d648c20cc8d2af3a63aeab548b1038d2d82"
     },
     {
       "original_path": "scripts/brewpage-lib.sh",
       "archive_path": "brewpage-publish/upstream/scripts/brewpage-lib.sh",
-      "sha256": "b9e0e7850296deae715751260fbe5cbc30ee43a607355e446747cd7494ec9d82"
+      "sha256": "b8dc010bdf0a096d797c9276818b50e5b675653cf96e038dd9a0aedec3444a59"
     },
     {
       "original_path": "scripts/brewpage-run.sh",
       "archive_path": "brewpage-publish/upstream/scripts/brewpage-run.sh",
-      "sha256": "5ff2c45cf7ab6b776cf0f0a965db2e5d1fbeac1b486465d5b1df4de9e7afd4a2"
+      "sha256": "71595c68a5870622e5fb6973f564c02e8f934bb1ab4be175e136e0a609f2e8a4"
     },
     {
       "original_path": "scripts/history.py",
       "archive_path": "brewpage-publish/upstream/scripts/history.py",
-      "sha256": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58"
+      "sha256": "613853f38e2b168535b41f256ed058bd3574dbc3c4b87c556275f7bd68bff699"
     },
     {
       "original_path": "scripts/publish.mjs",
       "archive_path": "brewpage-publish/upstream/scripts/publish.mjs",
-      "sha256": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b"
+      "sha256": "8c2a34c379c0b66a79045b5dee44e66144f50daddb5f2606a5a5366ebe70001c"
     },
     {
       "original_path": "references/custom-domain.md",
@@ -71,7 +71,7 @@
     {
       "original_path": "references/ownership.md",
       "archive_path": "brewpage-publish/upstream/references/ownership.md",
-      "sha256": "a32721c0e34d0b48db3041c5a42da626f7288a22e01677f68a513a7e94969dad"
+      "sha256": "bb2334e2010f2fcd9b3b16ecceb40727c7a711fe5672830116a9d874525f7a49"
     },
     {
       "original_path": "references/page-data.md",
@@ -81,7 +81,7 @@
     {
       "original_path": "references/publishing.md",
       "archive_path": "brewpage-publish/upstream/references/publishing.md",
-      "sha256": "9e27bba826a917e7494e00980d41694d2352c90485b3984f85280dfedd239d2a"
+      "sha256": "e70a8a137f907cf4502ccda502b93f72e5163433e766f8eb9335848beedef9ad"
     },
     {
       "original_path": "references/reconcile.md",
@@ -94,7 +94,7 @@
     "archive_roundtrip_files": 13,
     "active_manifests": 1,
     "upstream_hashes_match": 12,
-    "native_import": "pending native import of the 1.2.3 archive; prior provider evidence applies to its recorded version",
+    "native_import": "pending native import of the 1.2.4 archive; prior provider evidence applies to its recorded version",
     "runtime_publish": "not run",
     "public_marketplace_submission": false
   },
@@ -103,6 +103,12 @@
     "https://aistudio.yandex.ru/ru/docs/ai-studio/pricing"
   ],
   "historical_artifacts": [
+    {
+      "zip": "yandex-brewpage-publish-v1.2.3.zip",
+      "sha256": "78e87132376bcbc5d09143006419a7dde3b03c688125b18f8f6dad7f9e609fcc",
+      "source_commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+      "same_bytes_as_native_imported_archive": false
+    },
     {
       "zip": "yandex-brewpage-publish-v1.2.2.zip",
       "sha256": "fbe999ed66329ed154c8d1cd25540600ea057cbf6ac4dbaca9c85ca3d673383b",

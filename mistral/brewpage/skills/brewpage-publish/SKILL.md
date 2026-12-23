@@ -12,7 +12,7 @@ Read [the bundled workflow](upstream/SKILL.md) before acting. Its recipes are un
 
 Apply only these host translations:
 
-- Use Vibe's file-reading and search tools for `Read` and `Glob`, its shell tool for `Bash`, and its question tool or ordinary conversation for `AskUserQuestion`. Obtain explicit namespace and password choices before upload.
+- Use Vibe's file-reading and search tools for `Read` and `Glob`, its shell tool for `Bash`, and its question tool or ordinary conversation for `AskUserQuestion`. Obtain explicit namespace and password choices before upload, except in the workflow's `auto` mode.
 - Treat invocation text as `$ARGUMENTS`. Replace each `bash {runner}` in a recipe, or the equivalent expanded upstream shell invocation, with `python3 '<absolute skill base directory>/run.py'`. Keep the runner subcommand and arguments. Resolve all input and protected file paths to absolute paths. Run upstream commands through this launcher.
 - The launcher uses a private Mistral state directory and strips the inherited Claude and Git environment. Keep the recipe's single-quote escaping, command length limit and one-command rule. Follow Vibe's normal approvals.
 

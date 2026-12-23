@@ -1,22 +1,21 @@
 {
-  "version": "1.2.3",
-  "user_agent": "brewpage-mistral-vibe/1.2.3 (+https://brewpage.app)",
-  "upstream_commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+  "version": "1.2.4",
+  "user_agent": "brewpage-mistral-vibe/1.2.4 (+https://brewpage.app)",
+  "upstream_commit": "f3a7c298886fa7e550b6c1fdb081cf20deab926b",
   "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
-  "artifact": "brewpage-vibe-1.2.3.zip",
-  "sha256": "328789efd97f7efab84b7d89c1131cd3baf4413c324c85fc496f836124dbe6c5",
-  "baseline_artifact": "brewpage-vibe-1.2.2.zip",
-  "baseline_sha256": "3a91a7145b0f7a109a7a77b6e980c7a1fa8c63278af10215fb757a0583d36927",
+  "artifact": "brewpage-vibe-1.2.4.zip",
+  "sha256": "a4c2996092ce67afafd3ed4c9839a468ffa0f3866c7c09300e14e03cb977c737",
+  "baseline_artifact": "brewpage-vibe-1.2.3.zip",
+  "baseline_sha256": "328789efd97f7efab84b7d89c1131cd3baf4413c324c85fc496f836124dbe6c5",
   "changed_files": [
     "brewpage/README.md",
     "brewpage/plugin.json",
+    "brewpage/skills/brewpage-publish/SKILL.md",
+    "brewpage/skills/brewpage-publish/run.py",
     "brewpage/skills/brewpage-publish/upstream/README.md",
     "brewpage/skills/brewpage-publish/upstream/SKILL.md",
-    "brewpage/skills/brewpage-publish/upstream/references/custom-domain.md",
     "brewpage/skills/brewpage-publish/upstream/references/ownership.md",
-    "brewpage/skills/brewpage-publish/upstream/references/page-data.md",
     "brewpage/skills/brewpage-publish/upstream/references/publishing.md",
-    "brewpage/skills/brewpage-publish/upstream/references/reconcile.md",
     "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
     "brewpage/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
     "brewpage/skills/brewpage-publish/upstream/scripts/history.py",
@@ -36,5 +35,5 @@
   "limits": [
     "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
   ],
-  "change": "Publishing skill synced to upstream 93f5aa5f (claude-brewcode v7.0.1). The local runner takes sites of up to 300 files and videos of up to 20 MB inside a site, as BrewPage does; the skill texts are shorter and an unanswered upload has its own guide, references/reconcile.md. User-Agent version moved to 1.2.3"
+  "change": "Publishing skill synced to upstream f3a7c298 (claude-brewcode v8.3.0). In the local runner every BrewPage request has 10 seconds to connect and 300 seconds in total, an error says when nothing was sent, and such a create no longer blocks the next one. The new command saved lists saved publications without keys, a key given with --owner-token-file is never copied into the workspace, and the result also shows expiry, delivery, applied Page data and, for a key from a file, the owner API address. The skill has an auto mode that asks nothing. User-Agent version moved to 1.2.4"
 }

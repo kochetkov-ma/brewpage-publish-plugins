@@ -1,0 +1,38 @@
+{
+  "version": "1.2.4",
+  "user_agent": "brewpage-qwen/1.2.4 (+https://brewpage.app)",
+  "upstream_commit": "f3a7c298886fa7e550b6c1fdb081cf20deab926b",
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples",
+  "artifact": "brewpage-qwen-1.2.4.zip",
+  "sha256": "78b1997455525c7d6ef02cb733a9bdf958e8b1dfbdc5e98dfe43a4988e61b91b",
+  "baseline_artifact": "brewpage-qwen-1.2.3.zip",
+  "baseline_sha256": "7302bc522abacb7f74f7b321139a95db1f72e2c77eec658781b3c5e89e750a64",
+  "changed_files": [
+    "qwen/README.md",
+    "qwen/plugin.json",
+    "qwen/skills/brewpage-publish/SKILL.md",
+    "qwen/skills/brewpage-publish/upstream/README.md",
+    "qwen/skills/brewpage-publish/upstream/SKILL.md",
+    "qwen/skills/brewpage-publish/upstream/references/ownership.md",
+    "qwen/skills/brewpage-publish/upstream/references/publishing.md",
+    "qwen/skills/brewpage-publish/upstream/scripts/brewpage-lib.sh",
+    "qwen/skills/brewpage-publish/upstream/scripts/brewpage-run.sh",
+    "qwen/skills/brewpage-publish/upstream/scripts/history.py",
+    "qwen/skills/brewpage-publish/upstream/scripts/publish.mjs",
+    "qwen/verify-isolation.py"
+  ],
+  "file_count": 19,
+  "archive_roundtrip": "pass",
+  "synced_upstream_files": 12,
+  "tests": {
+    "syntax": "bash -n, node --check, Python parse: pass",
+    "verify-isolation.py": "pass; asserts upload -A == brewpage-qwen/1.2.4 (+https://brewpage.app), reader-safe receipt output, a saved list without owner keys, private receipt delivery with no printed owner key or management link, a declined-history receipt directory, protected recovery of unsaved owner proof, and refusal to upload reserved history and recovery files or to read a key file from a Claude folder"
+  },
+  "native_import_repeated": false,
+  "mcp_execution_repeated": false,
+  "live_publish": "not run",
+  "limits": [
+    "Local checks cover the packaged bytes and synthetic transport. Provider import, model-driven publishing and catalog acceptance are separate."
+  ],
+  "change": "Publishing skill synced to upstream f3a7c298 (claude-brewcode v8.3.0). In the local runner every BrewPage request has 10 seconds to connect and 300 seconds in total, an error says when nothing was sent, and such a create no longer blocks the next one. The new command saved lists saved publications without keys, a key given with --owner-token-file is never copied into the workspace, and the result also shows expiry, delivery, applied Page data and, for a key from a file, the owner API address. The skill has an auto mode that asks nothing. User-Agent version moved to 1.2.4"
+}

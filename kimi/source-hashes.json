@@ -1,14 +1,14 @@
 {
   "LICENSE": "4513bfc94a4eae4fe4d49f0b5727992266aa003bcfea7437d25bbf0869f04a84",
-  "README.md": "323acbdaf3b820699e5c6a244519bca609fbb87babeeea6aaa49480b9520ee10",
-  "SKILL.md": "8583127ae38b858670daaaef71006a4fae9b17f3d437942239092c078341c671",
-  "scripts/brewpage-lib.sh": "19ca678c06dc14c86741f4e4fd0c9685a6830a15201f912eef53ea9de4ce46a6",
-  "scripts/brewpage-run.sh": "5ff2c45cf7ab6b776cf0f0a965db2e5d1fbeac1b486465d5b1df4de9e7afd4a2",
-  "scripts/history.py": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58",
-  "scripts/publish.mjs": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b",
+  "README.md": "609efdd8e32dc736af23fdffaf3cb8992b11c0b9972a65fce05e9ecf2ba79086",
+  "SKILL.md": "ede5f681aa775569c31d91a4c8d4e7a4f4b2535a3fe75250577c08dceaf581e1",
+  "scripts/brewpage-lib.sh": "08bc906e645bf0c1bae07e1cf6f5fb24773c28efb6274d1212262d4ab1f66a97",
+  "scripts/brewpage-run.sh": "71595c68a5870622e5fb6973f564c02e8f934bb1ab4be175e136e0a609f2e8a4",
+  "scripts/history.py": "613853f38e2b168535b41f256ed058bd3574dbc3c4b87c556275f7bd68bff699",
+  "scripts/publish.mjs": "8c2a34c379c0b66a79045b5dee44e66144f50daddb5f2606a5a5366ebe70001c",
   "references/custom-domain.md": "b0faef7a5fd5b744f6b9256b98697625b8cbde95257ff4bb4aa025fc11f3e3db",
-  "references/ownership.md": "a32721c0e34d0b48db3041c5a42da626f7288a22e01677f68a513a7e94969dad",
+  "references/ownership.md": "bb2334e2010f2fcd9b3b16ecceb40727c7a711fe5672830116a9d874525f7a49",
   "references/page-data.md": "ebf02ce015665b24b6fd7485e7cb5f39b6358f49c0816a98e62e555fed09f682",
-  "references/publishing.md": "9e27bba826a917e7494e00980d41694d2352c90485b3984f85280dfedd239d2a",
+  "references/publishing.md": "e70a8a137f907cf4502ccda502b93f72e5163433e766f8eb9335848beedef9ad",
   "references/reconcile.md": "daf71770a6f1eec60ddbaa4969c84627381dda545d70e7e51d27a1d99304feca"
 }
