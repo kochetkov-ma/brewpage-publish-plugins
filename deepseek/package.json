@@ -1,6 +1,6 @@
 {
   "name": "dsh-brewpage",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Publish HTML pages, sites, Markdown and files from a conversation to BrewPage and get an HTTPS link. No account or API key needed.",
   "keywords": ["dsh-plugin", "mcp", "html-hosting", "static-sites", "ai-artifacts", "publishing", "file-sharing", "markdown", "documents", "reports", "brewpage"],
   "homepage": "https://brewpage.app",
