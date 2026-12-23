@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.8",
+  "version": "1.1.9",
   "catalog": "BuildWithClaude",
   "base": {
     "repository": "https://github.com/kochetkov-ma/brewpage-publish-plugins",
-    "tag": "brewpage-agent-plugin-v1.1.7",
-    "commit": "23c1b777a126814d5c1cb24e4a7572c1fc0ac610",
+    "tag": "brewpage-agent-plugin-v1.1.8",
+    "commit": "8ca971931efb107a58b10369a76201c2f2753709",
     "directory": "agent-plugin"
   },
   "upstream": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
-    "commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+    "commit": "f3a7c298886fa7e550b6c1fdb081cf20deab926b",
     "directory": "openclaw/brewpage-publish",
-    "memberManifestSha256": "e36fc6b713906b7c289214945b485b02e659e433c3aadf56a29306f5c2b34630"
+    "memberManifestSha256": "e502dc7c2c3cc0e1f9f92c4d92a67cd292c28ebee47109c64005b5f9b14939e9"
   },
-  "userAgent": "brewpage-agent-plugin/1.1.8 (+https://brewpage.app)",
+  "userAgent": "brewpage-agent-plugin/1.1.9 (+https://brewpage.app)",
   "hostEntry": "skills/brewpage-publish/SKILL.md",
   "hostPolicy": "User confirmation of visibility, password and expiry before each new upload. MCP preferred; authorized REST available.",
   "files": [
     {
       "path": ".claude-plugin/plugin.json",
       "mode": "0644",
-      "sha256": "6fdea7eca09a129707dda81cfefb5cf250c190929ea46c297de03fb9296f5c68"
+      "sha256": "9ecf2d1fe45cf7dcc890cc5d113e61a453c0f7ebbdf1dc62a7b1bf11c0f528e7"
     },
     {
       "path": ".mcp.json",
@@ -36,7 +36,7 @@
     {
       "path": "README.md",
       "mode": "0644",
-      "sha256": "959dfdc0e9ddaad41a3b49b2a06a48c50f9ee0df421473727247907e4707c4c9"
+      "sha256": "6152b2620e27de5a159eaea17e5a42bbd38b125a063f41aa2706c6553cb98279"
     },
     {
       "path": "assets/icon.svg",
@@ -51,12 +51,12 @@
     {
       "path": "skills/brewpage-publish/README.md",
       "mode": "0644",
-      "sha256": "c0790239941c9abfed5cee28371a059b33d2671bb67e9f593e58438af9be260c"
+      "sha256": "4c7cf12252c6aad2c95dfad1f745469342ea7f038467724488995134c088fdd2"
     },
     {
       "path": "skills/brewpage-publish/SKILL.md",
       "mode": "0644",
-      "sha256": "f9fdf8e55e3e70fe9351b14db884dbd187130fa3085615106d90b7e4ff099d55"
+      "sha256": "779a90ad388bf2913cbc8fcf51aa73d347492ed85b894c3132a8f8479d6a7c01"
     },
     {
       "path": "skills/brewpage-publish/references/custom-domain.md",
@@ -66,7 +66,7 @@
     {
       "path": "skills/brewpage-publish/references/ownership.md",
       "mode": "0644",
-      "sha256": "2d9013f1295aa6fc07548b8193760101ed6e0b3fb65b867832df639427b000f7"
+      "sha256": "68fa0a2078b811aa8667e1db707e6663dc98e54450cf8b9de10e82c34fb40b99"
     },
     {
       "path": "skills/brewpage-publish/references/page-data.md",
@@ -76,7 +76,7 @@
     {
       "path": "skills/brewpage-publish/references/publishing.md",
       "mode": "0644",
-      "sha256": "9410f9e28761f6b85829a7039bcb1dd7d7fd24483f6c1ff45f81c0f1f5688819"
+      "sha256": "52661875185839f15f9c68a62a12089a426c2172fdffd83173a385e889e9ebd4"
     },
     {
       "path": "skills/brewpage-publish/references/reconcile.md",
@@ -86,27 +86,27 @@
     {
       "path": "skills/brewpage-publish/references/rest-runner.md",
       "mode": "0644",
-      "sha256": "e65b73b0f704446a05f9bfb5e345f736876c4d18df0a6677441143054b873222"
+      "sha256": "74e285804a33ddc4123b365166af2d3bfe197ef2a83f74086fbe045bc3cb9728"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-lib.sh",
       "mode": "0644",
-      "sha256": "48bce0f95f5b5ceb70435e38bc56a3494832aa09a3e2ccba15fa01af838c17c2"
+      "sha256": "da9bd5ff34833df6dc252bd6c5fb695c584bfa0602407b0e1cb645536434be1f"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-run.sh",
       "mode": "0755",
-      "sha256": "9b46923db58e3936b037bb8a9a220ffae5e4755b6486ce594ea72afc3d280186"
+      "sha256": "d0e205bdf7805f4d9d5b726526a6dc33073395e965e6cbd5fda1260df0022f03"
     },
     {
       "path": "skills/brewpage-publish/scripts/history.py",
       "mode": "0644",
-      "sha256": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58"
+      "sha256": "613853f38e2b168535b41f256ed058bd3574dbc3c4b87c556275f7bd68bff699"
     },
     {
       "path": "skills/brewpage-publish/scripts/publish.mjs",
       "mode": "0755",
-      "sha256": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b"
+      "sha256": "8c2a34c379c0b66a79045b5dee44e66144f50daddb5f2606a5a5366ebe70001c"
     }
   ]
 }
