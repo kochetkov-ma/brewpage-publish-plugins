@@ -23,6 +23,7 @@ release assets byte for byte.
 | `check.sh` | Rebuilds a committed release in a temp dir and compares; the checkout is only read |
 | `addons.py` | Add-on packages: `refresh`, `catalog`, `directory`, `zip`, `check` |
 | `lint.py` | CI check of all host folders: hosted MCP by default, no old pins, archives match their sources |
+| `test_lint.py` | Test of `lint.py`, run by CI: old pins in the code-host skill copies fail |
 
 ## Inputs
 
@@ -144,11 +145,13 @@ scan, archive CRC and roundtrip, `qwen/verify-isolation.py` and
 
 ## Add-on packages
 
-`agent-plugin/` and `integrations/antigravity-plugin/` vendor every file of
-claude-brewcode `openclaw/brewpage-publish` with their own User-Agent;
-`catalogs/buildwithclaude/` is `agent-plugin/` plus its own skill edits. Each
-`PROVENANCE.json` records the upstream commit, the member manifest (SHA-256 of
-`mode<TAB>sha256<TAB>name` lines) and every file digest. Run from a clean `main`;
+`agent-plugin/` vendors every file of claude-brewcode `openclaw/brewpage-publish`
+with its own User-Agent. `integrations/antigravity-plugin/` does the same except for
+two files: its `skills/brewpage-publish/SKILL.md` is written by hand (writes go
+through MCP only) and it has no skill `README.md`. `catalogs/buildwithclaude/` is
+`agent-plugin/` plus its own skill edits. Each `PROVENANCE.json` records the upstream
+commit, the member manifest (SHA-256 of `mode<TAB>sha256<TAB>name` lines) and the
+digest of every vendored file, in the catalog of every package file. Run from a clean `main`;
 `V` is the agent-plugin version, `C` the catalog version, `SHA` the full
 upstream commit.
 
@@ -159,7 +162,9 @@ upstream commit.
    (`--only integrations/antigravity-plugin` moves Antigravity alone)
    rewrites the vendored files and both `PROVENANCE.json`. It refuses when a
    vendored file differs from its recorded upstream or an upstream member was
-   removed; a member added upstream is vendored as a new file.
+   removed; a member added upstream is vendored as a new file. For Antigravity it
+   neither writes nor reports `SKILL.md` and the skill `README.md`: read the upstream
+   change of `SKILL.md` and carry over by hand what applies there.
 3. Commit, push and tag `brewpage-agent-plugin-vV` (lightweight, like the host tags).
 4. Edit `version` in `catalogs/buildwithclaude/.claude-plugin/plugin.json` and its
    README, then `python3 tools/release/addons.py catalog --base-ref brewpage-agent-plugin-vV --version C`.
@@ -172,6 +177,10 @@ upstream commit.
 5. `python3 tools/release/addons.py zip --ref <tag> --package agent-plugin|buildwithclaude --out DIR`
    writes the release archive; upload it with `gh release create <tag>`.
    Antigravity installs from the checkout and has no archive.
+6. After the releases, in a follow-up commit, add each tag with the SHA-256 printed by
+   `addons.py zip` to `PUBLISHED` in `addons.py`, and raise the version ranges in the
+   last paragraph of this section. Never change an existing digest. Proof:
+   `python3 tools/release/addons.py check --upstream ../claude-brewcode`
 
 `python3 tools/release/addons.py check --upstream ../claude-brewcode` rebuilds the
 published archives of agent-plugin 1.1.1 to 1.1.7 and BuildWithClaude 1.1.2 to

@@ -45,7 +45,7 @@ Vendored packages:
 - `catalog` compares `agent-plugin/` with the tag in `--base-ref`. The agent plugin must therefore be committed and tagged first. Without an order to tag, stop after `refresh` and return the catalog step as open.
 - The versions differ by design: BuildWithClaude 1.1.8 is built on agent plugin 1.1.7. Its User-Agent has the product name `brewpage-agent-plugin` with the version of the catalog.
 - The long description of the agent plugin is the same text in `agent-plugin/plugin.json`, `agent-plugin/.claude-plugin/plugin.json`, `agent-plugin/.cursor-plugin/plugin.json` and both `marketplace.json` files. Change all five together; no check compares them.
-- After an add-on release a follow-up commit adds the tag and the SHA-256 printed by `addons.py zip` to `PUBLISHED`, and you return the raised version range in the last paragraph of the section "Add-on packages". The numbered steps of the playbook do not name it. Never change an existing digest there: a mismatch means that the archive no longer rebuilds.
+- After an add-on release a follow-up commit adds the tag and the SHA-256 printed by `addons.py zip` to `PUBLISHED`, and you return the raised version range in the last paragraph of the section "Add-on packages". This is step 6 of that section. Never change an existing digest there: a mismatch means that the archive no longer rebuilds.
 - Do not change dates, compression level, name order or prefix in `archive()`. Published archives must rebuild byte for byte.
 - Create an add-on release with `--latest=false`. The badges of the root and host guides link to the latest release, which must stay the `vX` host release.
 - The optional local server in `integrations/antigravity-plugin/mcp_config.json` stays `"disabled": true`. Its pin stands there, in the Antigravity `README.md`, in the root `README.md` and as the lower limit `OLDEST_LOCAL` in `lint.py`. All four move in one commit: change your two and return the other two for release-tooling.
@@ -64,7 +64,7 @@ Claude directory edition:
 
 Run from the repository root. `../claude-brewcode` is the expected upstream clone. Name every check you could not run.
 
-- `python3 -B tools/release/lint.py` after every change; it ends with `OK ...`. CI runs only this one, so the checks below are yours.
+- `python3 -B tools/release/lint.py` after every change; it ends with `OK ...`. CI runs only this one and its test `test_lint.py`, so the checks below are yours.
 - `python3 -B tools/release/addons.py check --upstream ../claude-brewcode` after a commit; it ends with `OK add-on archives and replays reproduce`. It needs all release tags, and it compares `claude-directory/` with `HEAD`, so it fails while an edit of that folder is uncommitted. It does not compare the current vendored files with the upstream; `refresh` does that.
 - For `claude-directory/`, in this order: `claude plugin validate --strict claude-directory` ends with `Validation passed` (the advice about an install line may stay: the text rule forbids commands); `python3 -B tools/release/directory_text.py` prints `0 findings in 7 files of claude-directory`; `python3 -B tools/release/addons.py directory` rewrites the digests and prints `hosted MCP only`.
 - After a change of `directory_text.py`, `python3 -B tools/release/directory_text.py --ref 8c12432` must still fail: it is the version the directory refused.
