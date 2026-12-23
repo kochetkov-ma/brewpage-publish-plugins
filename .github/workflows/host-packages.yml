@@ -26,3 +26,5 @@ jobs:
           node-version: 24.15.0
       - name: Manifests, MCP connections, archives, syntax and isolation
         run: python3 tools/release/lint.py
+      - name: Test of the lint
+        run: python3 tools/release/test_lint.py
