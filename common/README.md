@@ -5,7 +5,7 @@
 
 Part of [BrewPage publishing plugins](https://github.com/kochetkov-ma/brewpage-publish-plugins#readme) for [BrewPage](https://brewpage.app).
 
-The 1.2.3 distribution preserves all twelve MIT-licensed files from [brewpage-publish at `93f5aa5f46c174457bf5e098c29e35e179d4608c`](https://github.com/kochetkov-ma/claude-brewcode/tree/93f5aa5f46c174457bf5e098c29e35e179d4608c/skills/brewpage-publish) (claude-brewcode v7.0.1), byte for byte.
+The 1.2.4 distribution preserves all twelve MIT-licensed files from [brewpage-publish at `f3a7c298886fa7e550b6c1fdb081cf20deab926b`](https://github.com/kochetkov-ma/claude-brewcode/tree/f3a7c298886fa7e550b6c1fdb081cf20deab926b/skills/brewpage-publish) (claude-brewcode v8.3.0), byte for byte.
 
 Use the `brewpage-publish` folder where a provider accepts a skill directory, or upload [brewpage-publish.zip](brewpage-publish.zip) where it accepts a ZIP. The ZIP opens directly to `SKILL.md`, `README.md`, `LICENSE`, `scripts/` and `references/`. The five recipes cover publishing, Page data, custom domains, ownership and an unanswered upload. [manifest.json](manifest.json) records source and artifact hashes.
 
@@ -15,7 +15,7 @@ The generic skill prefers a compatible BrewPage MCP tool with the selected owner
 
 ## Mistral Work
 
-Use [mistral-work-brewpage-publish-v1.2.3.zip](mistral-work-brewpage-publish-v1.2.3.zip). The fourteen files include a root `LICENSE`, the active [SKILL.md](mistral-work/SKILL.md) and twelve files under `upstream/` with the bundled User-Agent `brewpage-mistral-work/1.2.3 (+https://brewpage.app)`. The active skill uses connected BrewPage MCP only and leaves unsupported operations pending. It keeps explicit visibility and password choices, preview, TTL and archive review.
+Use [mistral-work-brewpage-publish-v1.2.4.zip](mistral-work-brewpage-publish-v1.2.4.zip). The fourteen files include a root `LICENSE`, the active [SKILL.md](mistral-work/SKILL.md) and twelve files under `upstream/` with the bundled User-Agent `brewpage-mistral-work/1.2.4 (+https://brewpage.app)`. The active skill uses connected BrewPage MCP only and leaves unsupported operations pending. It keeps explicit visibility and password choices, preview, TTL and archive review.
 
 The skill returns the reader link and delivers any private management link or owner key through a verified owner-only channel. Anyone with the management link can edit or delete the publication. Arrange private storage or protected delivery before a write that can issue a key. The skill confirms storage through private readback.
 

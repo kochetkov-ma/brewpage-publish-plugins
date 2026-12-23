@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.7",
+  "version": "1.1.8",
   "upstream": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
-    "commit": "93f5aa5f46c174457bf5e098c29e35e179d4608c",
+    "commit": "f3a7c298886fa7e550b6c1fdb081cf20deab926b",
     "directory": "openclaw/brewpage-publish",
-    "memberManifestSha256": "e36fc6b713906b7c289214945b485b02e659e433c3aadf56a29306f5c2b34630"
+    "memberManifestSha256": "e502dc7c2c3cc0e1f9f92c4d92a67cd292c28ebee47109c64005b5f9b14939e9"
   },
-  "userAgent": "brewpage-agent-plugin/1.1.7 (+https://brewpage.app)",
+  "userAgent": "brewpage-agent-plugin/1.1.8 (+https://brewpage.app)",
   "hostEntry": "skills/brewpage-publish/SKILL.md",
   "hostPolicy": "MCP-preferred; authorized REST available",
   "vendoredFiles": [
@@ -20,14 +20,14 @@
     {
       "path": "skills/brewpage-publish/README.md",
       "mode": "0644",
-      "upstreamSha256": "965a211072d89d5d76351d3c268f6966b56f65b161b73b30ff3d98e4da5cc940",
-      "sha256": "b859edde657406b3d2ccc1c1bf19e7182b7ab4bcfe02cfc5e3501b51b1f5afbd"
+      "upstreamSha256": "1474640f384801729331e83512aa67d9679a0dfc3de41e0ae34e16412eead925",
+      "sha256": "6f619c77ae0df9579d498cd3fdbfbd71d232223e2e1f24706a1a9335ed8a7242"
     },
     {
       "path": "skills/brewpage-publish/SKILL.md",
       "mode": "0644",
-      "upstreamSha256": "bf73377a32047b9e6c4de9dac6de05f55c42ad8731d36a96a462f02021b68c87",
-      "sha256": "2384c951cfc51ac73d60f32ec2e441408a29273cffd4315f82fab181dd7784af"
+      "upstreamSha256": "89860af966ee1081d03d8218a21d31ef28e00e1a0be1d3ff6fbc01f34349a9d3",
+      "sha256": "0717b0c4590d9769861660ee6afb7f3536d6687ebcd948ee15acd8d02d9f2a56"
     },
     {
       "path": "skills/brewpage-publish/references/custom-domain.md",
@@ -38,8 +38,8 @@
     {
       "path": "skills/brewpage-publish/references/ownership.md",
       "mode": "0644",
-      "upstreamSha256": "2d9013f1295aa6fc07548b8193760101ed6e0b3fb65b867832df639427b000f7",
-      "sha256": "2d9013f1295aa6fc07548b8193760101ed6e0b3fb65b867832df639427b000f7"
+      "upstreamSha256": "68fa0a2078b811aa8667e1db707e6663dc98e54450cf8b9de10e82c34fb40b99",
+      "sha256": "68fa0a2078b811aa8667e1db707e6663dc98e54450cf8b9de10e82c34fb40b99"
     },
     {
       "path": "skills/brewpage-publish/references/page-data.md",
@@ -50,8 +50,8 @@
     {
       "path": "skills/brewpage-publish/references/publishing.md",
       "mode": "0644",
-      "upstreamSha256": "2a9d28ca1940771cff3ffddb29cab4509b157a5c5544f79c60dba17e432479ac",
-      "sha256": "2a9d28ca1940771cff3ffddb29cab4509b157a5c5544f79c60dba17e432479ac"
+      "upstreamSha256": "912976ccd302b4d328f2863f46c1a10620a9e7dc77b98f6152cfb2abd37b961d",
+      "sha256": "912976ccd302b4d328f2863f46c1a10620a9e7dc77b98f6152cfb2abd37b961d"
     },
     {
       "path": "skills/brewpage-publish/references/reconcile.md",
@@ -62,32 +62,32 @@
     {
       "path": "skills/brewpage-publish/references/rest-runner.md",
       "mode": "0644",
-      "upstreamSha256": "e65b73b0f704446a05f9bfb5e345f736876c4d18df0a6677441143054b873222",
-      "sha256": "e65b73b0f704446a05f9bfb5e345f736876c4d18df0a6677441143054b873222"
+      "upstreamSha256": "74e285804a33ddc4123b365166af2d3bfe197ef2a83f74086fbe045bc3cb9728",
+      "sha256": "74e285804a33ddc4123b365166af2d3bfe197ef2a83f74086fbe045bc3cb9728"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-lib.sh",
       "mode": "0644",
-      "upstreamSha256": "d99c69fe63d70c4c561960f24fe8a156242ee05ff2f12699b3882e6b6035093b",
-      "sha256": "f0ef24a2e4e671212f644e875239075d280f15476b228f39c1be4edcfca2aae2"
+      "upstreamSha256": "0ce289a2a8a322cd5d976aece77b2a414c59fcea0cdbc51df00f73f31cb00466",
+      "sha256": "d9d654af5bbb188ff35aec68ce2c5c71c868944deff719db751128168b6981d1"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-run.sh",
       "mode": "0755",
-      "upstreamSha256": "9b46923db58e3936b037bb8a9a220ffae5e4755b6486ce594ea72afc3d280186",
-      "sha256": "9b46923db58e3936b037bb8a9a220ffae5e4755b6486ce594ea72afc3d280186"
+      "upstreamSha256": "d0e205bdf7805f4d9d5b726526a6dc33073395e965e6cbd5fda1260df0022f03",
+      "sha256": "d0e205bdf7805f4d9d5b726526a6dc33073395e965e6cbd5fda1260df0022f03"
     },
     {
       "path": "skills/brewpage-publish/scripts/history.py",
       "mode": "0644",
-      "upstreamSha256": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58",
-      "sha256": "407fd0aefae235dc33137ebaead80fc23e9efcfd05add75ba3374a9aa8c29f58"
+      "upstreamSha256": "613853f38e2b168535b41f256ed058bd3574dbc3c4b87c556275f7bd68bff699",
+      "sha256": "613853f38e2b168535b41f256ed058bd3574dbc3c4b87c556275f7bd68bff699"
     },
     {
       "path": "skills/brewpage-publish/scripts/publish.mjs",
       "mode": "0755",
-      "upstreamSha256": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b",
-      "sha256": "fe551f0c3d9344d391b565882a6d63b0c5aee85e9962feff21891ea78eaec60b"
+      "upstreamSha256": "8c2a34c379c0b66a79045b5dee44e66144f50daddb5f2606a5a5366ebe70001c",
+      "sha256": "8c2a34c379c0b66a79045b5dee44e66144f50daddb5f2606a5a5366ebe70001c"
     }
   ]
 }

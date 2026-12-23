@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
@@ -99,6 +100,9 @@ def verify(recipes):
         version = json.loads((package / 'plugin.json').read_text())['version']
         assert argv[argv.index('-A') + 1] == 'brewpage-qwen/' + version + ' (+https://brewpage.app)', 'upload must send the plugin User-Agent'
         assert not (project / '.gitignore').exists(), 'native adapter must not mutate project ignore state'
+        if recipes:
+            listed = run('saved')
+            assert listed.returncode == 0 and re.fullmatch(r'SAVED: \d{4}-\d\d-\d\d \d\d:\d\d files https://brewpage\.app/public/fixtureid1\n', listed.stdout), 'the saved list must name the publication without proof'
         startup = root / 'startup.sh'
         startup.write_text('export CLAUDE_PROJECT_DIR=' + repr(str(project)) + '\n')
         inherited = [
@@ -150,6 +154,7 @@ def verify(recipes):
             ('mixed-case profile password', ['publish', 'file', '--ns', 'public', '--password-file', '.ClAuDe-PrOfIlE/history.txt', '--path', 'input.txt']),
             ('mixed-case profile probe', ['probe', '.ClAuDe-PrOfIlE/history.txt']),
             ('Claude receipt directory', ['publish', 'file', '--ns', 'public', '--password-file', '', '--path', 'input.txt', '--no-save', '--receipt-dir', '.claude']),
+            ('Claude key file of saved', ['saved', '--owner-token-file', '.claude/brewpage-history.md']),
         ]
         marker.unlink()
         native_before = hashlib.sha256(history.read_bytes()).hexdigest()
@@ -203,7 +208,7 @@ def verify(recipes):
         assert rejected.returncode == 1, 'native history symlink must be refused before upload'
         assert not (root / 'curl-called').exists(), 'unsafe history must prevent upload'
         assert hashlib.sha256(original.read_bytes()).hexdigest() == before, 'symlink target must remain unchanged'
-        print('PASS native isolation, BASH_ENV/SHELLOPTS/Git scrub, 15 forbidden path cases including alternate case, archive consent, relative paths, permissions, symlink refusal, private receipt delivery, declined-history receipt directory, unsaved-token handover; mocked curl only')
+        print('PASS native isolation, BASH_ENV/SHELLOPTS/Git scrub, 16 forbidden path cases including alternate case, archive consent, relative paths, permissions, symlink refusal, private receipt delivery, declined-history receipt directory, unsaved-token handover; mocked curl only')
 
 
 if __name__ == '__main__':

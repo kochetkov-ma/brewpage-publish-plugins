@@ -5,8 +5,8 @@ Ask Vibe to publish a page, a site, a Markdown note or a file, and get an HTTPS 
 ## Install
 
 ```sh
-curl -fsSLO https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.3/brewpage-vibe-1.2.3.zip
-unzip -o brewpage-vibe-1.2.3.zip -d ~/.vibe/plugins
+curl -fsSLO https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.4/brewpage-vibe-1.2.4.zip
+unzip -o brewpage-vibe-1.2.4.zip -d ~/.vibe/plugins
 ```
 
 Start Vibe, or run `/reload-plugins` in an open session. `/mcp` shows `brewpage` with 13 tools, and the skill is `/brewpage:brewpage-publish`. For one project only, unzip into its `.vibe/plugins/` instead. Run the same commands with a newer version to update.
@@ -28,7 +28,7 @@ Pages you published earlier stay with their management links. To add one to your
 
 ## Compatibility
 
-On Vibe 3.2.3 the command above opened the sign-in page; version 1.2.0, with the same connection as 1.2.1 to 1.2.3, published and deleted a test page. Mistral calls [plugin support](https://docs.mistral.ai/vibe/code/cli/plugins) experimental. This package is separate from a connector configured in Le Chat.
+On Vibe 3.2.3 the command above opened the sign-in page; version 1.2.0, with the same connection as 1.2.1 to 1.2.4, published and deleted a test page. Mistral calls [plugin support](https://docs.mistral.ai/vibe/code/cli/plugins) experimental. This package is separate from a connector configured in Le Chat.
 
 The skill publishes local files with Bash, curl, jq and Python 3. The MCP tools need none of these. Its history is `~/.vibe/brewpage-publish-state/.claude/brewpage-history.md`, readable only by you; it never reads another client's history or credentials. `python3 '<installed skill directory>/run.py' --check-isolation` checks that without any upload. See the [adapter](skills/brewpage-publish/SKILL.md) for how it chooses between MCP and the local runner.
 

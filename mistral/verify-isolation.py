@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -64,6 +65,12 @@ sys.stdout.write({json.dumps(response)!r} + ('\\nBP_HTTP_STATUS:201' if '-w' in 
         assert stat.S_IMODE(history.stat().st_mode) == 0o600, 'isolated history must have mode 0600'
         assert history.read_text().count(response['ownerToken']) == 1, 'private history must contain one saved owner capability'
         assert startup_marker.exists() is False, 'the inherited shell startup file must be absent from the helper environment'
+
+        # WHEN saved publications are listed THEN only date, kind and reader link appear, and a Claude key file is refused.
+        listed = run('saved')
+        assert listed.returncode == 0 and re.fullmatch(r'SAVED: \d{4}-\d\d-\d\d \d\d:\d\d files https://brewpage\.app/public/fixtureid1\n', listed.stdout), 'the saved list must name the publication without proof'
+        blocked = run('saved', '--owner-token-file', str(foreign))
+        assert (blocked.returncode, blocked.stdout, blocked.stderr) == (1, '', 'FAILED: Claude configuration and history paths are forbidden\n'), 'a Claude key file must be refused before the runner starts'
 
         # THEN explicit private delivery names the protected store, and the proof stays in files.
         private = run(*command, '--private-output')

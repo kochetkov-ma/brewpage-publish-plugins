@@ -1,0 +1,20 @@
+{
+  "version": "1.2.3",
+  "upstream_commit": "f3a7c298886fa7e550b6c1fdb081cf20deab926b",
+  "change": "The bundled skill gives every BrewPage request 10 seconds to connect and 300 seconds in total, and an error says whether anything was sent. A create that was never sent no longer blocks the next one. The new `saved` command lists saved publications without their keys, a create or update with a key file never copies that key into the workspace, and `auto` asks nothing. The connection is that of 1.2.1.",
+  "verification": {
+    "date": "2026-12-23",
+    "environment": "macOS arm64, Node 26.15.1, pnpm 12.29.0, temporary DSH_HOME, no credentials",
+    "harness": {
+      "0.3.0-rc.5": "tarball install; both plugin rows in the composed web profile; native skill check with this version's own skill packages",
+      "0.3.0-rc.4": "tarball install; both plugin rows in the composed web profile; native skill check with this version's own skill packages",
+      "0.2.0-rc.2": "tarball install; both plugin rows in the composed web profile; native skill check with this version's own skill packages"
+    },
+    "launcher": "The unpacked tarball ran `limits` against brewpage.app and `saved` in an empty home folder, and refused a key file under `.claude`. With a mocked curl, a create that never connected did not block the next one, a timed-out create did, and a key given as a file was not copied.",
+    "not_run": "No page was published, read or deleted, neither through Harness nor with the bundled runner. The Harness app was not started, so the plugin did not connect to the MCP server; account sign-in and `auto` with a live model were not tested. release-1.2.0.json records publishing, reading and deleting for the same connection code."
+  },
+  "artifact": "dsh-brewpage-1.2.3.tgz",
+  "sha256": "ebf54cf9026db559e3ba89f0588575a04e4f7ee95b91331c9f88291b7bba63e0",
+  "files": 24,
+  "upstream_deviation": "User-Agent value only: BP_UA line, delete hint, README/SKILL curl examples"
+}

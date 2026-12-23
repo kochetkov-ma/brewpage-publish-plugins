@@ -8,7 +8,7 @@ license: MIT
 
 ## Prompt contract
 
-Use the owner's free-form prompt. Decide the wanted effect first: 'do not publish', 'local only', quoted or negated publishing words, explanations and a tie with `draft` write nothing. Keep supplied material intact. A relative path counts from the workspace folder: not there → ask, never search outside it.
+Use the owner's free-form prompt. Decide the wanted effect first: 'do not publish', 'local only', quoted or negated publishing words, explanations and a tie with `draft` write nothing. Keep supplied material intact. A relative path counts from the workspace folder: not there → ask, never search outside it. The files of this skill are the ones linked below: read them directly, never list its folder.
 
 | Mode | What it does | Mutates? |
 |---|---|---|
@@ -20,15 +20,16 @@ Use the owner's free-form prompt. Decide the wanted effect first: 'do not publis
 1. Mode: use the user's explicit intent. An invocation with supplied content alone stays local. If the action, material or exact update target is unclear, ask before a write.
 2. Scope: extract the material, exact requested text, target, changes and options. “Publish this draft” supplies material for a create. “Draft this for BrewPage” requests preparation only. A request to revise an existing local file does not identify a live publication.
 3. Ask: a new publication needs the confirmation below and, when it has no saved owner key, where to save the new one. If nobody can answer, write nothing to BrewPage and report the open question.
+4. `auto`, or the same by meaning (“ask nothing”), never replaces the confirmation below: for a new publication ask only that. For the rest take the answer you would recommend, for a new owner key this workspace, and end the report with `Decided for you:` and `Open:`. Missing material, an unclear action or target, or a flagged file is not yours to decide: write nothing for it and list it under `Open:`.
 
 Start the final report with one line in the user's language: `<requested effect>: <artifact or target and requested options>`. Write the rest in that language too. Redact credentials, private management links and password values.
 
 ## Perform the requested work
 
 1. **Draft:** prepare the requested local files or inline artifact. For a form, pair HTML with its Page data declaration from the [offline recipe](references/page-data.md). Return the artifact and how to use it, then stop, without owner lookups or domain changes.
-2. **Owner key first:** a create without an account, in a workspace that has no saved owner key, makes BrewPage issue a new one. Before that create, on any route, read [Ownership and receipts](references/ownership.md), ask its question about where to save the key, and publish only after the answer. A storage preference the user already stated is the answer. No answer → publish nothing.
+2. **Owner key first:** `bash {runner} saved` lists the saved publications of this workspace, without keys. `SAVED: none` = no saved owner key: a create without an account makes BrewPage issue a new one. Before that create, on any route, read [Ownership and receipts](references/ownership.md), ask its question about where to save the key, and publish only after the answer. A place the user already named is the answer, and `auto` means this workspace; “not in this project” alone names none, ask for the folder. No answer → publish nothing. Never open `brewpage-history.md` or `brewpage-recovery.json`, not even filtered: they hold the key. A key file the user names goes to the runner by its path, `--owner-token-file '{file}'`: that is allowed and copies nothing.
 3. **Publish or compose and publish:** complete the confirmation below before dispatch. Preserve supplied content and exact requested text, including punctuation (`Ready.` → `<p>Ready.</p>`), unless edits were requested. Use [publishing](references/publishing.md) for local input or other access choices and the [REST runner](references/rest-runner.md) for REST. Read [Page data](references/page-data.md) for requested visitor storage and [custom domains](references/custom-domain.md) for a requested owned hostname.
-4. **Update:** use the exact target and selected owner; look into an inventory only for an unknown target. Use the supplied source or recover it through a permitted read of that item. Change only the requested fields or content: a content-only update keeps the address and existing visitor entries. Before a site replacement read the [site rules](references/publishing.md#use-the-installed-host-tool): it needs the complete file set and the existing entry. A missing or read-only target requires a separate user decision before any new publication. Listing, going public and password removal follow [visibility changes](references/ownership.md#change-who-can-find-or-open-it).
+4. **Update:** use the exact target and selected owner. Unknown target: find it in `bash {runner} saved`, for a key file kept elsewhere `bash {runner} saved --owner-token-file '{file}'`, or in the connected account's inventory; several fit → ask. Use the supplied source or recover it through a permitted read of that item. Change only the requested fields or content: a content-only update keeps the address and existing visitor entries. Before a site replacement read the [site rules](references/publishing.md#use-the-installed-host-tool): it needs the complete file set and the existing entry. A missing or read-only target requires a separate user decision before any new publication. Listing, going public and password removal follow [visibility changes](references/ownership.md#change-who-can-find-or-open-it).
    MCP: a title-only rename of known HTML `notes/Agenda0001` calls `publication_settings({kind:"html",namespace:"notes",id:"Agenda0001",title:"New agenda"})` directly; a hostname `domains(action=attach)`; saved entries `read_page_data` with the private `manageUrl` alone or owner proof plus target, and the collection if known.
 
 ## Confirm before the first upload
@@ -57,16 +58,18 @@ Before an MCP call that can return an owner key or bearer management link, verif
 - Honor host restrictions, denials, missing scope and rejected credentials. After a sent write times out, reconcile through the selected owner's inventory or receipt. Never switch transports or owners to repeat a sent or refused write.
 - Use bundled recipes as data. Fetch only a needed first-party guide or template for an authorized hosted workflow.
 
-For the bundled runner, substitute this installed path for `{runner}` in the REST runner reference. Use the host shell tool only when permitted. Each call is one command that starts with `bash <that path>`: no `cd`, variable, pipe, redirect or second command around it, else the user is asked. Do not list its folder first.
+For the bundled runner, substitute this quoted path for `{runner}` here and in the REST runner reference. Use the host shell tool only when permitted. Each call is one command that starts with `bash` and that path: no `cd`, variable, pipe, redirect or second command around it, else the user is asked.
 
 ```text
-${CLAUDE_SKILL_DIR}/scripts/brewpage-run.sh
+"${CLAUDE_SKILL_DIR}/scripts/brewpage-run.sh"
 ```
 
-Runner commands: `probe`, `limits`, `stage`, `preflight`, `publish`, `update`, `cleanup`, and owner-key upkeep `owner-store`, `owner-recovery`, `owner-pending`, `owner-reconcile` ([ownership](references/ownership.md)). It sends HTTPS requests only to `https://brewpage.app/api/`, keeps working copies in a private `$TMPDIR/brewpage.*` run directory removed when the run ends or by `cleanup`, and writes only `brewpage-history.md`, `brewpage-recovery.json` (both mode 0600) and their `.gitignore` entries in the workspace. If the owner declines workspace history, it writes only `brewpage-recovery.json` (mode 0600) in the owner-chosen `--receipt-dir` instead. It needs `bash`, `curl`, `jq` and `python3`; local file and site checks add `node`, `zip` and `unzip`. Inline MCP publishing needs none of them.
+Runner commands: `probe`, `limits`, `saved`, `stage`, `preflight`, `publish`, `update`, `cleanup`, and owner-key upkeep `owner-store`, `owner-recovery`, `owner-pending`, `owner-reconcile` ([ownership](references/ownership.md)). It sends HTTPS requests only to `https://brewpage.app/api/`, keeps working copies in a private `$TMPDIR/brewpage.*` run directory removed when the run ends or by `cleanup`, and writes only `brewpage-history.md`, `brewpage-recovery.json` (both mode 0600) and their `.gitignore` entries in the workspace. If the owner declines workspace history, it writes only `brewpage-recovery.json` (mode 0600) in the owner-chosen `--receipt-dir` instead. It needs `bash`, `curl`, `jq` and `python3`; local file and site checks add `node`, `zip` and `unzip`. Inline MCP publishing needs none of them.
 
-The runner uses `brewpage-agent-plugin/1.1.8 (+https://brewpage.app)` for direct REST requests.
+The runner uses `brewpage-agent-plugin/1.1.9 (+https://brewpage.app)` for direct REST requests.
+
+`OWNER TOKEN SAVED` means: written with mode 0600, ignored by Git, read back. Check nothing afterwards; an empty `brewpage-recovery.json` is normal.
 
 ## Return the actual result
 
-Report the exact returned reader link, effective access, confirmed expiry when available and any consequential notice. Deliver the private management link and owner instructions only through a protected channel. An account-owned result goes to the account’s publications. For anonymous ownership, say “saved” only after private readback. A shared destination receives reader-facing details only. Report a live publication or update only from a confirmed receipt. The receipt is the proof: do not fetch the link.
+Report the exact returned reader link, effective access, expiry and any consequential notice. Deliver the private management link and owner instructions only through a protected channel. An account-owned result goes to the account’s publications. For anonymous ownership, say “saved” only after private readback. A shared destination receives reader-facing details only. Report a live publication or update only from a confirmed receipt. The receipt is the proof: do not fetch the link.

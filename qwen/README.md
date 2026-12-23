@@ -8,7 +8,7 @@ Ask Qwen Code to publish a page, a site, a Markdown note or a file, and get an H
 ## Install
 
 ```sh
-qwen extensions install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.3/brewpage-qwen-1.2.3.zip
+qwen extensions install https://github.com/kochetkov-ma/brewpage-publish-plugins/releases/download/v1.2.4/brewpage-qwen-1.2.4.zip
 ```
 
 Accept the prompt and start Qwen Code. `/mcp` shows `brewpage` connected with 13 tools. The extension connects BrewPage's hosted MCP server, `https://brewpage.app/mcp`, and adds a publishing skill for files on your computer.
@@ -24,7 +24,7 @@ Versions up to 1.1.6 ran the server on your computer. If you signed in there wit
 
 ## Compatibility
 
-Version 1.2.0 was installed on Qwen Code 0.30.1, where it connected, published and deleted a test page and opened the sign-in page; 1.2.1 to 1.2.3 connect the same way. Any release that loads [Agent Plugins](https://qwenlm.github.io/qwen-code-docs/en/users/extension/agent-plugins/) with Streamable HTTP servers can use it.
+Version 1.2.0 was installed on Qwen Code 0.30.1, where it connected, published and deleted a test page and opened the sign-in page; 1.2.1 to 1.2.4 connect the same way. Any release that loads [Agent Plugins](https://qwenlm.github.io/qwen-code-docs/en/users/extension/agent-plugins/) with Streamable HTTP servers can use it.
 
 The skill publishes local files with Bash, curl, jq and Python 3; on Windows it needs WSL. The MCP tools need none of these. Its history is `~/.qwen/brewpage-publish/.claude/brewpage-history.md`, readable only by you; it never reads another client's history or credentials. `python3 verify-isolation.py --recipes` checks that without any upload.
 
