@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = 'https://brewpage.app/mcp'
 # Oldest local server a package may still name; raise it with the pins.
-OLDEST_LOCAL = (3, 12, 2)
+OLDEST_LOCAL = (3, 14, 0)
 MANIFESTS = ('.claude-plugin/marketplace.json', '.cursor-plugin/marketplace.json', 'agent-plugin/plugin.json', 'agent-plugin/.claude-plugin/plugin.json',
              'catalogs/buildwithclaude/.claude-plugin/plugin.json', 'claude-directory/.claude-plugin/plugin.json', 'deepseek/package.json',
              'integrations/antigravity-plugin/plugin.json', 'kimi/brewpage-publish/kimi.plugin.json', 'mistral/brewpage/plugin.json', 'qwen/plugin.json')

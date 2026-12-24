@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.8",
+  "version": "1.1.9",
   "upstream": {
     "repository": "https://github.com/kochetkov-ma/claude-brewcode",
     "commit": "f3a7c298886fa7e550b6c1fdb081cf20deab926b",
     "directory": "openclaw/brewpage-publish",
     "memberManifestSha256": "e502dc7c2c3cc0e1f9f92c4d92a67cd292c28ebee47109c64005b5f9b14939e9"
   },
-  "userAgent": "brewpage-antigravity/1.1.8 (+https://brewpage.app)",
+  "userAgent": "brewpage-antigravity/1.1.9 (+https://brewpage.app)",
   "hostEntry": "skills/brewpage-publish/SKILL.md",
   "hostPolicy": "MCP writes; authorized local preflight, saved and cleanup",
   "vendoredFiles": [
@@ -57,7 +57,7 @@
       "path": "skills/brewpage-publish/scripts/brewpage-lib.sh",
       "mode": "0644",
       "upstreamSha256": "0ce289a2a8a322cd5d976aece77b2a414c59fcea0cdbc51df00f73f31cb00466",
-      "sha256": "b2182c11c168d5e6eccb09340e247bcaed8b94847ec537c1d3cb3a7e75b1df5a"
+      "sha256": "89b1289327bb90ce6ef0811d1714282919aee5d758342a7f52e918f8c0e546cd"
     },
     {
       "path": "skills/brewpage-publish/scripts/brewpage-run.sh",
