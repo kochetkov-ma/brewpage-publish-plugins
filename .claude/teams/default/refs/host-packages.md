@@ -1,3 +1,8 @@
+---
+last_updated: "2026-12-22"
+update_every: 7d
+---
+
 # host-packages: details for some tasks
 
 ## Raise versions for a host release

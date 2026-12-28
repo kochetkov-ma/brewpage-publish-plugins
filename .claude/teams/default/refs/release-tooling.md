@@ -1,3 +1,8 @@
+---
+last_updated: "2026-12-22"
+update_every: 7d
+---
+
 # release-tooling: details for some tasks
 
 ## New release file `tools/release/releases/X.json`

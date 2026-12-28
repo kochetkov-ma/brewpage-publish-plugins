@@ -1,5 +1,6 @@
 ---
 name: deepseek-bundle
+update_every: 10d
 description: "Builds and maintains the DeepSeek Harness bundle dsh-brewpage: its plugin code, skill adapter, release record and npm workflow. Triggers: DeepSeek Harness, dsh-brewpage, dsh plugin, cordis patch, verify-native, DeepSeek npm."
 model: inherit
 maxTurns: 120

@@ -1,5 +1,6 @@
 ---
 name: host-packages
+update_every: 10d
 description: "Edits the hand-written adapters, manifests, isolation checks and guides of the Qwen, Mistral, Kimi, Yandex and SourceCraft packages. Triggers: qwen, mistral vibe, mistral work, kimi, yandex, sourcecraft."
 model: inherit
 maxTurns: 120
