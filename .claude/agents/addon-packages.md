@@ -1,5 +1,6 @@
 ---
 name: addon-packages
+update_every: 10d
 description: "Maintains the agent plugin, Antigravity, BuildWithClaude, both marketplace.json files and the script-free Claude directory edition with addons.py. Triggers: agent plugin, antigravity, buildwithclaude, marketplace.json, claude directory, addons.py."
 model: inherit
 maxTurns: 120

@@ -1,5 +1,6 @@
 ---
 name: rest-clients
+update_every: 10d
 description: "Develops the hand-written BrewPage REST clients for Zapier, Dify, AnythingLLM and n8n templates, with their tests and CI. Triggers: Zapier action, zapier-platform validate, Dify plugin, difypkg, AnythingLLM skill, n8n template."
 model: inherit
 maxTurns: 120

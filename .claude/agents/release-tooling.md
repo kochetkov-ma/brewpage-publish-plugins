@@ -1,5 +1,6 @@
 ---
 name: release-tooling
+update_every: 10d
 description: "Builds and proves host package releases and owns the CI lint, the mirrors workflow and the root README. Triggers: host release, release.py, check.sh, lint.py, checksums, mirrors."
 model: inherit
 maxTurns: 120

@@ -1,3 +1,8 @@
+---
+last_updated: "2026-12-17"
+update_every: 10d
+---
+
 # BrewPage Publish Plugins contributor guidance
 
 [README.md](README.md) describes the distributions; the [release playbook](tools/release/README.md) owns generation, verification and directory packaging. The shared skill comes from `claude-brewcode`: fix its source there and regenerate the applicable package intentionally. Do not edit vendored skills, archives, checksums or provenance by hand.
